@@ -1,0 +1,374 @@
+####
+## Undead Awakening - Português (Brasil) - adaptação regional
+####
+
+####
+## Itens - armas
+####
+item.udaw.flintlockgun=Espingarda de pedernal
+item.udaw.flintlockgun.description=Esta arma usa pepitas de ferro como munição.
+item.udaw:flintlockgun=Espingarda de pedernal
+item.udaw:flintlockgun_loaded=Espingarda de pedernal
+item.udaw:flintlockgun_unusable=Espingarda de pedernal
+item.udaw.arcabuz=Arqueiro
+item.udaw:arcabuz=Arqueiro
+item.udaw:arcabuz_loaded=Arqueiro
+item.udaw:arcabuz_unusable=Arqueiro
+item.udaw.hand_cannon=Canhão de mão
+item.udaw:hand_cannon=Canhão de mão
+item.udaw:hand_cannon_loaded=Canhão de mão
+item.udaw:hand_cannon_unusable=Canhão de mão
+item.udaw:hand_cannon_oil=Canhão de mão
+item.udaw:hand_cannon_oil_unusable=Canhão de mão
+item.udaw:hand_cannon_loaded_oil=Canhão de mão
+item.udaw.hand_cannon.description=Munição: pepitas e garrafas de óleo
+item.udaw.hand_cannon.description_oil=Modo óleo
+item.udaw:repeating_crossbow=Besta repetidora
+item.udaw:repeating_crossbow_loaded=Besta repetidora
+item.udaw:halberd=Alabarda
+
+####
+## Itens - equipamentos
+####
+item.udaw.diamond_sable=Sabre de diamante
+item.udaw:diamond_sable=Sabre de diamante
+item.udaw.diamond_sable.name=Sabre de diamante
+item.udaw.copper_sable=Sabre de cobre
+item.udaw:copper_sable=Sabre de cobre
+item.udaw.copper_sable.name=Sabre de cobre
+item.udaw.iron_sable=Sabre de ferro
+item.udaw:iron_sable=Sabre de ferro
+item.udaw:iron_sable.name=Sabre de ferro
+item.udaw.heavy_diamond_chestplate=Peitoral de diamante pesado
+item.udaw.heavy_diamond_chestplate.description=Esta peça é imune a investidas.
+item.udaw:heavy_diamond_chestplate=Peitoral de diamante pesado
+item.udaw:heavy_diamond_chestplate.name=Peitoral de diamante pesado
+item.udaw.heavy_iron_chestplate=Peitoral de ferro pesado
+item.udaw.heavy_iron_chestplate.description=Esta peça é imune a investidas.
+item.udaw:heavy_iron_chestplate=Peitoral de ferro pesado
+item.udaw:heavy_iron_chestplate.name=Peitoral de ferro pesado
+item.udaw.heavy_copper_chestplate=Peitoral de cobre pesado
+item.udaw.heavy_copper_chestplate.description=Esta peça é imune a investidas.
+item.udaw:heavy_copper_chestplate=Peitoral de cobre pesado
+item.udaw:heavy_copper_chestplate.name=Peitoral de cobre pesado
+item.udaw.heavy_diamond_helmet=Elmo de diamante pesado
+item.udaw.heavy_diamond_helmet.description=Esta peça concede resistência a explosões.
+item.udaw:heavy_diamond_helmet=Elmo de diamante pesado
+item.udaw:heavy_diamond_helmet.name=Elmo de diamante pesado
+item.udaw.heavy_iron_helmet=Elmo de ferro pesado
+item.udaw.heavy_iron_helmet.description=Esta peça concede resistência a explosões.
+item.udaw:heavy_iron_helmet=Elmo de ferro pesado
+item.udaw:heavy_iron_helmet.name=Elmo de ferro pesado
+item.udaw.heavy_copper_helmet=Elmo de cobre pesado
+item.udaw.heavy_copper_helmet.description=Esta peça concede resistência a explosões.
+item.udaw:heavy_copper_helmet=Elmo de cobre pesado
+item.udaw:heavy_copper_helmet.name=Elmo de cobre pesado
+item.udaw.plate_fragment=Fragmento de placa
+item.udaw:plate_fragment=Fragmento de placa
+item.udaw.plate_fragment.name=Fragmento de placa
+item.udaw.heavy_plate=Placa pesada
+item.udaw:heavy_plate=Placa pesada
+item.udaw:heavy_plate.name=Placa pesada
+
+####
+## Itens - consumíveis e especiais
+####
+item.udaw.oil_bottle=Garrafa de óleo
+item.udaw:oil_bottle=Garrafa de óleo
+item.udaw.raid_bottle=Garrafa de incursão
+item.udaw:raid_bottle=Garrafa de incursão
+item.udaw.battle_horn=Corneta de guerra
+item.udaw:battle_horn=Corneta de guerra
+item.udaw:snail_block_placer=Bloco de caracol
+
+####
+## Itens - ovos geradores
+####
+item.spawn_egg.entity.udaw:cannon.name=Ovo gerador de canhão
+item.udaw:cannon_spawn_egg=Ovo gerador de canhão
+item.spawn_egg.entity.udaw:big_ship.name=Ovo gerador de grande navio
+item.udaw:big_ship_spawn_egg=Ovo gerador de grande navio
+item.spawn_egg.entity.udaw:scarecrow.name=Ovo gerador de espantalho
+item.udaw:scarecrow_spawn_egg=Ovo gerador de espantalho
+
+####
+## Grupos do catálogo de fabricação
+####
+udaw:udaw_sables=Sabres
+udaw:udaw_heavy_armor=Armaduras pesadas
+udaw:udaw_gunpowder=Armas de pólvora
+udaw:udaw_special=Itens especiais
+
+####
+## Entidades - mortos-vivos
+####
+entity.udaw:zombiecomun.name=Zumbi comum
+entity.udaw:evocatorzombie.name=Zumbi evcador
+entity.udaw:zombie_shovel.name=Zumbi pá
+entity.udaw:vindicatorzombie.name=Zumbi vindicador
+entity.udaw:pillagerzombie.name=Zumbi saqueador
+entity.udaw:pillager.name=Saqueador com arma de fogo
+entity.udaw:pillager_cannon.name=Saqueador canhoneiro
+entity.udaw:pillager_crew.name=Tripulação saqueadora
+entity.udaw:zombietnt.name=Zumbi TNT
+entity.udaw:zombie_lance.name=Zumbi com lança
+entity.udaw:zombieminer.name=Zumbi mineiro
+entity.udaw:zombierange.name=Zumbi com flechas
+entity.udaw:zombiewc.name=Zumbi lenhador
+entity.udaw:zombie_igniter.name=Zumbi incendiário
+entity.udaw:plzombie.name=Zumbi guerreiro
+entity.udaw:zombie_cuirassier.name=Zumbi couraçado
+entity.udaw:spawner.name=Gerador
+entity.udaw:spawner2.name=Gerador 2
+entity.udaw:zombie_boarder.name=Zumbi abordador
+entity.udaw:zombie_fisher.name=Zumbi pescador
+entity.udaw:scarecrow.name=Espantalho
+
+####
+## Entidades - facções humanas
+####
+entity.udaw:musketeer.name=Mosqueteiro
+entity.udaw:pikeman.name=Piqueiro
+entity.udaw:swordman.name=Espadachim
+entity.udaw:headless_rider.name=Cavaleiro Sem Cabeça
+
+####
+## Entidades - navios e artilharia
+####
+entity.udaw:big_ship.name=Grande navio
+entity.udaw:big_ship_wreck.name=Restos do grande navio
+entity.udaw:big_ship_hostile.name=Navio de guerra saqueador
+entity.udaw:big_ship_destroyed.name=Grande navio destruído
+entity.udaw:cannon.name=Canhão
+entity.udaw:ship_deck.name=Convés do navio
+action.interact.repair=Reparar grande navio
+
+####
+## Entidades - projéteis
+####
+entity.udaw:cannonbullet.name=Bala de canhão
+entity.udaw:bullet.name=Bala
+entity.udaw:bullet2.name=Bala II
+entity.udaw:bullet3.name=Bala III
+entity.udaw:musket_ball.name=Bala de mosquete
+entity.udaw:pillagerbullet.name=Bala saqueadora
+entity.udaw:pillagercannonbullet.name=Bala de canhão saqueadora
+entity.udaw:fish_hook.name=Anzol
+entity.udaw:fish_link.name=Linha de pesca
+entity.udaw:grapple_hook.name=Gancho de captura
+entity.udaw:oil_bottle_v1.name=Garrafa de óleo
+entity.udaw:oil_bottle_v2.name=Garrafa de óleo
+entity.udaw:headless_pumpkin_projectile.name=Abóbora sem cabeça
+
+####
+## Ovos geradores - entidades
+####
+item.spawn_egg.entity.udaw:zombiecomun.name=Ovo gerador de zumbi comum
+item.spawn_egg.entity.udaw:evocatorzombie.name=Ovo gerador de zumbi evcador
+item.spawn_egg.entity.udaw:zombie_shovel.name=Ovo gerador de zumbi pá
+item.spawn_egg.entity.udaw:vindicatorzombie.name=Ovo gerador de zumbi vindicador
+item.spawn_egg.entity.udaw:pillagerzombie.name=Ovo gerador de zumbi saqueador
+item.spawn_egg.entity.udaw:pillager.name=Ovo gerador de saqueador com arma de fogo
+item.spawn_egg.entity.udaw:pillager_cannon.name=Ovo gerador de saqueador canhoneiro
+item.spawn_egg.entity.udaw:pillager_crew.name=Ovo gerador de tripulação saqueadora
+item.spawn_egg.entity.udaw:zombie_lance.name=Ovo gerador de zumbi com lança
+item.spawn_egg.entity.udaw:zombietnt.name=Ovo gerador de zumbi TNT
+item.spawn_egg.entity.udaw:zombieminer.name=Ovo gerador de zumbi mineiro
+item.spawn_egg.entity.udaw:zombierange.name=Ovo gerador de zumbi com flechas
+item.spawn_egg.entity.udaw:zombiewc.name=Ovo gerador de zumbi lenhador
+item.spawn_egg.entity.udaw:zombie_igniter.name=Ovo gerador de zumbi incendiário
+item.spawn_egg.entity.udaw:plzombie.name=Ovo gerador de zumbi guerreiro
+item.spawn_egg.entity.udaw:zombie_cuirassier.name=Ovo gerador de zumbi couraçado
+item.spawn_egg.entity.udaw:zombie_boarder.name=Ovo gerador de zumbi abordador
+item.spawn_egg.entity.udaw:zombie_fisher.name=Ovo gerador de zumbi pescador
+item.spawn_egg.entity.udaw:musketeer.name=Ovo gerador de mosqueteiro
+item.spawn_egg.entity.udaw:pikeman.name=Ovo gerador de piqueiro
+item.spawn_egg.entity.udaw:swordman.name=Ovo gerador de espadachim
+item.spawn_egg.entity.udaw:headless_rider.name=Ovo gerador de Cavaleiro Sem Cabeça
+
+####
+## Corneta de guerra
+####
+udaw.battle_horn.arriving=§6Os reforços chegarão em 10 segundos.
+udaw.battle_horn.departed=§7Os reforços estão se retirando. Até a próxima!
+udaw.battle_horn.partial=§eAlguns reforços não puderam chegar.
+
+####
+## Incursão
+####
+udaw.raid.wavecomplete.1=§a§lA escuridão recua... mas não por muito tempo.
+udaw.raid.wavecomplete.2=§a§lVocê sobreviveu... isso está apenas começando.
+udaw.raid.wavecomplete.3=§a§lOs mortos caem... mais virão.
+udaw.raid.wavecomplete.4=§a§lUma trégua no inferno.
+udaw.raid.wavecomplete.5=§a§lO exército dos mortos se reagrupa...
+udaw.raid.wavecomplete.death.1=§4§lAinda vivo? IMPOSSÍVEL!
+udaw.raid.wavecomplete.death.2=§4§lO abismo ronca... isso não acabou!
+udaw.raid.wavecomplete.death.3=§4§lOs condenados nunca descansam! Prepare-se!
+udaw.raid.wavecomplete.death.4=§4§lVocê viu o inferno e sobreviveu!
+udaw.raid.wavecomplete.death.5=§4§lO pesadelo se intensifica!
+udaw.raid.remaining=§4§lRestam %1$s mortos-vivos...
+udaw.raid.remaining.death=§5§lRestam %1$s almas condenadas...
+udaw.raid.nozombies=§4§lNão restam mortos-vivos... cancelando a incursão.
+udaw.raid.fled=§7§lOs mortos fugiram... a incursão termina sem recompensa.
+udaw.raid.faded=§7§lUm dos mortos se desfez... a onda continua.
+udaw.raid.inactive=§4§lA incursão foi cancelada por inatividade.
+udaw.raid.regroup=§4§lOs mortos estão sumindo... volte ou perderá a incursão.
+udaw.raid.regroup.death=§4§lOS CONDENADOS ESTÃO SE REAGRUPANDO! Volte ao campo de batalha.
+udaw.raid.nextwave=§6§lPróxima onda em 30 s... prepare-se!
+udaw.raid.nextwave.death=§4§lPróxima onda em 30 s... REZE!
+udaw.raid.wave.normal=§4§l★ ONDA %1$s ★
+udaw.raid.wave.from=§c§lOS MORTOS VÊM DO %1$s
+udaw.raid.wave.prepare=§4Prepare-se ou será devorado!
+udaw.raid.wave.death=§5§l★ ONDA %1$s ★
+udaw.raid.wave.condemned=§c§lOS CONDENADOS AVANÇAM DO %1$s!
+udaw.raid.wave.mercy=§4§lSEM PIEDADE! SEM ESCAPATÓRIA!
+udaw.raid.countdown.normal.far=§c§lO terror retorna em %1$s s...
+udaw.raid.countdown.normal.near=§4§l%1$s...
+udaw.raid.countdown.death.far=§4§lO fim se aproxima! %1$s s...
+udaw.raid.countdown.death.near=§4§l%1$s!
+udaw.raid.active=§c§lA noite ainda não acabou. Sobreviva!
+udaw.raid.start.normal.title=§4§l☠ OS MORTOS SE LEVANTAM ☠
+udaw.raid.start.normal.body=§cO ar fica podre... algo se aproxima!
+udaw.raid.start.death.title=§4§l☠ O APOCALIPSE COMEÇOU ☠
+udaw.raid.start.death.body=§cOs piores horrores do abismo emergem!
+udaw.raid.start.death.noescape=§4§lNÃO HÁ ESCAPATÓRIA!
+udaw.raid.rewards.normal.title=§6§lO REI VIU SUA CORAGEM
+udaw.raid.rewards.normal.body=§ePegue estes suprimentos, herói. A luta continua.
+udaw.raid.rewards.normal.delivered=§e—— §fRecompensa básica entregue §e——
+udaw.raid.rewards.death.title=§4§l☠ §6§lO REI RECONHECE SUA CORAGEM §4§l☠
+udaw.raid.rewards.death.body=§cVocê aguentou a tempestade. Pegue sua recompensa, guerreiro.
+udaw.raid.rewards.death.delivered=§6—— §fRecompensa de combate entregue §6——
+udaw.raid.rewards.war.title=§4§l✦ §6§lHONRA DE GUERRA §4§l✦
+udaw.raid.rewards.war.body=§6O Rei recompensa seu esforço no campo de batalha.
+udaw.raid.rewards.war.delivered=§6—— §fEspólio de guerra entregue §6——
+udaw.raid.rewards.immortal.title=§b§l✦ RECOMPENSA IMORTAL ✦
+udaw.raid.rewards.immortal.body=§bVocê resistiu sem cair... o Rei te honra.
+udaw.raid.rewards.immortal.delivered=§b—— §fBônus por sobrevivência entregue §b——
+udaw.raid.rewards.soul.title=§4§l✦ §c§lALMA INABALÁVEL ✦
+udaw.raid.rewards.soul.body=§cNem o abismo conseguiu te quebrar. O Rei reconhece sua força.
+udaw.raid.rewards.soul.delivered=§c—— §fBônus supremo entregue §c——
+
+####
+## Incursão - cancelamento e cavalaria
+####
+udaw.raid.cancel.noauth=§cSó administradores podem cancelar a incursão.
+udaw.raid.cancel.none=§cNão há nenhuma incursão ativa.
+udaw.raid.cancel.success=§4§lA maldição foi dissipada por um superior.
+udaw.cavalry.spawned=§6§l[CAVALIER] §aForam invocados %1$s cavaleiros da morte.
+udaw.cavalry.failed=§6§l[CAVALIER] §cNão foi possível invocá-los.
+
+####
+## Comandos personalizados
+####
+commands.udaw.cavalry.description=Invoca cavaleiros da morte (quantidade opcional).
+udaw.command.cavalry.only_player=§cSó um jogador pode usar este comando.
+udaw.command.cavalry.invoking=§aInvocando %1$s cavaleiro(s) da morte.
+
+####
+## Canhão
+####
+udaw.cannon.cooldown_label=Recarga:
+udaw.cannon.unloaded_short=SEM CARGA
+udaw.cannon.click_ammo=clique com munição
+udaw.cannon.use_flint=USE PEDERNEIRO E FERRANHO
+udaw.cannon.already_loaded=JÁ CARREGADO:
+udaw.cannon.shoot_first=atire primeiro
+udaw.cannon.missing=FALTA:
+udaw.cannon.load_failed=§cNão foi possível carregar
+udaw.cannon.loaded=CARREGADO:
+udaw.cannon.load.incendiary=Incendiária
+udaw.cannon.load.solid=Bala sólida
+udaw.cannon.load.shrapnel=Estilhaços
+
+####
+## Direções cardeais
+####
+udaw.direction.norte=NORTE
+udaw.direction.sur=SUL
+udaw.direction.este=LESTE
+udaw.direction.oeste=OESTE
+
+####
+## Navios
+####
+udaw.ship.hull_destroyed=§eCasco destruído! Conserte com madeira, ferro ou lã.
+udaw.ship.not_owner=§cEste navio pertence a outro jogador.
+udaw.ship.reloading=Recarregando
+udaw.ship.fire=FOGO EM
+udaw.ship.hostile_hp=Navio saqueador:
+udaw.ship.side.port=borde esquerdo
+udaw.ship.side.starboard=borde direito
+udaw.ship.need_material=§7Traga madeira, ferro ou lã para consertar o casco.
+udaw.ship.wreck_not_owner=§cEste destroço pertence a outro jogador.
+udaw.ship.claimed=§aNavio reivindicado!
+udaw.ship.repair_progress=Conserto:
+udaw.ship.repair_materials=(madeira, ferro ou lã)
+
+####
+## Cavaleiro Sem Cabeça
+####
+udaw.rider.music=§e» Ghosts n' Heroes §7— §fCompositor: §eBOBJT
+udaw.rider.pumpkin_thrown=§6O Cavaleiro lançou sua abóbora! Quebre-a antes que ele a recupere.
+udaw.rider.pumpkin_broken=§aA abóbora quebrou. O Cavaleiro está atordoado.
+udaw.rider.pumpkin_recovered=§cO Cavaleiro recuperou sua abóbora, e está furioso!
+udaw.rider.chains=§5Cadeias espectrais!
+udaw.rider.fire_rain=§6Chuva de fogo!
+udaw.rider.raise_dead=§8Levantem-se, caídos!
+udaw.rider.crashed=§aO Cavaleiro se acidentou!
+udaw.rider.summon_dead=§6O Cavaleiro está invocando os mortos...
+udaw.rider.enraged=§4O Cavaleiro cavalga com fúria!
+udaw.rider.defeated=§aO Cavaleiro Sem Cabeça foi derrotado.
+
+####
+## Espantalho
+####
+udaw.scarecrow.laugh=§6§oUma risada ecoa pelos campos de Sleepy Hollow...
+udaw.scarecrow.rider_summoned=§6§lO Cavaleiro Sem Cabeça cavalga esta noite!
+
+####
+## Armas
+####
+udaw.weapon.oil_revert=Sem garrafa de óleo na mão secundária -> reverte
+udaw.weapon.oil_mode=1 óleo + 1 pólvora -> 5x bullet3 de fogo
+udaw.weapon.shrapnel_mode=9 pepitas + 1 pólvora -> 5x bala
+udaw.weapon.no_ammo=Sem munição
+udaw.weapon.no_oil_powder=Sem óleo/pólvora
+udaw.weapon.reloading=Recarregando...
+udaw.weapon.shrapnel_ammo=9 pepitas + 1 pólvora
+udaw.weapon.oil_ammo=1 óleo + 1 pólvora
+udaw.weapon.need_10_arrows=§cVocê precisa de 10 flechas para recarregar!
+udaw.weapon.mode.shrapnel=Modo: Estilhaços
+udaw.weapon.mode.oil=Modo: Garrafa de óleo
+
+####
+## Infecção
+####
+udaw.infection.bar=Infecção [%1$s] %2$s/100
+udaw.infection.debug_title=INF-TEST %1$s
+
+####
+## Caracol - história
+####
+udaw.snail.lore.1=Esses saqueadores têm algo a ver, eu os vi brincando com magia negra daqui de fora.
+udaw.snail.lore.2=Tomara que essa catástrofe não se espalhe pelo Nether.
+udaw.snail.lore.3=Os Endermen fugiram para a dimensão deles, os outros bichos estão se escondendo, faz semanas que não vejo um creeper.
+udaw.snail.lore.4=Ouvi dizer que esses zumbis com armadura pesada fazem parte da guarda real do rei.
+udaw.snail.lore.5=Fique longe desses acampamentos de saqueadores, só restam selvagens ali.
+
+####
+## Caracol - humor
+####
+udaw.snail.humor.1=O criador passou meses tentando fazer um carro que parecesse um caracol... espera, o que é um carro? Ops, linha do tempo errada, esquece.
+udaw.snail.humor.2=Existe um caracol imortal perseguindo criadores de addons pelo multiverso, quem será que é?
+udaw.snail.humor.3=Eu também tô no BeforeCraft hehehehe.
+udaw.snail.humor.4=Esse cara Clubex nunca faz nada.
+udaw.snail.humor.5=Eu sou só um caracol.
+
+####
+## Caracol - referências
+####
+udaw.snail.ref.1=Guts and Blackpowder, hmm, esse nome me lembra algo...
+udaw.snail.ref.2=Valor Mortis... bom jogo, os zumbis pesados se parecem bastante com esses couraçados.
+udaw.snail.ref.3=Pino, solta logo a atualização de Funi Apocalypse!
+udaw.snail.ref.4=Eu nunca vou migrar para a Java Edition.
+udaw.snail.ref.5=Darkfall nunca vai sair do limbo de desenvolvimento.

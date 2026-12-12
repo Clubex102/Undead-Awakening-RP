@@ -1,32 +1,116 @@
+####
+## Undead Awakening - English (US) - reference file
+## Format: key=value   (one entry per line, no duplicates)
+####
+
+####
+## Items - weapons
+####
 item.udaw.flintlockgun=Flintlock Gun
 item.udaw.flintlockgun.description=This weapon uses iron nuggets as ammunition.
+item.udaw:flintlockgun=Flintlock Gun
+item.udaw:flintlockgun_loaded=Flintlock Gun
+item.udaw:flintlockgun_unusable=Flintlock Gun
 item.udaw.arcabuz=Arquebus
+item.udaw:arcabuz=Arquebus
+item.udaw:arcabuz_loaded=Arquebus
+item.udaw:arcabuz_unusable=Arquebus
+item.udaw.hand_cannon=Hand Cannon
+item.udaw:hand_cannon=Hand Cannon
+item.udaw:hand_cannon_loaded=Hand Cannon
+item.udaw:hand_cannon_unusable=Hand Cannon
+item.udaw:hand_cannon_oil=Hand Cannon
+item.udaw:hand_cannon_oil_unusable=Hand Cannon
+item.udaw:hand_cannon_loaded_oil=Hand Cannon
+item.udaw.hand_cannon.description=Ammo: nuggets and oil bottles
+item.udaw.hand_cannon.description_oil=Oil mode
+item.udaw:repeating_crossbow=Repeating Crossbow
+item.udaw:repeating_crossbow_loaded=Repeating Crossbow
+item.udaw:halberd=Halberd
+
+####
+## Items - equipment
+####
+item.udaw.diamond_sable=Diamond Saber
+item.udaw:diamond_sable=Diamond Saber
+item.udaw.diamond_sable.name=Diamond Saber
+item.udaw.copper_sable=Copper Saber
+item.udaw:copper_sable=Copper Saber
+item.udaw.copper_sable.name=Copper Saber
+item.udaw.iron_sable=Iron Saber
+item.udaw:iron_sable=Iron Saber
+item.udaw:iron_sable.name=Iron Saber
+item.udaw.heavy_diamond_chestplate=Heavy Diamond Chestplate
+item.udaw.heavy_diamond_chestplate.description=This piece is immune to ramming.
+item.udaw:heavy_diamond_chestplate=Heavy Diamond Chestplate
+item.udaw:heavy_diamond_chestplate.name=Heavy Diamond Chestplate
+item.udaw.heavy_iron_chestplate=Heavy Iron Chestplate
+item.udaw.heavy_iron_chestplate.description=This piece is immune to ramming.
+item.udaw:heavy_iron_chestplate=Heavy Iron Chestplate
+item.udaw:heavy_iron_chestplate.name=Heavy Iron Chestplate
+item.udaw.heavy_copper_chestplate=Heavy Copper Chestplate
+item.udaw.heavy_copper_chestplate.description=This piece is immune to ramming.
+item.udaw:heavy_copper_chestplate=Heavy Copper Chestplate
+item.udaw:heavy_copper_chestplate.name=Heavy Copper Chestplate
+item.udaw.heavy_diamond_helmet=Heavy Diamond Helmet
+item.udaw.heavy_diamond_helmet.description=This piece grants explosion resistance.
+item.udaw:heavy_diamond_helmet=Heavy Diamond Helmet
+item.udaw:heavy_diamond_helmet.name=Heavy Diamond Helmet
+item.udaw.heavy_iron_helmet=Heavy Iron Helmet
+item.udaw.heavy_iron_helmet.description=This piece grants explosion resistance.
+item.udaw:heavy_iron_helmet=Heavy Iron Helmet
+item.udaw:heavy_iron_helmet.name=Heavy Iron Helmet
+item.udaw.heavy_copper_helmet=Heavy Copper Helmet
+item.udaw.heavy_copper_helmet.description=This piece grants explosion resistance.
+item.udaw:heavy_copper_helmet=Heavy Copper Helmet
+item.udaw:heavy_copper_helmet.name=Heavy Copper Helmet
+item.udaw.plate_fragment=Plate Fragment
+item.udaw:plate_fragment=Plate Fragment
+item.udaw.plate_fragment.name=Plate Fragment
+item.udaw.heavy_plate=Heavy Plate
+item.udaw:heavy_plate=Heavy Plate
+item.udaw:heavy_plate.name=Heavy Plate
+
+####
+## Items - consumables & special
+####
 item.udaw.oil_bottle=Oil Bottle
 item.udaw:oil_bottle=Oil Bottle
 item.udaw.raid_bottle=Raid Bottle
-item.udaw.battle_horn=War Horn
-udaw.battle_horn.arriving=§6Reinforcements will arrive in 10 seconds.
-udaw.battle_horn.departed=§7The reinforcements are leaving. Until next time!
-udaw.battle_horn.partial=§eSome reinforcements could not arrive.
 item.udaw:raid_bottle=Raid Bottle
-item.spawn_egg.entity.udaw:cannon.name=Cannon
-item.udaw:cannon_spawn_egg=Cannon
-entity.udaw:big_ship.name=Big Ship
-entity.udaw:big_ship_wreck.name=Big Ship Wreck
-entity.udaw:big_ship_hostile.name=Pillager Warship
-entity.udaw:big_ship_destroyed.name=Destroyed Big Ship
-action.interact.repair=Repair Big Ship
+item.udaw.battle_horn=War Horn
+item.udaw:battle_horn=War Horn
+item.udaw:snail_block_placer=Snail Block
+
+####
+## Items - spawn eggs
+####
+item.spawn_egg.entity.udaw:cannon.name=Cannon Spawn Egg
+item.udaw:cannon_spawn_egg=Cannon Spawn Egg
 item.spawn_egg.entity.udaw:big_ship.name=Big Ship Spawn Egg
 item.udaw:big_ship_spawn_egg=Big Ship Spawn Egg
+item.spawn_egg.entity.udaw:scarecrow.name=Scarecrow Spawn Egg
+item.udaw:scarecrow_spawn_egg=Scarecrow Spawn Egg
 
+####
+## Crafting catalog groups
+####
+udaw:udaw_sables=Sabers
+udaw:udaw_heavy_armor=Heavy Armor
+udaw:udaw_gunpowder=Gunpowder Weapons
+udaw:udaw_special=Special Items
+
+####
+## Entities - undead
+####
 entity.udaw:zombiecomun.name=Zombie Common
 entity.udaw:evocatorzombie.name=Zombie Evoker
 entity.udaw:zombie_shovel.name=Zombie Shovel
 entity.udaw:vindicatorzombie.name=Vindicator Zombie
 entity.udaw:pillagerzombie.name=Pillager Zombie
-entity.udaw:pillager.name=Pilager Firearm
-entity.udaw:pillager_cannon.name=Pilager Cannoner
-entity.udaw:pillager_crew.name=Pilager Crew
+entity.udaw:pillager.name=Pillager Firearm
+entity.udaw:pillager_cannon.name=Pillager Cannoner
+entity.udaw:pillager_crew.name=Pillager Crew
 entity.udaw:zombietnt.name=Zombie TNT
 entity.udaw:zombie_lance.name=Zombie with Spear
 entity.udaw:zombieminer.name=Zombie Miner
@@ -37,15 +121,57 @@ entity.udaw:plzombie.name=Warrior Zombie
 entity.udaw:zombie_cuirassier.name=Corsair Zombie
 entity.udaw:spawner.name=Spawner
 entity.udaw:spawner2.name=Spawner2
+entity.udaw:zombie_boarder.name=Zombie Boarder
+entity.udaw:zombie_fisher.name=Zombie Fisher
+entity.udaw:scarecrow.name=Scarecrow
 
+####
+## Entities - human factions
+####
+entity.udaw:musketeer.name=Musketeer
+entity.udaw:pikeman.name=Pikeman
+entity.udaw:swordman.name=Swordman
+entity.udaw:headless_rider.name=Headless Horseman
+
+####
+## Entities - ships & artillery
+####
+entity.udaw:big_ship.name=Big Ship
+entity.udaw:big_ship_wreck.name=Big Ship Wreck
+entity.udaw:big_ship_hostile.name=Pillager Warship
+entity.udaw:big_ship_destroyed.name=Destroyed Big Ship
+entity.udaw:cannon.name=Cannon
+entity.udaw:ship_deck.name=Ship Deck
+action.interact.repair=Repair Big Ship
+
+####
+## Entities - projectiles
+####
+entity.udaw:cannonbullet.name=Cannonball
+entity.udaw:bullet.name=Bullet
+entity.udaw:bullet2.name=Bullet II
+entity.udaw:bullet3.name=Bullet III
+entity.udaw:musket_ball.name=Musket Ball
+entity.udaw:pillagerbullet.name=Pillager Bullet
+entity.udaw:pillagercannonbullet.name=Pillager Cannonball
+entity.udaw:fish_hook.name=Fish Hook
+entity.udaw:fish_link.name=Fishing Line
+entity.udaw:grapple_hook.name=Grapple Hook
+entity.udaw:oil_bottle_v1.name=Oil Bottle
+entity.udaw:oil_bottle_v2.name=Oil Bottle
+entity.udaw:headless_pumpkin_projectile.name=Headless Pumpkin
+
+####
+## Spawn eggs - entities
+####
 item.spawn_egg.entity.udaw:zombiecomun.name=Zombie Common Spawn Egg
 item.spawn_egg.entity.udaw:evocatorzombie.name=Zombie Evoker Spawn Egg
 item.spawn_egg.entity.udaw:zombie_shovel.name=Zombie Shovel Spawn Egg
 item.spawn_egg.entity.udaw:vindicatorzombie.name=Vindicator Zombie Spawn Egg
 item.spawn_egg.entity.udaw:pillagerzombie.name=Pillager Zombie Spawn Egg
 item.spawn_egg.entity.udaw:pillager.name=Pillager Firearm Spawn Egg
-item.spawn_egg.entity.udaw:pillager_cannon.name=Pilager Cannoner Spawn Egg
-item.spawn_egg.entity.udaw:pillager_crew.name=Pilager Crew Spawn Egg
+item.spawn_egg.entity.udaw:pillager_cannon.name=Pillager Cannoner Spawn Egg
+item.spawn_egg.entity.udaw:pillager_crew.name=Pillager Crew Spawn Egg
 item.spawn_egg.entity.udaw:zombie_lance.name=Zombie with Spear Spawn Egg
 item.spawn_egg.entity.udaw:zombietnt.name=Zombie TNT Spawn Egg
 item.spawn_egg.entity.udaw:zombieminer.name=Zombie Miner Spawn Egg
@@ -54,53 +180,22 @@ item.spawn_egg.entity.udaw:zombiewc.name=Zombie Woodcutter Spawn Egg
 item.spawn_egg.entity.udaw:zombie_igniter.name=Igniter Zombie Spawn Egg
 item.spawn_egg.entity.udaw:plzombie.name=Warrior Zombie Spawn Egg
 item.spawn_egg.entity.udaw:zombie_cuirassier.name=Corsair Zombie Spawn Egg
-item.udaw.diamond_sable=Diamond Saber
-item.udaw:diamond_sable=Diamond Saber
-item.udaw.diamond_sable.name=Diamond Saber
-item.udaw.copper_sable=Copper Saber
-item.udaw:copper_sable=Copper Saber
-item.udaw.copper_sable.name=Copper Saber
-item.udaw.iron_sable=Iron Saber
-item.udaw:iron_sable=Iron Saber
-item.udaw.iron_sable.name=Iron Saber
-item.udaw.heavy_diamond_chestplate=Heavy Diamond Chestplate
-item.udaw.heavy_diamond_chestplate.description=This piece is immune to ramming.
-item.udaw:heavy_diamond_chestplate=Heavy Diamond Chestplate
-item.udaw.heavy_diamond_chestplate.name=Heavy Diamond Chestplate
-item.udaw.heavy_iron_chestplate=Heavy Iron Chestplate
-item.udaw.heavy_iron_chestplate.description=This piece is immune to ramming.
-item.udaw:heavy_iron_chestplate=Heavy Iron Chestplate
-item.udaw.heavy_iron_chestplate.name=Heavy Iron Chestplate
-item.udaw.heavy_copper_chestplate=Heavy Copper Chestplate
-item.udaw.heavy_copper_chestplate.description=This piece is immune to ramming.
-item.udaw:heavy_copper_chestplate=Heavy Copper Chestplate
-item.udaw.heavy_copper_chestplate.name=Heavy Copper Chestplate
-item.udaw.heavy_diamond_helmet=Heavy Diamond Helmet
-item.udaw.heavy_diamond_helmet.description=This piece grants explosion resistance.
-item.udaw:heavy_diamond_helmet=Heavy Diamond Helmet
-item.udaw.heavy_diamond_helmet.name=Heavy Diamond Helmet
-item.udaw.heavy_iron_helmet=Heavy Iron Helmet
-item.udaw.heavy_iron_helmet.description=This piece grants explosion resistance.
-item.udaw:heavy_iron_helmet=Heavy Iron Helmet
-item.udaw.heavy_iron_helmet.name=Heavy Iron Helmet
-item.udaw.heavy_copper_helmet=Heavy Copper Helmet
-item.udaw.heavy_copper_helmet.description=This piece grants explosion resistance.
-item.udaw:heavy_copper_helmet=Heavy Copper Helmet
-item.udaw.heavy_copper_helmet.name=Heavy Copper Helmet
-item.udaw.plate_fragment=Plate Fragment
-item.udaw:plate_fragment=Plate Fragment
-item.udaw.plate_fragment.name=Plate Fragment
-item.udaw.heavy_plate=Heavy Plate
-item.udaw:heavy_plate=Heavy Plate
-item.udaw.heavy_plate.name=Heavy Plate
-item.udaw.hand_cannon=Hand Cannon
-item.udaw:hand_cannon=Hand Cannon
-item.udaw.hand_cannon.description=Ammo: nuggets and oil bottles
-item.udaw.hand_cannon.description_oil=Oil mode
-item.udaw.cannon.name=Cannon
+item.spawn_egg.entity.udaw:zombie_boarder.name=Zombie Boarder Spawn Egg
+item.spawn_egg.entity.udaw:zombie_fisher.name=Zombie Fisher Spawn Egg
+item.spawn_egg.entity.udaw:musketeer.name=Musketeer Spawn Egg
+item.spawn_egg.entity.udaw:pikeman.name=Pikeman Spawn Egg
+item.spawn_egg.entity.udaw:swordman.name=Swordman Spawn Egg
+item.spawn_egg.entity.udaw:headless_rider.name=Headless Horseman Spawn Egg
 
 ####
-## Raid (en)
+## War horn
+####
+udaw.battle_horn.arriving=§6Reinforcements will arrive in 10 seconds.
+udaw.battle_horn.departed=§7The reinforcements are leaving. Until next time!
+udaw.battle_horn.partial=§eSome reinforcements could not arrive.
+
+####
+## Raid
 ####
 udaw.raid.wavecomplete.1=§a§lThe darkness recedes... but not for long.
 udaw.raid.wavecomplete.2=§a§lYou survived... this has only just begun.
@@ -116,6 +211,7 @@ udaw.raid.remaining=§4§l%1$s undead left...
 udaw.raid.remaining.death=§5§l%1$s damned souls left...
 udaw.raid.nozombies=§4§lNo undead left... canceling the raid.
 udaw.raid.fled=§7§lThe dead fled... the raid ends without rewards.
+udaw.raid.faded=§7§lOne of the dead has faded... the wave continues.
 udaw.raid.inactive=§4§lThe raid has been canceled due to inactivity.
 udaw.raid.regroup=§4§lThe dead are fading... return or you will lose the raid.
 udaw.raid.regroup.death=§4§lTHE DAMNED ARE REGROUPING! Return to the battlefield.
@@ -136,84 +232,142 @@ udaw.raid.start.normal.title=§4§l☠ THE DEAD RISE ☠
 udaw.raid.start.normal.body=§cThe air grows putrid... something approaches!
 udaw.raid.start.death.title=§4§l☠ THE APOCALYPSE HAS BEGUN ☠
 udaw.raid.start.death.body=§cThe very horrors of the abyss emerge!
-udaw.raid.start.death.noescape=§4§l¡NO ESCAPE!
+udaw.raid.start.death.noescape=§4§lNO ESCAPE!
 udaw.raid.rewards.normal.title=§6§lTHE KING HAS SEEN YOUR BRAVERY
 udaw.raid.rewards.normal.body=§eTake these supplies, hero. The fight continues.
 udaw.raid.rewards.normal.delivered=§e—— §fBasic reward delivered §e——
 udaw.raid.rewards.death.title=§4§l☠ §6§lTHE KING RECOGNIZES YOUR COURAGE §4§l☠
-udaw.raid.rewards.death.body=§cYou crossed the storm. Take your reward, warrior.
+udaw.raid.rewards.death.body=§cYou endured the storm. Take your reward, warrior.
 udaw.raid.rewards.death.delivered=§6—— §fCombat reward delivered §6——
 udaw.raid.rewards.war.title=§4§l✦ §6§lHONOR OF WAR §4§l✦
 udaw.raid.rewards.war.body=§6The King rewards your effort on the battlefield.
 udaw.raid.rewards.war.delivered=§6—— §fWar booty delivered §6——
 udaw.raid.rewards.immortal.title=§b§l✦ IMMORTAL REWARD ✦
-udaw.raid.rewards.immortal.body=§bYou endured without falling... the King honors you.
+udaw.raid.rewards.immortal.body=§bYou resisted without falling... the King honors you.
 udaw.raid.rewards.immortal.delivered=§b—— §fSurvival bonus delivered §b——
 udaw.raid.rewards.soul.title=§4§l✦ §c§lUNYIELDING SOUL §4§l✦
-udaw.raid.rewards.soul.body=§cEven the abyss could not break you. The King acknowledges your strength.
+udaw.raid.rewards.soul.body=§cNot even the abyss could break you. The King recognizes your strength.
 udaw.raid.rewards.soul.delivered=§c—— §fSupreme bonus delivered §c——
-udaw.raid.cancel.noauth=§cOnly admins can cancel the raid.
-udaw.raid.cancel.none=§cThere is no inactive raid.
-udaw.raid.cancel.success=§4§lThe curse has been dispelled by a superior.
 
+####
+## Raid - cancellation & cavalry
+####
+udaw.raid.cancel.noauth=§cOnly admins can cancel the raid.
+udaw.raid.cancel.none=§cThere is no active raid.
+udaw.raid.cancel.success=§4§lThe curse has been dispelled by a superior.
 udaw.cavalry.spawned=§6§l[CAVALIER] §aSummoned %1$s death knights.
 udaw.cavalry.failed=§6§l[CAVALIER] §cCould not summon them.
 
-udaw.cannon.cooldown=§e%1$s/%2$s §7| §cCooldown: %3$s s
-udaw.cannon.noammo=§c%1$s/%2$s §cNot enough ammo
-udaw.cannon.ready=§a%1$s/%2$s §7| §eUSE FLINT AND STEEL
+####
+## Custom commands
+####
+commands.udaw.cavalry.description=Summons death knights (optional amount).
+udaw.command.cavalry.only_player=§cOnly a player can use this command.
+udaw.command.cavalry.invoking=§aSummoning %1$s death knight(s).
 
+####
+## Cannon
+####
+udaw.cannon.cooldown_label=Cooldown:
+udaw.cannon.unloaded_short=NOT LOADED
+udaw.cannon.click_ammo=click with ammo
+udaw.cannon.use_flint=USE FLINT AND STEEL
+udaw.cannon.already_loaded=ALREADY LOADED:
+udaw.cannon.shoot_first=shoot first
+udaw.cannon.missing=MISSING:
+udaw.cannon.load_failed=§cCould not load
+udaw.cannon.loaded=LOADED:
+udaw.cannon.load.incendiary=Incendiary
+udaw.cannon.load.solid=Solid Shot
+udaw.cannon.load.shrapnel=Shrapnel
+
+####
+## Cardinal directions
+####
 udaw.direction.norte=NORTH
 udaw.direction.sur=SOUTH
 udaw.direction.este=EAST
 udaw.direction.oeste=WEST
 
-udaw:udaw_sables=Sabers
-udaw:udaw_heavy_armor=Heavy Armor
-udaw:udaw_gunpowder=Gunpowder Weapons
-udaw:udaw_special=Special Items
+####
+## Ships
+####
+udaw.ship.hull_destroyed=§eHull destroyed! Repair it with wood, iron or wool.
+udaw.ship.not_owner=§cThis ship belongs to another player.
+udaw.ship.reloading=Reloading
+udaw.ship.fire=FIRE AT
+udaw.ship.hostile_hp=Pillager ship:
+udaw.ship.side.port=port
+udaw.ship.side.starboard=starboard
+udaw.ship.need_material=§7Bring wood, iron or wool to repair the hull.
+udaw.ship.wreck_not_owner=§cThis wreck belongs to another player.
+udaw.ship.claimed=§aShip claimed!
+udaw.ship.repair_progress=Repair:
+udaw.ship.repair_materials=(wood, iron or wool)
 
-entity.udaw:zombie_boarder.name=Zombie Boarder
-item.spawn_egg.entity.udaw:zombie_boarder.name=Boarder Spawn Egg
+####
+## Headless Horseman
+####
+udaw.rider.music=§e» Ghosts n' Heroes §7— §fComposer: §eBOBJT
+udaw.rider.pumpkin_thrown=§6The Horseman threw his pumpkin! Break it before he retrieves it.
+udaw.rider.pumpkin_broken=§aThe pumpkin broke. The Horseman is stunned.
+udaw.rider.pumpkin_recovered=§cThe Horseman retrieved his pumpkin, and he is furious!
+udaw.rider.chains=§5Spectral chains!
+udaw.rider.fire_rain=§6Fire rain!
+udaw.rider.raise_dead=§8Arise, fallen!
+udaw.rider.crashed=§aThe Horseman crashed!
+udaw.rider.summon_dead=§6The Horseman summons the dead...
+udaw.rider.enraged=§4The Horseman rides with fury!
+udaw.rider.defeated=§aThe Headless Horseman has been defeated.
 
-entity.udaw:musketeer.name=Musketeer
-entity.udaw:pikeman.name=Pikeman
-entity.udaw:swordman.name=Swordman
-item.spawn_egg.entity.udaw:musketeer.name=Musketeer Spawn Egg
-item.spawn_egg.entity.udaw:pikeman.name=Pikeman Spawn Egg
-item.spawn_egg.entity.udaw:swordman.name=Swordman Spawn Egg
-entity.udaw:headless_rider.name=Headless Horseman
-item.spawn_egg.entity.udaw:headless_rider.name=Headless Horseman Spawn Egg
+####
+## Scarecrow
+####
+udaw.scarecrow.laugh=§6§oA laugh echoes across the fields of Sleepy Hollow...
+udaw.scarecrow.rider_summoned=§6§lThe Headless Horseman rides tonight!
 
-entity.udaw:cannon.name=Cannon
-entity.udaw:cannonbullet.name=Cannonball
-entity.udaw:bullet.name=Bullet
-entity.udaw:bullet2.name=Bullet II
-entity.udaw:bullet3.name=Bullet III
-entity.udaw:musket_ball.name=Musket Ball
-entity.udaw:pillagerbullet.name=Pillager Bullet
-entity.udaw:pillagercannonbullet.name=Pillager Cannonball
-entity.udaw:fish_hook.name=Fish Hook
-entity.udaw:fish_link.name=Fishing Line
-entity.udaw:grapple_hook.name=Grapple Hook
-entity.udaw:oil_bottle_v1.name=Oil Bottle
-entity.udaw:oil_bottle_v2.name=Oil Bottle
-entity.udaw:ship_deck.name=Ship Deck
-entity.udaw:zombie_fisher.name=Zombie Fisher
-item.spawn_egg.entity.udaw:zombie_fisher.name=Zombie Fisher Spawn Egg
+####
+## Weapons
+####
+udaw.weapon.oil_revert=No oil bottle in offhand -> revert
+udaw.weapon.oil_mode=1 Oil + 1 Gunpowder -> 5x bullet3 fire
+udaw.weapon.shrapnel_mode=9 Nuggets + 1 Gunpowder -> 5x bullet
+udaw.weapon.no_ammo=No ammo
+udaw.weapon.no_oil_powder=No oil/powder
+udaw.weapon.reloading=Reloading...
+udaw.weapon.shrapnel_ammo=9 Nuggets + 1 Gunpowder
+udaw.weapon.oil_ammo=1 Oil + 1 Gunpowder
+udaw.weapon.need_10_arrows=§cYou need 10 arrows to reload!
+udaw.weapon.mode.shrapnel=Mode: Shrapnel
+udaw.weapon.mode.oil=Mode: Oil Bottle
 
+####
+## Infection
+####
+udaw.infection.bar=Infection [%1$s] %2$s/100
+udaw.infection.debug_title=INF-TEST %1$s
+
+####
+## Snail - lore
+####
 udaw.snail.lore.1=These illagers have something to do with it, I saw them playing with black magic from here.
 udaw.snail.lore.2=I hope this catastrophe doesn't spread to the Nether.
 udaw.snail.lore.3=The Endermen fled to their dimension, the other mobs are hiding, I haven't seen a creeper in weeks.
 udaw.snail.lore.4=I heard those heavy armored zombies are part of the king's royal guard.
 udaw.snail.lore.5=Stay away from those illager camps, only savages are left there.
 
+####
+## Snail - humor
+####
 udaw.snail.humor.1=The creator spent months trying to make a car that looked like a snail... wait, what's a car? Oops, wrong timeline, forget it.
 udaw.snail.humor.2=There's an immortal snail chasing addon makers across the multiverse, I wonder who it could be.
 udaw.snail.humor.3=I'm also in BeforeCraft hehehehe.
 udaw.snail.humor.4=That guy Clubex never does anything.
 udaw.snail.humor.5=I'm just a snail.
 
+####
+## Snail - references
+####
 udaw.snail.ref.1=Guts and Blackpowder, hmm sounds familiar...
 udaw.snail.ref.2=Valor Mortis... good game, the heavy zombies look quite a bit like those cuirassiers.
 udaw.snail.ref.3=Pino, release the Funi Apocalypse update already!
