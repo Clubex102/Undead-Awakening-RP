@@ -12,6 +12,7 @@ Todas las versiones relevantes de Undead Awakening.
 - Todos los textos visibles del pack (raids, armas,infectión, caracol, nombres de ítems y entidades) se resuelven ahora desde estas tablas, en el idioma que tenga configurado cada jugador.
 
 ### Correcciones
+- **Custom blocks**: se añade el `blocks.json` de la raíz del Resource Pack. El pack definía `blocks/snail_block.json` pero no el fichero raíz que registra los custom blocks, como sí hacen el resto de packs con bloques personalizados.
 - **Sonidos**: se consolida la definición de sonidos en `sounds/sound_definitions.json` y `sounds/entity_sounds.json`, y se elimina el `sounds.json` obsoleto de la raíz que mezclaba dos formatos incompatibles y provocaba errores de carga.
   - Se recuperan las definiciones de sonido de entidad que solo existían en el fichero obsoleto.
   - `mob.pillager.step` y `mob.pillager.celebrate` apuntaban a sonidos inexistentes; ahora apuntan a sonidos reales.
