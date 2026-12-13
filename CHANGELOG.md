@@ -2,6 +2,19 @@
 
 Todas las versiones relevantes de Undead Awakening.
 
+## [4.6.0] - 2026-12-12
+
+### Ragdoll de muerte (piloto)
+- Nueva animación compartida `animation.corpse.*` con **4 variantes de caída**: `fall_back`, `fall_forward`, `kneel` y `spin`, todas con `hold_on_last_frame` para que el cuerpo quede tendido sin parpadear a la pose base.
+- Nuevo animation controller `controller.animation.corpse.ragdoll` que selecciona la variante según `query.mark_variant`.
+- 3 nuevos client entities del cadáver que reutilizan geometría y textura de los zombis originales:
+  - `entity/corpse_zombiecomun.entity.json` (`udaw:corpse_zombiecomun`)
+  - `entity/corpse_zombie_cuirassier.entity.json` (`udaw:corpse_zombie_cuirassier`)
+  - `entity/corpse_zombierange.entity.json` (`udaw:corpse_zombierange`)
+
+### Mantenimiento
+- Versión del manifiesto actualizada a `4.6.0`.
+
 ## [4.5.0] - 2026-12-12
 
 ### Localización completa
@@ -22,4 +35,5 @@ Todas las versiones relevantes de Undead Awakening.
 ### Mantenimiento
 - Versión del manifiesto actualizada a `4.5.0` y renombrada de "Undead Awakening 4.0" a "Undead Awakening 4.5".
 
+[4.6.0]: https://github.com/Clubex102/Undead-Awakening-RP/releases/tag/v4.6.0
 [4.5.0]: https://github.com/Clubex102/Undead-Awakening-RP/releases/tag/v4.5.0

@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.corpse.ragdoll": {
+      "initial_state": "choose",
+      "states": {
+        "choose": {
+          "transitions": [
+            { "v1": "query.mark_variant == 1.0" },
+            { "v2": "query.mark_variant == 2.0" },
+            { "v3": "query.mark_variant == 3.0" },
+            { "v4": "query.mark_variant == 4.0" }
+          ]
+        },
+        "v1": {
+          "animations": ["fall_back"]
+        },
+        "v2": {
+          "animations": ["fall_forward"]
+        },
+        "v3": {
+          "animations": ["kneel"]
+        },
+        "v4": {
+          "animations": ["spin"]
+        }
+      }
+    }
+  }
+}

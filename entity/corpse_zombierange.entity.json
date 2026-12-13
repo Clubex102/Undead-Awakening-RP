@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:corpse_zombierange",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zombierange"
+      },
+      "geometry": {
+        "default": "geometry.zombierange"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "fall_back": "animation.corpse.fall_back",
+        "fall_forward": "animation.corpse.fall_forward",
+        "kneel": "animation.corpse.kneel",
+        "spin": "animation.corpse.spin",
+        "corpse_ac": "controller.animation.corpse.ragdoll"
+      },
+      "scripts": {
+        "animate": [
+          "corpse_ac"
+        ]
+      }
+    }
+  }
+}
