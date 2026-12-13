@@ -354,6 +354,11 @@ udaw.snail.lore.2=Ojalá esta catástrofe no se extienda al Nether.
 udaw.snail.lore.3=Los Endermen huyeron a su dimensión, el resto de criaturas se esconde, hace semanas que no veo un creeper.
 udaw.snail.lore.4=He oído que esos zombis con armadura pesada forman parte de la guardia real del rey.
 udaw.snail.lore.5=Aléjate de esos campamentos de saqueadores, solo quedan salvajes allí.
+udaw.snail.lore.6=El Rey manda a sus coraceros contra la horda, pero no los veo desde ningún sitio. Hmm.
+udaw.snail.lore.7=En Sleepy Hollow hay un espantapájaros que se ríe. No es un espantapájaros normal, te lo aseguro.
+udaw.snail.lore.8=Los barcos saqueadores cruzan el mar desde el otro lado. Todavía no he averiguado de dónde vienen.
+udaw.snail.lore.9=Dicen que si te infectas y no te curas, el Abismo te reclama. Preferiría no comprobarlo.
+udaw.snail.lore.10=El jinete sin cabeza cabalga de noche. Si oyes cascos, no mires atrás, es más seguro.
 
 ####
 ## Caracol - humor
@@ -363,6 +368,11 @@ udaw.snail.humor.2=Hay un caracol inmortal persiguiendo a los creadores de addon
 udaw.snail.humor.3=Yo también estoy en BeforeCraft jejejeje.
 udaw.snail.humor.4=Ese tío Clubex nunca hace nada.
 udaw.snail.humor.5=Solo soy un caracol.
+udaw.snail.humor.6=Puse un caracol como bloque y ahora el mundo entero me trata como un mueble.
+udaw.snail.humor.7=Mi velocidad de movimiento es de 0.0, y aun así siempre llego antes que tú.
+udaw.snail.humor.8=¿Sabías que los zombis no pueden tocarme? Ventaja de llevar un bloque entero encima.
+udaw.snail.humor.9=Me han llamado "contenedor de historia" en un changelog. Muy halagador, la verdad.
+udaw.snail.humor.10=Si me pones en una caja y me das un cuerno, quizá convoque algo. O quizá no. No prometo nada.
 
 ####
 ## Caracol - referencias
@@ -372,3 +382,26 @@ udaw.snail.ref.2=Valor Mortis... buen juego, los zombis pesados se parecen basta
 udaw.snail.ref.3=Pino, ¡ya saca la actualización de Funi Apocalypse!
 udaw.snail.ref.4=Nunca me iré a Java Edition.
 udaw.snail.ref.5=Darkfall nunca saldrá del limbo de desarrollo.
+udaw.snail.ref.6=Addons de sigilo, de terror, de magia... esto ya parece una convención.
+udaw.snail.ref.7=AntesCraft tenía un caracol. BeforeCraft tiene un caracol. El caracol está en todas partes.
+udaw.snail.ref.8=Si alguien hace un addon de caracoles, le robo el trabajo. O le hago una Statue of Liberty pequeña.
+udaw.snail.ref.9=He oído que hay un addon de un pez enorme que da miedo. Ese y yo hacemos buena pareja.
+udaw.snail.ref.10=El mundo de los addons es raro. Por eso me quedo en mi bloque.
+
+####
+## Caracol - consejos
+####
+udaw.snail.tips.1=Los zombis con armadura pesada son lentos. Saucea y dispara.
+udaw.snail.tips.2=Si oyes un cuerno, agáchate. Refuerzos no significa "amigos".
+udaw.snail.tips.3=El aceite necesita una botella en la mano secundaria. Sin eso, se revierte.
+udaw.snail.tips.4=Repara el casco con madera, hierro o lana. No te dejes hundir.
+udaw.snail.tips.5=Si el Abismo te infecta, busca cómo curarte antes de que llegue a 100.
+
+####
+## Caracol - sobre sí mismo
+####
+udaw.snail.self.1=Me llaman El Caracol, pero en realidad soy un bloque con muy buenos modales.
+udaw.snail.self.2=Llevo aquí desde antes de que Existiera el mundo. Bueno, casi. Tal vez un poco después.
+udaw.snail.self.3=Mi confianza es equivalente a mi velocidad: cero. Y aun así nunca me han matado.
+udaw.snail.self.4=Estoy hecho de textura y geometría. En cierto modo, soy la experiencia más honesta del multiverso.
+udaw.snail.self.5=Si me colocas y me abandonas, seguiré aquí. Es lo único que sé hacer bien.
