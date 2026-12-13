@@ -17,14 +17,24 @@
       ],
       "animations": {
         "fall_back": "animation.corpse.fall_back",
-        "fall_forward": "animation.corpse.fall_forward",
-        "kneel": "animation.corpse.kneel",
-        "spin": "animation.corpse.spin",
-        "corpse_ac": "controller.animation.corpse.ragdoll"
+        "corpse_move": "animation.corpse.move",
+        "corpse_rotate": "animation.corpse.rotate"
       },
       "scripts": {
+        "initialize": [
+          "v.corpse_flap = 0.0;",
+          "v.corpse_dir = 0.0;",
+          "v.yaw_speed_smooth = 0.0;"
+        ],
+        "pre_animation": [
+          "v.corpse_flap = q.property('udaw:corpse_flap');",
+          "v.corpse_dir = q.property('udaw:corpse_dir');",
+          "v.yaw_speed_smooth = math.clamp(math.lerp(v.yaw_speed_smooth, q.property('udaw:corpse_yaw_speed') * 0.2, q.delta_time * 7), -90, 90);"
+        ],
         "animate": [
-          "corpse_ac"
+          "fall_back",
+          "corpse_move",
+          "corpse_rotate"
         ]
       }
     }
