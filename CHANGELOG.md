@@ -10,6 +10,7 @@ Todas las versiones relevantes de Undead Awakening.
   - Los 5 ficheros `.lang` mantienen el mismo conjunto de claves (Bedrock no hace *fallback* a `en_US`).
 - `texts/languages.json` declara los 5 idiomas.
 - Todos los textos visibles del pack (raids, armas,infectión, caracol, nombres de ítems y entidades) se resuelven ahora desde estas tablas, en el idioma que tenga configurado cada jugador.
+- El repertorio del caracol crece de 15 a **40 líneas** en 5 categorías (`lore`, `humor`, `ref`, `tips` y `self`), con 300 claves en paridad entre los 5 idiomas.
 
 ### Correcciones
 - **Custom blocks**: se añade el `blocks.json` de la raíz del Resource Pack. El pack definía `blocks/snail_block.json` pero no el fichero raíz que registra los custom blocks, como sí hacen el resto de packs con bloques personalizados.
