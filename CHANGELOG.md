@@ -7,8 +7,11 @@ Todas las versiones relevantes de Undead Awakening.
 ### Ragdoll de muerte (piloto)
 - Nueva animación compartida `animation.corpse.*`:
   - `animation.corpse.fall_back`: el desplome (`hold_on_last_frame`) para que el cuerpo quede tendido sin parpadear a la pose base.
-  - `animation.corpse.move`: capa de física al estilo Conflict Honor; inclina el torso según la velocidad (`v.corpse_flap`) y la dirección del empujón (`v.corpse_dir`).
-  - `animation.corpse.rotate`: balanceo de cabeza, brazos y piernas según el giro del cuerpo (`v.yaw_speed_smooth`, suavizado con el mismo `math.lerp` que usa Conflict Honor). El canal X levanta las extremidades del suelo en vez de arrastrarlas por él.
+  - `animation.corpse.move`: capa de física al estilo Conflict Honor; inclina el torso según la velocidad (`v.corpse_flap_eff`) y la dirección del empujón (`v.corpse_dir`).
+  - `animation.corpse.rotate`: las extremidades (cabeza, brazos, piernas) **arrastran** según la velocidad y la dirección del empujón y, además, se balancean con el giro del cuerpo (`v.yaw_speed_smooth`). El canal X las levanta del suelo en vez de dejarlas pegadas a él.
+- Las capas físicas se **suman** a la pose de desplome (Bedrock suma las animaciones por canal), así que el cuerpo se tumba y encima reacciona a la física.
+- El suavizado usa `math.max(q.delta_time, 0.05)`: en los client entities `query.delta_time` devuelve 0 y el `math.lerp` se quedaba congelado, dejando las extremidades clavadas en la pose del desplome.
+- La velocidad se suaviza con una variable que **sube rápido y baja despacio** (`v.corpse_flap_smooth`): al frenar, el cuerpo se relaja poco a poco en la pose en la que quedó en lugar de resetearse de golpe.
 - Las variables llegan desde el Behavior Pack por *entity properties* (`q.property('udaw:corpse_flap')`, etc.); `query.cape_flap_amount` se descarta porque es la query de la capa del jugador y siempre devuelve 0 en una entity.
 - La pose final es aleatoria por cadáver (`udaw:corpse_tilt`): cada uno queda tumbado en un punto ligeramente distinto (cabeza girada, brazos con distinta apertura, cuerpo algo ladeado), sin recurrir a variantes discretas de animación.
 - 3 nuevos client entities del cadáver que reutilizan geometría y textura de los zombis originales:
