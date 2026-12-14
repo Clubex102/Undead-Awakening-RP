@@ -24,19 +24,59 @@
         "initialize": [
           "v.corpse_flap = 0.0;",
           "v.corpse_dir = 0.0;",
-          "v.yaw_speed_smooth = 0.0;"
+          "v.corpse_tilt = 0.0;",
+          "v.yaw_speed_smooth = 0.0;",
+          "v.is_rendered = false;",
+          "v.trs_struct.t.x = 0; v.trs_struct.t.y = 0; v.trs_struct.t.z = 0;",
+          "v.trs_struct.r.x = 0; v.trs_struct.r.y = 0; v.trs_struct.r.z = 0;",
+          "v.trs_struct.s.x = 1; v.trs_struct.s.y = 1; v.trs_struct.s.z = 1;",
+          "v.body = v.trs_struct;",
+          "v.trs_struct.t.x = 0; v.trs_struct.t.y = 0; v.trs_struct.t.z = 0;",
+          "v.trs_struct.r.x = 0; v.trs_struct.r.y = 0; v.trs_struct.r.z = 0;",
+          "v.trs_struct.s.x = 1; v.trs_struct.s.y = 1; v.trs_struct.s.z = 1;",
+          "v.waist = v.trs_struct;",
+          "v.trs_struct.t.x = 0; v.trs_struct.t.y = 0; v.trs_struct.t.z = 0;",
+          "v.trs_struct.r.x = 0; v.trs_struct.r.y = 0; v.trs_struct.r.z = 0;",
+          "v.trs_struct.s.x = 1; v.trs_struct.s.y = 1; v.trs_struct.s.z = 1;",
+          "v.head = v.trs_struct;",
+          "v.trs_struct.t.x = 0; v.trs_struct.t.y = 0; v.trs_struct.t.z = 0;",
+          "v.trs_struct.r.x = 0; v.trs_struct.r.y = 0; v.trs_struct.r.z = 0;",
+          "v.trs_struct.s.x = 1; v.trs_struct.s.y = 1; v.trs_struct.s.z = 1;",
+          "v.rightArm = v.trs_struct;",
+          "v.trs_struct.t.x = 0; v.trs_struct.t.y = 0; v.trs_struct.t.z = 0;",
+          "v.trs_struct.r.x = 0; v.trs_struct.r.y = 0; v.trs_struct.r.z = 0;",
+          "v.trs_struct.s.x = 1; v.trs_struct.s.y = 1; v.trs_struct.s.z = 1;",
+          "v.leftArm = v.trs_struct;",
+          "v.trs_struct.t.x = 0; v.trs_struct.t.y = 0; v.trs_struct.t.z = 0;",
+          "v.trs_struct.r.x = 0; v.trs_struct.r.y = 0; v.trs_struct.r.z = 0;",
+          "v.trs_struct.s.x = 1; v.trs_struct.s.y = 1; v.trs_struct.s.z = 1;",
+          "v.rightLeg = v.trs_struct;",
+          "v.trs_struct.t.x = 0; v.trs_struct.t.y = 0; v.trs_struct.t.z = 0;",
+          "v.trs_struct.r.x = 0; v.trs_struct.r.y = 0; v.trs_struct.r.z = 0;",
+          "v.trs_struct.s.x = 1; v.trs_struct.s.y = 1; v.trs_struct.s.z = 1;",
+          "v.leftLeg = v.trs_struct;"
         ],
         "pre_animation": [
           "v.corpse_flap = q.property('udaw:corpse_flap');",
           "v.corpse_dir = q.property('udaw:corpse_dir');",
-          "v.yaw_speed_smooth = math.clamp(math.lerp(v.yaw_speed_smooth, q.property('udaw:corpse_yaw_speed') * 0.2, q.delta_time * 7), -90, 90);"
+          "v.corpse_tilt = q.property('udaw:corpse_tilt');",
+          "v.yaw_speed_smooth = math.clamp(math.lerp(v.yaw_speed_smooth, q.property('udaw:corpse_yaw_speed') * 0.2, q.delta_time * 7), -90, 90);",
+          "v.body = v.is_rendered ? v.body : q.bone_orientation_trs('body');",
+          "v.waist = v.is_rendered ? v.waist : q.bone_orientation_trs('waist');",
+          "v.head = v.is_rendered ? v.head : q.bone_orientation_trs('head');",
+          "v.rightArm = v.is_rendered ? v.rightArm : q.bone_orientation_trs('rightArm');",
+          "v.leftArm = v.is_rendered ? v.leftArm : q.bone_orientation_trs('leftArm');",
+          "v.rightLeg = v.is_rendered ? v.rightLeg : q.bone_orientation_trs('rightLeg');",
+          "v.leftLeg = v.is_rendered ? v.leftLeg : q.bone_orientation_trs('leftLeg');",
+          "v.is_rendered = true;"
         ],
         "animate": [
           "fall_back",
           "corpse_move",
           "corpse_rotate"
         ]
-      }
+      },
+      "queryable_geometry": "geometry.zombiecuirassier"
     }
   }
 }

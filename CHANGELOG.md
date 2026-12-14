@@ -8,8 +8,9 @@ Todas las versiones relevantes de Undead Awakening.
 - Nueva animación compartida `animation.corpse.*`:
   - `animation.corpse.fall_back`: el desplome (`hold_on_last_frame`) para que el cuerpo quede tendido sin parpadear a la pose base.
   - `animation.corpse.move`: capa de física al estilo Conflict Honor; inclina el torso según la velocidad (`v.corpse_flap`) y la dirección del empujón (`v.corpse_dir`).
-  - `animation.corpse.rotate`: balanceo de cabeza, brazos y piernas según el giro del cuerpo (`v.yaw_speed_smooth`, suavizado con el mismo `math.lerp` que usa Conflict Honor).
+  - `animation.corpse.rotate`: balanceo de cabeza, brazos y piernas según el giro del cuerpo (`v.yaw_speed_smooth`, suavizado con el mismo `math.lerp` que usa Conflict Honor). El canal X levanta las extremidades del suelo en vez de arrastrarlas por él.
 - Las variables llegan desde el Behavior Pack por *entity properties* (`q.property('udaw:corpse_flap')`, etc.); `query.cape_flap_amount` se descarta porque es la query de la capa del jugador y siempre devuelve 0 en una entity.
+- La pose final es aleatoria por cadáver (`udaw:corpse_tilt`): cada uno queda tumbado en un punto ligeramente distinto (cabeza girada, brazos con distinta apertura, cuerpo algo ladeado), sin recurrir a variantes discretas de animación.
 - 3 nuevos client entities del cadáver que reutilizan geometría y textura de los zombis originales:
   - `entity/corpse_zombiecomun.entity.json` (`udaw:corpse_zombiecomun`)
   - `entity/corpse_zombie_cuirassier.entity.json` (`udaw:corpse_zombie_cuirassier`)

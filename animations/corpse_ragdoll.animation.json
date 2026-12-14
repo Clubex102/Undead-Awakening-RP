@@ -12,7 +12,7 @@
             "0.42": [-98.0, 0.0, 0.0],
             "0.6": [-86.0, 0.0, 0.0],
             "0.78": [-93.0, 0.0, 0.0],
-            "0.95": [-90.0, 0.0, 0.0]
+            "0.95": [-90.0, 0.0, "v.corpse_tilt * 4.0"]
           },
           "position": {
             "0.0": [0.0, 0.0, 0.0],
@@ -28,7 +28,7 @@
             "0.0": [0.0, 0.0, 0.0],
             "0.42": [-4.0, 0.0, 0.0],
             "0.75": [2.0, 0.0, 0.0],
-            "1.0": [0.0, 0.0, 0.0]
+            "1.0": ["v.corpse_tilt * 3.0", 0.0, 0.0]
           }
         },
         "head": {
@@ -37,7 +37,7 @@
             "0.3": [12.0, 0.0, 0.0],
             "0.55": [-18.0, 0.0, 6.0],
             "0.75": [-6.0, 0.0, 4.0],
-            "0.95": [-12.0, 0.0, 5.0]
+            "0.95": ["-12.0 + v.corpse_tilt * 5.0", 0.0, "5.0 + v.corpse_tilt * 6.0"]
           }
         },
         "rightArm": {
@@ -46,7 +46,7 @@
             "0.28": [-70.0, 0.0, -20.0],
             "0.55": [-20.0, 0.0, -32.0],
             "0.8": [-35.0, 0.0, -26.0],
-            "1.05": [-30.0, 0.0, -28.0]
+            "1.05": ["-30.0 - v.corpse_tilt * 4.0", 0.0, "-28.0 + v.corpse_tilt * 6.0"]
           }
         },
         "leftArm": {
@@ -55,7 +55,7 @@
             "0.32": [-64.0, 0.0, 18.0],
             "0.58": [-16.0, 0.0, 30.0],
             "0.85": [-30.0, 0.0, 24.0],
-            "1.1": [-26.0, 0.0, 26.0]
+            "1.1": ["-26.0 - v.corpse_tilt * 4.0", 0.0, "26.0 - v.corpse_tilt * 6.0"]
           }
         },
         "rightLeg": {
@@ -63,7 +63,7 @@
             "0.0": [0.0, 0.0, 0.0],
             "0.45": [10.0, 0.0, 0.0],
             "0.75": [6.0, 0.0, 4.0],
-            "1.0": [8.0, 0.0, 3.0]
+            "1.0": [8.0, 0.0, "3.0 + v.corpse_tilt * 4.0"]
           }
         },
         "leftLeg": {
@@ -71,7 +71,7 @@
             "0.0": [0.0, 0.0, 0.0],
             "0.5": [14.0, 0.0, 0.0],
             "0.8": [9.0, 0.0, -5.0],
-            "1.05": [11.0, 0.0, -4.0]
+            "1.05": [11.0, 0.0, "-4.0 - v.corpse_tilt * 4.0"]
           }
         }
       }
@@ -81,9 +81,9 @@
       "bones": {
         "body": {
           "rotation": [
-            "math.clamp((math.lerp(0.0, 120.0, v.corpse_flap) - 6.0) * v.corpse_dir * 0.35, -45.0, 45.0)",
+            "math.clamp(math.max(0.0, math.lerp(0.0, 120.0, v.corpse_flap) - 6.0) * v.corpse_dir * 0.35, -45.0, 45.0)",
             0.0,
-            "math.clamp(math.sin(query.anim_time * 12.0) * (math.lerp(0.0, 40.0, v.corpse_flap) - 6.0) * 0.45, -18.0, 18.0)"
+            "math.clamp(math.sin(query.anim_time * 12.0) * math.max(0.0, math.lerp(0.0, 40.0, v.corpse_flap) - 6.0) * 0.45, -18.0, 18.0)"
           ]
         }
       }
@@ -92,19 +92,19 @@
       "loop": true,
       "bones": {
         "head": {
-          "rotation": [0.0, 0.0, "v.yaw_speed_smooth * 0.6"]
+          "rotation": ["v.yaw_speed_smooth * 0.25", 0.0, "v.yaw_speed_smooth * 0.6"]
         },
         "rightArm": {
-          "rotation": [0.0, 0.0, "v.yaw_speed_smooth"]
+          "rotation": ["v.yaw_speed_smooth * 0.35", 0.0, "v.yaw_speed_smooth"]
         },
         "leftArm": {
-          "rotation": [0.0, 0.0, "v.yaw_speed_smooth"]
+          "rotation": ["v.yaw_speed_smooth * 0.35", 0.0, "v.yaw_speed_smooth"]
         },
         "rightLeg": {
-          "rotation": [0.0, 0.0, "v.yaw_speed_smooth * 0.7"]
+          "rotation": ["v.yaw_speed_smooth * 0.2", 0.0, "v.yaw_speed_smooth * 0.7"]
         },
         "leftLeg": {
-          "rotation": [0.0, 0.0, "v.yaw_speed_smooth * 0.7"]
+          "rotation": ["v.yaw_speed_smooth * 0.2", 0.0, "v.yaw_speed_smooth * 0.7"]
         }
       }
     }
