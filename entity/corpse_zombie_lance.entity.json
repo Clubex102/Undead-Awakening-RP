@@ -1,0 +1,88 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:corpse_zombie_lance",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zombie_lance.png"
+      },
+      "geometry": {
+        "default": "geometry.zombie_lance"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "fall_back": "animation.corpse.fall_back",
+        "fall_forward": "animation.corpse.fall_forward",
+        "fall_side_left": "animation.corpse.fall_side_left",
+        "fall_side_right": "animation.corpse.fall_side_right",
+        "fall_back_twist": "animation.corpse.fall_back_twist",
+        "fall_forward_curl": "animation.corpse.fall_forward_curl",
+        "fall_back_propped": "animation.corpse.fall_back_propped",
+        "fall_side_dive": "animation.corpse.fall_side_dive",
+        "fall_back_limp": "animation.corpse.fall_back_limp",
+        "corpse_move": "animation.corpse.move",
+        "corpse_rotate": "animation.corpse.rotate"
+      },
+      "scripts": {
+        "initialize": [
+          "v.corpse_flap = 0.0;",
+          "v.corpse_dir = 0.0;",
+          "v.corpse_tilt = 0.0;",
+          "v.corpse_variant = 0;",
+          "v.variant_locked = false;",
+          "v.corpse_flap_smooth = 0.0;",
+          "v.corpse_flap_eff = 0.0;",
+          "v.yaw_speed_smooth = 0.0;"
+        ],
+        "pre_animation": [
+          "v.corpse_flap = q.property('udaw:corpse_flap');",
+          "v.corpse_dir = q.property('udaw:corpse_dir');",
+          "v.corpse_tilt = q.property('udaw:corpse_tilt');",
+          "v.corpse_variant_prop = q.property('udaw:corpse_variant');",
+          "v.corpse_variant = v.variant_locked ? v.corpse_variant : v.corpse_variant_prop;",
+          "v.variant_locked = v.corpse_variant_prop > 0;",
+          "v.corpse_flap_smooth = v.corpse_flap > v.corpse_flap_smooth ? math.lerp(v.corpse_flap_smooth, v.corpse_flap, math.max(q.delta_time, 0.05) * 12.0) : math.lerp(v.corpse_flap_smooth, 0.0, math.max(q.delta_time, 0.05) * 0.7);",
+          "v.corpse_flap_eff = math.max(v.corpse_flap, v.corpse_flap_smooth);",
+          "v.yaw_speed_smooth = math.clamp(math.lerp(v.yaw_speed_smooth, q.property('udaw:corpse_yaw_speed') * 0.2, math.max(q.delta_time, 0.05) * 7), -90, 90);"
+        ],
+        "animate": [
+          {
+            "fall_back": "v.corpse_variant == 0 || v.corpse_variant == 1"
+          },
+          {
+            "fall_forward": "v.corpse_variant == 2"
+          },
+          {
+            "fall_side_left": "v.corpse_variant == 3"
+          },
+          {
+            "fall_side_right": "v.corpse_variant == 4"
+          },
+          {
+            "fall_back_twist": "v.corpse_variant == 5"
+          },
+          {
+            "fall_forward_curl": "v.corpse_variant == 6"
+          },
+          {
+            "fall_back_propped": "v.corpse_variant == 7"
+          },
+          {
+            "fall_side_dive": "v.corpse_variant == 8"
+          },
+          {
+            "fall_back_limp": "v.corpse_variant == 9"
+          },
+          "corpse_move",
+          "corpse_rotate"
+        ]
+      },
+      "queryable_geometry": "geometry.zombie_lance"
+    }
+  }
+}

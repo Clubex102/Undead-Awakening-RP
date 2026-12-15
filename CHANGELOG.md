@@ -25,6 +25,20 @@ Todas las versiones relevantes de Undead Awakening.
   - `entity/corpse_zombie_cuirassier.entity.json` (`udaw:corpse_zombie_cuirassier`)
   - `entity/corpse_zombierange.entity.json` (`udaw:corpse_zombierange`)
 
+### Ragdoll extendido a todos los zombis del pack
+- El ragdoll deja de ser un piloto: ahora **los 15 zombis** del pack dejan un cadáver al morir. Los 12 nuevos reutilizan las mismas 9 variantes de caída y las mismas capas físicas (`move`/`rotate`), pero cada uno necesita su propia variante de animación porque sus geometrías no comparten esqueleto.
+- 6 ficheros de animación nuevos, derivados de `animations/corpse_ragdoll.animation.json` y **adaptados al esquema de huesos real de cada modelo**:
+  - `animations/corpse_ragdoll_miner.animation.json` (`zombieminer`): compensa la *bind pose* de cabeza y brazos, que en ese modelo no están en cero.
+  - `animations/corpse_ragdoll_pl.animation.json` (`plzombie`): el brazo izquierdo del modelo tiene una *bind pose* de casi -100° en X.
+  - `animations/corpse_ragdoll_tnt.animation.json` (`zombietnt`): el brazo izquierdo **cuelga del brazo derecho**, así que su rotación y su posición se calculan con matrices para que no gire dos veces ni se despegue del hombro.
+  - `animations/corpse_ragdoll_shovel.animation.json` (`zombie_shovel`): el brazo izquierdo es un hueso **raíz** (no cuelga del torso), así que se le calculan la rotación y el desplazamiento con matrices para que siga al torso y quede anclado al hombro.
+  - `animations/corpse_ragdoll_pillager.animation.json` (`pillagerzombie`): los brazos se llaman `rightarm`/`leftarm` en minúscula y el hueso `body` tiene el pivote en los pies, así que el torso no puede inclinarse con él.
+  - `animations/corpse_ragdoll_bodyroot.animation.json` (`zombie_fisher`, `zombie_boarder`, `vindicatorzombie`, `evocatorzombie`): la raíz es el hueso `body` (pivote y=24) en vez de `waist` (y=12); el offset de posición y el desplazamiento longitudinal se compensan para que el cuerpo caiga en el mismo sitio que en el resto de zombis. El fichero incluye las piernas `rightLeg`/`leftLeg` y `leg0`/`leg1` (vindicator) a la vez, porque un mismo archivo puede contener los dos juegos de nombres y el motor ignora los huesos que no existen en cada modelo.
+  - `zombie_lance`, `zombie_igniter` y `zombiewc` reutilizan el esquema estándar (`animations/corpse_ragdoll.animation.json`).
+- Las compensaciones se han calculado **sobre la geometría real** de cada modelo (pivotes, *bind pose* y jerarquía de huesos), no a ojo: el giro final de cada hueso es `bind + animación`, y los huesos que no existen en un modelo se ignoran solos.
+- 12 client entities de cadáver nuevos, con la geometría y la textura exactas del zombi original:
+  - `entity/corpse_zombieminer.entity.json`, `entity/corpse_zombie_lance.entity.json`, `entity/corpse_zombie_igniter.entity.json`, `entity/corpse_zombie_shovel.entity.json`, `entity/corpse_zombiewc.entity.json`, `entity/corpse_zombie_fisher.entity.json`, `entity/corpse_zombie_boarder.entity.json`, `entity/corpse_plzombie.entity.json`, `entity/corpse_pillagerzombie.entity.json`, `entity/corpse_vindicatorzombie.entity.json`, `entity/corpse_evocatorzombie.entity.json` y `entity/corpse_zombietnt.entity.json`.
+
 ### Mantenimiento
 - Versión del manifiesto actualizada a `4.6.0`.
 
