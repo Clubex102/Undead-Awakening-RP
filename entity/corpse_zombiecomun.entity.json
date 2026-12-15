@@ -25,7 +25,6 @@
         "fall_back_propped": "animation.corpse.fall_back_propped",
         "fall_side_dive": "animation.corpse.fall_side_dive",
         "fall_back_limp": "animation.corpse.fall_back_limp",
-        "corpse_fall": "controller.animation.corpse.fall",
         "corpse_move": "animation.corpse.move",
         "corpse_rotate": "animation.corpse.rotate"
       },
@@ -89,7 +88,15 @@
           "v.is_rendered = true;"
         ],
         "animate": [
-          "corpse_fall",
+          { "fall_back": "v.corpse_variant == 0 || v.corpse_variant == 1" },
+          { "fall_forward": "v.corpse_variant == 2" },
+          { "fall_side_left": "v.corpse_variant == 3" },
+          { "fall_side_right": "v.corpse_variant == 4" },
+          { "fall_back_twist": "v.corpse_variant == 5" },
+          { "fall_forward_curl": "v.corpse_variant == 6" },
+          { "fall_back_propped": "v.corpse_variant == 7" },
+          { "fall_side_dive": "v.corpse_variant == 8" },
+          { "fall_back_limp": "v.corpse_variant == 9" },
           "corpse_move",
           "corpse_rotate"
         ]
