@@ -39,6 +39,10 @@ Todas las versiones relevantes de Undead Awakening.
 - 12 client entities de cadáver nuevos, con la geometría y la textura exactas del zombi original:
   - `entity/corpse_zombieminer.entity.json`, `entity/corpse_zombie_lance.entity.json`, `entity/corpse_zombie_igniter.entity.json`, `entity/corpse_zombie_shovel.entity.json`, `entity/corpse_zombiewc.entity.json`, `entity/corpse_zombie_fisher.entity.json`, `entity/corpse_zombie_boarder.entity.json`, `entity/corpse_plzombie.entity.json`, `entity/corpse_pillagerzombie.entity.json`, `entity/corpse_vindicatorzombie.entity.json`, `entity/corpse_evocatorzombie.entity.json` y `entity/corpse_zombietnt.entity.json`.
 
+### Animaciones del jugador (modelo guía)
+- Se añade `models/humanoid_model.geo.json` (`geometry.humanoid_model`): un esqueleto humanoid de referencia, limpio y sin enlazar a las texturas de los zombis, para trabajar las animaciones del jugador sin ensuciar los modelos del pack.
+- `animations/humanoid.custom.animation.json` se retoca sobre ese esqueleto: `animation.humanoid.tackled` reparte el movimiento entre los huesos `body` (la inclinación del torso) y `root` (el volteo de -90°), y se reajustan las posiciones de cabeza y brazos a esa nueva base.
+
 ### Textos del asedio
 - El descanso entre oleadas pasa de 30 s a 20 s: se actualizan `udaw.raid.nextwave` y `udaw.raid.nextwave.death` en los 5 idiomas (`en_US`, `es_ES`, `es_MX`, `pt_BR` y `pt_PT`).
 
