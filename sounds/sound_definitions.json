@@ -8,7 +8,7 @@
                 "sounds/mob/zombie/step1",
                 "sounds/mob/zombie/step2",
                 "sounds/mob/zombie/step3",
-                "sounds/mob/zombie/step3",
+                "sounds/mob/zombie/step4",
                 "sounds/mob/zombie/step5"
             ]
         },
@@ -133,7 +133,8 @@
             "max_distance" : null,
             "sounds" : ["sounds/mob/zombie/death",
         "sounds/mob/zombie/death2",
-        "sounds/mob/zombie/death1"]
+        "sounds/mob/zombie/death1",
+        "sounds/mob/zombie/death3"]
         },
         "mob.zombie.ambient" : {
             "category" : "hostile",
@@ -149,9 +150,36 @@
             "max_distance" : null,
             "sounds" : [
                 "sounds/mob/zombie/hurt1",
-                "sounds/mob/zombie/hurt2"
+                "sounds/mob/zombie/hurt2",
+                "sounds/mob/zombie/hurt3",
+                "sounds/mob/zombie/hurt4"
               ]
-              
+               
+            },
+            "udaw.zombie.remedy": {
+                "category": "player",
+                "max_distance": null,
+                "sounds": [
+                    "sounds/mob/zombie/remedy"
+                ]
+            },
+            "udaw.zombie.unfect": {
+                "category": "player",
+                "max_distance": null,
+                "sounds": [
+                    "sounds/mob/zombie/unfect"
+                ]
+            },
+            "udaw.zombie.woodbreak": {
+                "category": "hostile",
+                "max_distance": null,
+                "sounds": [
+                    "sounds/mob/zombie/woodbreak",
+                    "sounds/mob/zombie/wood1",
+                    "sounds/mob/zombie/wood2",
+                    "sounds/mob/zombie/wood3",
+                    "sounds/mob/zombie/wood4"
+                ]
             },
             "reload1":{
                 "category": "player",

@@ -112,6 +112,22 @@
                     "death":     { "sound": "mob.zombie.death",      "volume": 1.0, "pitch": 1.0 },
                     "step":      { "sound": "mob.zombie.step",      "volume": 0.15, "pitch": 1.0 }
                 }
+            },
+            "udaw:zombie_fisher": {
+                "events": {
+                    "ambient":   { "sound": "mob.zombie.ambient",    "volume": 1.0, "pitch": 1.0 },
+                    "hurt":      { "sound": "mob.zombie.hurt",       "volume": 1.0, "pitch": 1.0 },
+                    "death":     { "sound": "mob.zombie.death",      "volume": 1.0, "pitch": 1.0 },
+                    "step":      { "sound": "mob.zombie.step",      "volume": 0.15, "pitch": 1.0 }
+                }
+            },
+            "udaw:zombie_boarder": {
+                "events": {
+                    "ambient":   { "sound": "mob.zombie.ambient",    "volume": 1.0, "pitch": 1.0 },
+                    "hurt":      { "sound": "mob.zombie.hurt",       "volume": 1.0, "pitch": 1.0 },
+                    "death":     { "sound": "mob.zombie.death",      "volume": 1.0, "pitch": 1.0 },
+                    "step":      { "sound": "mob.zombie.step",      "volume": 0.15, "pitch": 1.0 }
+                }
             }
         }
     }

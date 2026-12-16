@@ -4,6 +4,15 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Sonidos: los zombis vuelven a hablar
+- **Los 35 bancos de sonido `.fsb` del pack se convierten a `.ogg` (Vorbis)**. Hasta ahora Bedrock no los reproducia nunca: el motor solo busca ficheros `.ogg`, y `sound_definitions.json` apuntaba a rutas sin extension (`sounds/mob/zombie/say1`) que solo existian como `.fsb`. Por eso no se oia ni un grunido ni el golpe de los zombis.
+  - Los `.fsb` originales (FMOD FSB5/FADPCM) se decodifican con `vgmstream` y se re-codifican a OGG/Vorbis **mono 44100 Hz**, con el **mismo nombre base**, de modo que ninguna ruta de `sound_definitions.json` cambia.
+  - El pico de cada fichero se normaliza al 0,99 si venia clippings (los ADPCM de FMOD pueden pasarse de 1,0) y se comprueba la cabecera `OggS` de cada salida: **los 49 `.ogg` del pack son OGG validos**.
+- **4 ficheros que decian ser `.ogg` no lo eran**: `death.ogg`, `hurt1.ogg` y `woodbreak.ogg` eran bancos FSB5 **renombrados** a `.ogg`, y `cuirassier_charge (1).ogg` era un MP3 renombrado. Todos se han convertido a OGG Vorbis de verdad.
+- **Voz para los dos zombis que estaban mudos**: `udaw:zombie_fisher` y `udaw:zombie_boarder` no tenian entrada en `entity_sounds.json` ni `minecraft:ambient_sound_interval` en su entidad, asi que no gritaban, se quejaban ni sonaban al morir.
+- **Mas variedad donde ya habia sonido**: el grunido usa `say1..say3`, la muerte `death..death3`, el golpe `hurt1..hurt4` y las pisadas `step1..step5` (antes `step3` estaba duplicado y `step4` no se usaba nunca).
+- **Los sonidos de infeccion que estaban muertos pasan a estar cableados**: `remedy`, `unfect` y `woodbreak`/`wood1..wood4` tenian su audio convertido pero ninguna definicion de sonido, asi que no se podian reproducir. Ahora tienen entrada en `sound_definitions.json` (`udaw.zombie.remedy`, `udaw.zombie.unfect`, `udaw.zombie.woodbreak`).
+
 ### Ragdoll de muerte (piloto)
 - Nueva animación compartida `animation.corpse.*`:
   - `animation.corpse.fall_back`: el desplome (`hold_on_last_frame`) para que el cuerpo quede tendido sin parpadear a la pose base.
