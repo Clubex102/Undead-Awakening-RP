@@ -342,6 +342,14 @@ udaw.weapon.mode.shrapnel=Mode: Shrapnel
 udaw.weapon.mode.oil=Mode: Oil Bottle
 
 ####
+## Sabers - slash mode
+####
+udaw.sable.mode.up=Upward slash
+udaw.sable.mode.down=Downward slash
+udaw.sable.mode.left=Left-to-right slash
+udaw.sable.mode.right=Right-to-left slash
+
+####
 ## Infection
 ####
 udaw.infection.bar=Infection [%1$s] %2$s/100

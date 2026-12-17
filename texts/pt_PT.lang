@@ -341,6 +341,14 @@ udaw.weapon.mode.shrapnel=Modo: Estilhaços
 udaw.weapon.mode.oil=Modo: Garrafa de óleo
 
 ####
+## Sabres - modo de corte
+####
+udaw.sable.mode.up=Corte para cima
+udaw.sable.mode.down=Corte para baixo
+udaw.sable.mode.left=Corte da esquerda para a direita
+udaw.sable.mode.right=Corte da direita para a esquerda
+
+####
 ## Infecção
 ####
 udaw.infection.bar=Infecção [%1$s] %2$s/100

@@ -341,6 +341,14 @@ udaw.weapon.mode.shrapnel=Modo: Perdigones
 udaw.weapon.mode.oil=Modo: Botella de aceite
 
 ####
+## Sables - modo de tajo
+####
+udaw.sable.mode.up=Tajo ascendente
+udaw.sable.mode.down=Tajo descendente
+udaw.sable.mode.left=Corte de izquierda a derecha
+udaw.sable.mode.right=Corte de derecha a izquierda
+
+####
 ## Infección
 ####
 udaw.infection.bar=Infección [%1$s] %2$s/100
