@@ -11,7 +11,7 @@ Todas las versiones relevantes de Undead Awakening.
   - `animation.humanoid.sable_tpp_left`: corte de izquierda a derecha (impacto en el 0,50 s).
   - `animation.humanoid.sable_tpp_right`: corte de derecha a izquierda (impacto en el 0,60 s).
 - Los huesos que usan son los del jugador (`rightArm`), igual que el resto de animaciones del sable: **no se cambia el nombre de ningun hueso**.
-- El modo de tajo se muestra en el action bar con una flecha, asi que hacen falta 4 claves nuevas de texto en los 5 idiomas: `udaw.sable.mode.up`, `udaw.sable.mode.down`, `udaw.sable.mode.left` y `udaw.sable.mode.right`.
+- El modo de tajo se muestra en el action bar **solo con la flecha** (↑ ↓ ← →), sin texto: asi no tapa los mensajes del resto del pack. Por eso **no hacen falta claves de texto** para los modos (se retiran las que se habian añadido).
 
 ### Sonidos: los zombis vuelven a hablar
 - **Los 35 bancos de sonido `.fsb` del pack se convierten a `.ogg` (Vorbis)**. Hasta ahora Bedrock no los reproducia nunca: el motor solo busca ficheros `.ogg`, y `sound_definitions.json` apuntaba a rutas sin extension (`sounds/mob/zombie/say1`) que solo existian como `.fsb`. Por eso no se oia ni un grunido ni el golpe de los zombis.
