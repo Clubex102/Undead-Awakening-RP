@@ -4,6 +4,11 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Sables: los 4 tajos tambien en primera persona
+- En primera persona el sable **se salia de la pantalla** al atacar: los tajos giran `rightArm`, y ese mismo hueso es el que sujeta el arma delante de la camara.
+- Cada tajo tiene ahora su propio recorrido en primera persona, segun el modo: ↑ cae de arriba abajo, ↓ sube de abajo arriba, ← barre de izquierda a derecha y → de derecha a izquierda. La hoja cruza la mira en el momento del impacto.
+- La tercera persona no cambia. Los 4 tajos los genera `tools/generate-sable-fpp.mjs` (los recorridos estan al principio del fichero): no se editan a mano.
+
 ### Ragdoll procedural
 - Se retiran las 9 caidas pre hechas y sus 7 ficheros de animacion. Cada cadaver **simula su caida en Molang**, fotograma a fotograma: pelvis, torso, cabeza, brazos y piernas son pendulos con gravedad, inercia, limites de articulacion, suelo y rozamiento. Dos muertes nunca son iguales.
 - El suelo es el plano del propio cadaver: **no hay colision real con el mundo** ni coste de scripts por hueso. A los 3 s la simulacion se duerme.
