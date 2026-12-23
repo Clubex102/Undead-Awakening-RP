@@ -10,6 +10,10 @@ Todas las versiones relevantes de Undead Awakening.
 - El modelo gana dos huesos, `root_item3` (bala) y `root_item4` (polvora). Los demas no cambian.
 - Las tres animaciones las genera `tools/generate-arquebus-reload.mjs`: no se editan a mano. Si cambia el audio, basta con corregir la tabla `SOUND`.
 
+### Flintlock: recarga nueva en primera y tercera persona
+- La varilla sale de su funda, entra por el canon, aplasta dos veces, sale y se guarda, al ritmo de `reload2.ogg`. La mano izquierda la lleva en las dos vistas. Sigue durando 3 s.
+- Las animaciones las genera `tools/generate-flintlock-reload.mjs`. Lo comun con el arcabuz esta en `tools/reload-kit.mjs`.
+
 ### Arreglos
 - **La recarga de la flintlock no se veia en algunos dispositivos**: el attachable de `flintlockgun_unusable` se declaraba para `udaw:flintlockgun`, asi que dos attachables competian por la misma arma y ganaba el ultimo en cargarse. Lo mismo pasaba con `arcabuz_unusable`.
 

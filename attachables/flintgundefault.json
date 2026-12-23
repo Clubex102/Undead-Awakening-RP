@@ -12,10 +12,6 @@
             "textures": {
                 "default": "textures/items/texture_gun"
             },
-            "sound_effects": {
-                "reload": "reload2"
-            },
-            
             "geometry": {
                 "default": "geometry.flint_gun"
             },
@@ -24,6 +20,8 @@
             ],
             "animations": {
                 "tpp": "animation.gun.thirdperson",
+                "tpp_reload": "animation.gun.thirdpersonreload",
+                "tpp_controller": "controller.animation.gun_tpp",
                 "fpp_shot": "animation.gun.reload",
                 "fpp_hold": "animation.gun.firstpersonempty",
                 "controller": "controller.animation.gun",
@@ -33,7 +31,7 @@
             "scripts": {
                 "animate": [
                     {
-                        "tpp": "!c.is_first_person"
+                        "tpp_controller": "!c.is_first_person"
                     }, 
                     {
                         "controller": "c.is_first_person"

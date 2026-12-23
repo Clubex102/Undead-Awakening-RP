@@ -20,6 +20,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { add, apply, boneAngles, boneMatrix, compose, flip, frame, length, mix, mul, sub, thin, transpose, unit } from "./bone-math.mjs";
+import { BIND_ORIGIN, FP, FP_ARM, LEFT_ARM, RIGHT_ARM, RIGHT_ITEM, animation, cam, camDir, clamp01, dual, hit, kick, leftArm, objectEnd, pulse, smooth, track, visible } from "./reload-kit.mjs";
 
 const RP = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (path) => JSON.parse(readFileSync(join(RP, path), "utf8").replace(/^\uFEFF/, ""));
@@ -55,14 +56,6 @@ const FLASK_SPOUT = [0, 0.766, 0.643];   // hacia donde apunta el pitorro
 
 /* ================= JUGADOR ================= */
 
-const RIGHT_ARM = [-5, 22, 0];
-const LEFT_ARM = [5, 22, 0];
-const RIGHT_ITEM = [-6, 15, 1];
-const BIND_ORIGIN = [0, 24, 0];
-const LEFT_HAND = [6, 12.6, 0];
-const CAMERA_Y = 27.41;
-// Pose vanilla de rightArm en primera persona.
-const FP_ARM = { rotation: [95, -45, 115], position: [13.5, -10, 12], item: [0, 0, -1] };
 // Poses de sujetar el arma en tercera persona (animation.udaw.arquebus.arm_hold).
 const TP_HOLD_RIGHT = { rotation: [-75, 0, 0], position: [0, 0, -1] };
 const TP_HOLD_LEFT = { rotation: [-90, 45, 0], position: [-1, 0, -1.5] };
@@ -71,25 +64,7 @@ const ANIMS = readJson("animations/arquebus.animation.json").animations;
 const NAME = "animation.udaw.arquebus.";
 const staticPose = (name) => ANIMS[NAME + name].bones[GUN];
 
-/* ================= CURVAS ================= */
-
-const smooth = (u) => u * u * (3 - 2 * u);
-const clamp01 = (u) => Math.max(0, Math.min(1, u));
-
-/** Interpola fotogramas { t, v } con arranque y frenada suaves (o `ease`). */
-function track(keys, t) {
-    if (t <= keys[0].t) return keys[0].v;
-    const i = keys.findIndex((k) => k.t >= t);
-    if (i < 0) return keys.at(-1).v;
-    const [a, b] = [keys[i - 1], keys[i]];
-    const u = clamp01((t - a.t) / (b.t - a.t));
-    return mix(a.v, b.v, (b.ease ?? smooth)(u));
-}
-const hit = (u) => u * u;        // acelera hasta el golpe
-const kick = (u) => 1 - (1 - u) ** 2;
-
-/** Sacudida del arma: 1 en el instante del golpe y se apaga. */
-const pulse = (t, at, width) => (t < at ? 0 : Math.exp(-(t - at) / width) * (1 - smooth(clamp01((t - at - width * 3) / width))));
+/** Sacudida del arma con los golpes. */
 const jolt = (t) => pulse(t, SOUND.thump[0], 0.06) + pulse(t, SOUND.thump[1], 0.06) + 0.45 * pulse(t, SOUND.ball[1], 0.05) + 0.3 * pulse(t, SOUND.ball[0], 0.05);
 
 /* ================= BAQUETA (en el espacio del arma) ================= */
@@ -152,9 +127,6 @@ function blendGun(a, b, u) {
     const R = compose(frame(mix(x[0], y[0], u), mix(x[1], y[1], u)), transpose(GUN_AXES));
     return { R, at: sub(at, apply(R, flip(sub([1.2, 5, 2], MODEL[GUN].pivot)))) };
 }
-
-const cam = ([right, up, ahead]) => [-right, up + CAMERA_Y, ahead];
-const camDir = ([right, up, ahead]) => [-right, up, ahead];
 
 const VIEWS = {
     // Coordenadas de camara: [derecha, arriba, delante].
@@ -298,14 +270,6 @@ const childFor = (gun, bone, at, R, near) => ({
     position: sub(flip(apply(transpose(gun.R), sub(at, gun.at))), sub(MODEL[bone].pivot, MODEL[GUN].pivot)),
 });
 
-/** Brazo izquierdo con la palma en `hand` y el hombro hacia `shoulder`. */
-const ARM_AXES = frame([0, 1, 0], flip([0, 0, 1]));
-function leftArm(hand, shoulder, back, scale, near) {
-    const R = compose(frame(sub(shoulder, hand), back), transpose(ARM_AXES));
-    const at = sub(hand, apply(R, flip(sub(LEFT_HAND, LEFT_ARM)).map((x, i) => x * scale[i])));
-    return { rotation: boneAngles(R, near), position: sub(flip(at), LEFT_ARM) };
-}
-
 /** Brazo derecho en tercera persona: sujeta el arma por la madera. */
 const TP_GRIP = [1.2, 4.6, 0.5];
 const RIGHT_AXES = frame([0, 1, 0], flip([0, 0, 1]));
@@ -342,12 +306,6 @@ function channel(samples, key, tolerance) {
     return thin(samples.map((s) => ({ t: s.t, v: s[key] })), tolerance);
 }
 
-/** Aparece o desaparece de golpe (la escala no se interpola). */
-const visible = (from, to) => [
-    ...(from > 0 ? [{ t: 0, v: [0, 0, 0] }, { t: from, pre: [0, 0, 0], v: [1, 1, 1] }] : [{ t: 0, v: [1, 1, 1] }]),
-    { t: to, pre: [1, 1, 1], v: [0, 0, 0] },
-];
-
 function gunAnimation(view, armAt, item, startPose) {
     const root = sample((t, near) => rootFor(gunAt(view, t), armAt(t), item, near), startPose.rotation);
     const rod = TIMES.map((t) => ({ t, position: rodOffset(t) }));
@@ -380,36 +338,6 @@ function gunAnimation(view, armAt, item, startPose) {
 
 /* ================= ESCRITURA ================= */
 
-const FP = "variable.is_first_person && !variable.is_paperdoll";
-const num = (x, d = 3) => String(+x.toFixed(d) + 0);
-const time = (t) => (Number.isInteger(t) ? t.toFixed(1) : String(t));
-const vec = (v) => `[${v.map((x) => num(x)).join(", ")}]`;
-const keyframes = (keys, tabs) => keys.length === 1 ? vec(keys[0].v)
-    : `{\n${keys.map((k) => `${tabs}\t"${time(k.t)}": ${k.pre ? `{ "pre": ${vec(k.pre)}, "post": ${vec(k.v)} }` : vec(k.v)}`).join(",\n")}\n${tabs}}`;
-
-function boneBlock(bones) {
-    return Object.entries(bones).map(([name, channels]) => `\t\t\t\t"${name}": {\n${
-        Object.entries(channels).map(([c, v]) => `\t\t\t\t\t"${c}": ${typeof v === "string" ? v : keyframes(v, "\t\t\t\t\t")}`).join(",\n")
-    }\n\t\t\t\t}`).join(",\n");
-}
-const animation = (bones, extra = "") => `{
-\t\t\t"loop": "hold_on_last_frame",
-\t\t\t"animation_length": ${SOUND.end},${extra}
-\t\t\t"bones": {
-${boneBlock(bones)}
-\t\t\t}
-\t\t}`;
-
-/** Une primera y tercera persona en un canal de Molang. */
-function dual(first, third, tolerance) {
-    const fine = first.map((s, i) => ({ t: s.t, v: [...s.v, ...third[i].v] }));
-    const keys = thin(fine, tolerance);
-    const n = first[0].v.length;
-    const value = (v) => `[${v.slice(0, n).map((a, i) => (num(a, 2) === num(v[n + i], 2) ? num(a, 2) : `"${FP} ? ${num(a, 2)} : ${num(v[n + i], 2)}"`)).join(", ")}]`;
-    const same = keys.every((k) => value(k.v) === value(keys[0].v));
-    return same ? value(keys[0].v) : `{\n${keys.map((k) => `\t\t\t\t\t\t"${time(k.t)}": ${value(k.v)}`).join(",\n")}\n\t\t\t\t\t}`;
-}
-
 const { first, third } = VIEWS;
 const fpGun = gunAnimation(first, () => FP_ARM, FP_ARM.item, staticPose("firstpersonempty"));
 const tpGun = gunAnimation(third, rightArm, [0, 0, 0], staticPose("thirdperson"));
@@ -434,19 +362,6 @@ const arms = {
     },
 };
 
-/** Fin del objeto JSON que empieza en `start` (posicion de su llave). */
-function objectEnd(text, start) {
-    let depth = 0;
-    let quoted = false;
-    for (let i = start; i < text.length; i++) {
-        if (text[i] === '"' && text[i - 1] !== "\\") quoted = !quoted;
-        if (quoted) continue;
-        if (text[i] === "{") depth++;
-        if (text[i] === "}" && --depth === 0) return i + 1;
-    }
-    throw new Error("JSON sin cerrar");
-}
-
 const FILE = join(RP, "animations/arquebus.animation.json");
 let text = readFileSync(FILE, "utf8");
 function write(name, body) {
@@ -461,9 +376,9 @@ function write(name, body) {
     const after = objectEnd(text, text.indexOf("{", text.indexOf(`"${NAME}firstpersonreload"`)));
     text = `${text.slice(0, after)},\n\t\t${id}: ${body}${text.slice(after)}`;
 }
-write("firstpersonreload", animation(fpGun));
-write("thirdpersonreload", animation(tpGun));
-write("arm_reload", animation(arms, '\n\t\t\t"override_previous_animation": true,'));
+write("firstpersonreload", animation(fpGun, SOUND.end));
+write("thirdpersonreload", animation(tpGun, SOUND.end));
+write("arm_reload", animation(arms, SOUND.end, '\n\t\t\t"override_previous_animation": true,'));
 JSON.parse(text.replace(/^\uFEFF/, ""));
 writeFileSync(FILE, text);
 
