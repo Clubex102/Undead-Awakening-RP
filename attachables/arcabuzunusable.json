@@ -4,7 +4,7 @@
         "description": {
             "identifier": "udaw:arcabuz_unusable",
             "item": {
-                "udaw:arcabuz": "query.is_owner_identifier_any('minecraft:player')"
+                "udaw:arcabuz_unusable": "query.is_owner_identifier_any('minecraft:player')"
             },
             "materials": {
                 "default": "entity_alphatest"

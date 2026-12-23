@@ -4,7 +4,7 @@
         "description": {
             "identifier": "udaw:flintlockgun_unusable",
             "item": {
-                "udaw:flintlockgun": "query.is_owner_identifier_any('minecraft:player')"
+                "udaw:flintlockgun_unusable": "query.is_owner_identifier_any('minecraft:player')"
             },
             "materials": {
                 "default": "entity_alphatest"
