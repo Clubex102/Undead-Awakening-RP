@@ -14,6 +14,12 @@ Todas las versiones relevantes de Undead Awakening.
 - La varilla sale de su funda, entra por el canon, aplasta dos veces, sale y se guarda, al ritmo de `reload2.ogg`. La mano izquierda la lleva en las dos vistas. Sigue durando 3 s.
 - Las animaciones las genera `tools/generate-flintlock-reload.mjs`. Lo comun con el arcabuz esta en `tools/reload-kit.mjs`.
 
+### Canon de mano: recargas nuevas en primera y tercera persona
+- **Metralla** (9 s) y **aceite** (10,6 s) tienen cada una su animacion, al ritmo del sonido: frasco de polvora, carga, baqueta en dos tirones y dos golpes. En modo aceite se mete un taco, se guarda la baqueta y la botella encaja al final en la boca del canon.
+- `reload1.ogg` y `reload4.ogg` eran el mismo audio, de 9,97 s: en metralla la recarga acababa antes de los dos golpes. Se quitan 1,2 s de silencio entre ruidos, y `reload4` suma el encaje de la botella. Las duraciones no cambian.
+- El modelo gana tres huesos: `root_item3` (metralla), `root_item4` (polvora) y `root_item5` (taco).
+- Las genera `tools/generate-hand-cannon-reload.mjs`.
+
 ### Arreglos
 - **La recarga de la flintlock no se veia en algunos dispositivos**: el attachable de `flintlockgun_unusable` se declaraba para `udaw:flintlockgun`, asi que dos attachables competian por la misma arma y ganaba el ultimo en cargarse. Lo mismo pasaba con `arcabuz_unusable`.
 

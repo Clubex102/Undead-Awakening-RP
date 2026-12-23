@@ -9,9 +9,6 @@
             "materials": {
                 "default": "entity_alphablend"
             },
-            "sound_effects": {
-                "reload": "reload1"
-            },
             "textures": {
                 "default": "textures/items/texturehand_cannon"
             },
@@ -23,13 +20,15 @@
             ],
             "animations": {
                 "tpp": "animation.hand_cannon.third_person",
+                "tpp_reload": "animation.hand_cannon.third_person_reload1",
+                "tpp_controller": "controller.animation.hand_cannon_reload_tpp",
                 "fpp_hold": "animation.hand_cannon.first_person_empty",
                 "fpp_reload": "animation.hand_cannon.first_person_reload1",
                 "controller": "controller.animation.hand_cannon_default"
             },
             "scripts": {
                 "animate": [
-                    { "tpp": "!c.is_first_person" },
+                    { "tpp_controller": "!c.is_first_person" },
                     { "controller": "c.is_first_person" }
                 ]
             }

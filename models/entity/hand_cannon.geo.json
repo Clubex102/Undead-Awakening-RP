@@ -240,6 +240,32 @@
 							}
 						}
 					]
+				},
+				{
+					"name": "root_item3",
+					"parent": "root_item",
+					"pivot": [0, 12.287, 16],
+					"cubes": [
+						{ "origin": [-0.85, 11.6, 15.3], "size": [0.8, 0.8, 0.8], "uv": { "north": {"uv": [43, 68], "uv_size": [1, 1]}, "east": {"uv": [43, 68], "uv_size": [1, 1]}, "south": {"uv": [43, 68], "uv_size": [1, 1]}, "west": {"uv": [43, 68], "uv_size": [1, 1]}, "up": {"uv": [43, 68], "uv_size": [1, 1]}, "down": {"uv": [43, 68], "uv_size": [1, 1]} } },
+						{ "origin": [0.1, 11.75, 15.6], "size": [0.75, 0.75, 0.75], "uv": { "north": {"uv": [43, 68], "uv_size": [1, 1]}, "east": {"uv": [43, 68], "uv_size": [1, 1]}, "south": {"uv": [43, 68], "uv_size": [1, 1]}, "west": {"uv": [43, 68], "uv_size": [1, 1]}, "up": {"uv": [43, 68], "uv_size": [1, 1]}, "down": {"uv": [43, 68], "uv_size": [1, 1]} } },
+						{ "origin": [-0.4, 12.35, 15.9], "size": [0.8, 0.75, 0.8], "uv": { "north": {"uv": [43, 68], "uv_size": [1, 1]}, "east": {"uv": [43, 68], "uv_size": [1, 1]}, "south": {"uv": [43, 68], "uv_size": [1, 1]}, "west": {"uv": [43, 68], "uv_size": [1, 1]}, "up": {"uv": [43, 68], "uv_size": [1, 1]}, "down": {"uv": [43, 68], "uv_size": [1, 1]} } }
+					]
+				},
+				{
+					"name": "root_item4",
+					"parent": "root_item",
+					"pivot": [0, 12.287, 16],
+					"cubes": [
+						{ "origin": [-0.3, 11.287, 15.7], "size": [0.6, 2, 0.6], "uv": { "north": {"uv": [121, 43], "uv_size": [1, 1]}, "east": {"uv": [121, 43], "uv_size": [1, 1]}, "south": {"uv": [121, 43], "uv_size": [1, 1]}, "west": {"uv": [121, 43], "uv_size": [1, 1]}, "up": {"uv": [121, 43], "uv_size": [1, 1]}, "down": {"uv": [121, 43], "uv_size": [1, 1]} } }
+					]
+				},
+				{
+					"name": "root_item5",
+					"parent": "root_item",
+					"pivot": [0, 12.287, 16],
+					"cubes": [
+						{ "origin": [-0.9, 11.387, 15.4], "size": [1.8, 1.8, 1.2], "uv": { "north": {"uv": [74, 80], "uv_size": [1, 1]}, "east": {"uv": [74, 80], "uv_size": [1, 1]}, "south": {"uv": [74, 80], "uv_size": [1, 1]}, "west": {"uv": [74, 80], "uv_size": [1, 1]}, "up": {"uv": [74, 80], "uv_size": [1, 1]}, "down": {"uv": [74, 80], "uv_size": [1, 1]} } }
+					]
 				}
 			]
 		}

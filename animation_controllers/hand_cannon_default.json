@@ -12,6 +12,18 @@
                     "transitions": [{ "default": "!q.is_using_item" }]
                 }
             }
+        },
+        "controller.animation.hand_cannon_reload_tpp": {
+            "states": {
+                "default": {
+                    "animations": ["tpp"],
+                    "transitions": [{ "reload": "q.is_using_item" }]
+                },
+                "reload": {
+                    "animations": ["tpp_reload"],
+                    "transitions": [{ "default": "!q.is_using_item" }]
+                }
+            }
         }
     }
 }
