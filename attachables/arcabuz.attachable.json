@@ -9,9 +9,6 @@
             "materials": {
                 "default": "entity_alphatest"
             },
-            "sound_effects": {
-                "reload": "reload3"
-            },      
             "textures": {
                 "default": "textures/items/texturearquebus"
             },
@@ -24,6 +21,8 @@
             ],
             "animations": {
                 "tpp": "animation.udaw.arquebus.thirdperson",
+                "tpp_reload": "animation.udaw.arquebus.thirdpersonreload",
+                "tpp_controller": "controller.animation.arcabuzdefault_tpp",
                 "fpp_reload": "animation.udaw.arquebus.firstpersonreload",
                 "fpp_hold": "animation.udaw.arquebus.firstpersonempty",
                 "controller": "controller.animation.arcabuzdefault",
@@ -32,7 +31,7 @@
             "scripts": {
                 "animate": [
                     {
-                        "tpp": "!c.is_first_person"
+                        "tpp_controller": "!c.is_first_person"
                     }, 
                     {
                         "controller": "c.is_first_person"

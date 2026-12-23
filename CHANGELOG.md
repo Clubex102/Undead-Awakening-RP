@@ -4,6 +4,15 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Arcabuz: recarga nueva en primera y tercera persona
+- La recarga se rehace sobre los tiempos de `reload3.ogg`: destapar el frasco, verter la polvora, taparlo, meter la bala, sacar la baqueta en dos tirones, empujarla por el canon y dar los dos golpes. Cada gesto cae sobre su ruido.
+- **Tercera persona**: el arma se apoya en vertical y la mano izquierda hace la recarga. En primera persona tambien se ve la mano.
+- El modelo gana dos huesos, `root_item3` (bala) y `root_item4` (polvora). Los demas no cambian.
+- Las tres animaciones las genera `tools/generate-arquebus-reload.mjs`: no se editan a mano. Si cambia el audio, basta con corregir la tabla `SOUND`.
+
+### Arreglos
+- **La recarga de la flintlock no se veia en algunos dispositivos**: el attachable de `flintlockgun_unusable` se declaraba para `udaw:flintlockgun`, asi que dos attachables competian por la misma arma y ganaba el ultimo en cargarse. Lo mismo pasaba con `arcabuz_unusable`.
+
 ### Sables: los 4 tajos tambien en primera persona
 - En primera persona el sable **se salia de la pantalla** al atacar: los tajos giran `rightArm`, y ese mismo hueso es el que sujeta el arma delante de la camara.
 - Cada tajo tiene ahora su propio recorrido en primera persona, segun el modo: ↑ cae de arriba abajo, ↓ sube de abajo arriba, ← barre de izquierda a derecha y → de derecha a izquierda. La hoja cruza la mira en el momento del impacto.

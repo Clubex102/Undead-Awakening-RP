@@ -12,6 +12,18 @@
                     "transitions": [{ "default": "!q.is_using_item" }]
                 }
             }
+        },
+        "controller.animation.arcabuzdefault_tpp": {
+            "states": {
+                "default": {
+                    "animations": ["tpp"],
+                    "transitions": [{ "use": "q.is_using_item" }]
+                },
+                "use": {
+                    "animations": ["tpp_reload"],
+                    "transitions": [{ "default": "!q.is_using_item" }]
+                }
+            }
         }
     }
 }
