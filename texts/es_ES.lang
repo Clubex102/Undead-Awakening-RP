@@ -303,6 +303,10 @@ udaw.ship.wreck_not_owner=§cEste pecio pertenece a otro jugador.
 udaw.ship.claimed=§a¡Barco reclamado!
 udaw.ship.repair_progress=Reparación:
 udaw.ship.repair_materials=(madera, hierro o lana)
+udaw.ship.ready=listo
+udaw.ship.hull=Casco
+udaw.ship.aim_side=§7Mira hacia babor o estribor para disparar.
+udaw.ship.repaired=§aBarco reparado:
 
 ####
 ## Jinete sin Cabeza

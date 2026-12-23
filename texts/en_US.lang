@@ -304,6 +304,10 @@ udaw.ship.wreck_not_owner=§cThis wreck belongs to another player.
 udaw.ship.claimed=§aShip claimed!
 udaw.ship.repair_progress=Repair:
 udaw.ship.repair_materials=(wood, iron or wool)
+udaw.ship.ready=ready
+udaw.ship.hull=Hull
+udaw.ship.aim_side=§7Look towards port or starboard to fire.
+udaw.ship.repaired=§aShip repaired:
 
 ####
 ## Headless Horseman

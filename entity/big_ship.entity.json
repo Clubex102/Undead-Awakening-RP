@@ -23,6 +23,12 @@
                 "move": "animation.ship.move",
                 "shoot_rh": "animation.ship.shoot_rh",
                 "shoot_lf": "animation.ship.shoot_lf",
+                "cannon_l1": "animation.ship.cannon_l1",
+                "cannon_l2": "animation.ship.cannon_l2",
+                "cannon_l3": "animation.ship.cannon_l3",
+                "cannon_r1": "animation.ship.cannon_r1",
+                "cannon_r2": "animation.ship.cannon_r2",
+                "cannon_r3": "animation.ship.cannon_r3",
                 "sink": "animation.ship.sink"
             },
             "scripts": {

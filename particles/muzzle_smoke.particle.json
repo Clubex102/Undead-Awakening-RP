@@ -1,0 +1,81 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "udaw:muzzle_smoke",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particle/udaw_particles"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 9
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.1
+			},
+			"minecraft:emitter_shape_sphere": {
+				"radius": 0.06,
+				"direction": [
+					"(variable.direction.x ?? 0) + math.random(-0.16, 0.16)",
+					"(variable.direction.y ?? 1) + 0 + math.random(-0.16, 0.16)",
+					"(variable.direction.z ?? 0) + math.random(-0.16, 0.16)"
+				]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.random(0.9, 2.2)"
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation": "math.random(-180, 180)",
+				"rotation_rate": "math.random(-40, 40)"
+			},
+			"minecraft:particle_initial_speed": "math.random(2, 9)",
+			"minecraft:particle_motion_dynamic": {
+				"linear_acceleration": [
+					"(variable.particle_random_4 - 0.5) * 0.6",
+					0.6,
+					"(variable.particle_random_4 - 0.5) * 0.6"
+				],
+				"linear_drag_coefficient": 4
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [
+					"(0.16 + variable.particle_random_1 * 0.14) * (0.6 + 2.2 * math.sqrt(variable.particle_age / variable.particle_lifetime))",
+					"(0.16 + variable.particle_random_1 * 0.14) * (0.6 + 2.2 * math.sqrt(variable.particle_age / variable.particle_lifetime))"
+				],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 16,
+					"texture_height": 128,
+					"flipbook": {
+						"base_UV": [
+							0,
+							0
+						],
+						"size_UV": [
+							16,
+							16
+						],
+						"step_UV": [
+							0,
+							16
+						],
+						"frames_per_second": 8,
+						"max_frame": 8,
+						"stretch_to_lifetime": true
+					}
+				}
+			},
+			"minecraft:particle_appearance_lighting": {},
+			"minecraft:particle_appearance_tinting": {
+				"color": [
+					0.72,
+					0.72,
+					0.72,
+					"0.6 * (1 - variable.particle_age / variable.particle_lifetime)"
+				]
+			}
+		}
+	}
+}

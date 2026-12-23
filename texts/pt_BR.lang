@@ -303,6 +303,10 @@ udaw.ship.wreck_not_owner=§cEste destroço pertence a outro jogador.
 udaw.ship.claimed=§aNavio reivindicado!
 udaw.ship.repair_progress=Conserto:
 udaw.ship.repair_materials=(madeira, ferro ou lã)
+udaw.ship.ready=pronto
+udaw.ship.hull=Casco
+udaw.ship.aim_side=§7Olhe para bombordo ou estibordo para atirar.
+udaw.ship.repaired=§aNavio consertado:
 
 ####
 ## Cavaleiro Sem Cabeça

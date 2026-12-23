@@ -1,0 +1,76 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "udaw:gun_sparks",
+			"basic_render_parameters": {
+				"material": "particles_add",
+				"texture": "textures/particle/udawfire_particles"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 8
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.1
+			},
+			"minecraft:emitter_shape_sphere": {
+				"radius": 0.05,
+				"direction": [
+					"(variable.direction.x ?? 0) + math.random(-0.35, 0.35)",
+					"(variable.direction.y ?? 1) + 0 + math.random(-0.35, 0.35)",
+					"(variable.direction.z ?? 0) + math.random(-0.35, 0.35)"
+				]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.random(0.2, 0.6)"
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation": "math.random(-180, 180)"
+			},
+			"minecraft:particle_initial_speed": "math.random(5, 14)",
+			"minecraft:particle_motion_dynamic": {
+				"linear_acceleration": [
+					0,
+					-12,
+					0
+				],
+				"linear_drag_coefficient": 1.5
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [
+					"(0.05 + variable.particle_random_1 * 0.07) * (1 - variable.particle_age / variable.particle_lifetime)",
+					"(0.05 + variable.particle_random_1 * 0.07) * (1 - variable.particle_age / variable.particle_lifetime)"
+				],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 16,
+					"texture_height": 64,
+					"flipbook": {
+						"base_UV": [
+							0,
+							16
+						],
+						"size_UV": [
+							16,
+							16
+						],
+						"step_UV": [
+							0,
+							16
+						],
+						"frames_per_second": 20,
+						"max_frame": 3,
+						"loop": true
+					}
+				}
+			},
+			"minecraft:particle_motion_collision": {
+				"collision_drag": 2,
+				"coefficient_of_restitution": 0.45,
+				"collision_radius": 0.05
+			}
+		}
+	}
+}
