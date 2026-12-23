@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:headless_pumpkin_mine",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/texturepumpkin"
+      },
+      "geometry": {
+        "default": "geometry.pumpkin_projectile"
+      },
+      "animations": {
+        "main": "animation.udaw_headless_mine.pulse"
+      },
+      "scripts": {
+        "animate": [
+          "main"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

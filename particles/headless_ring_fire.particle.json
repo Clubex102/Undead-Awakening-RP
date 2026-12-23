@@ -1,0 +1,60 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "udaw:headless_ring_fire",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particle/udawfire_particles"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": "variable.amount ?? 20"
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.1
+			},
+			"minecraft:emitter_shape_disc": {
+				"radius": "variable.radius ?? 3",
+				"surface_only": true,
+				"direction": [
+					0,
+					1,
+					0
+				]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.random(0.5, 0.9)"
+			},
+			"minecraft:particle_initial_speed": "math.random(0.2, 0.9)",
+			"minecraft:particle_motion_dynamic": {
+				"linear_acceleration": [
+					0,
+					0.6,
+					0
+				],
+				"linear_drag_coefficient": 0.8
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [
+					"(0.16 + variable.particle_random_1 * 0.12) * (1 - variable.particle_age / variable.particle_lifetime)",
+					"(0.16 + variable.particle_random_1 * 0.12) * (1 - variable.particle_age / variable.particle_lifetime)"
+				],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 16,
+					"texture_height": 64,
+					"uv": [
+						0,
+						0
+					],
+					"uv_size": [
+						16,
+						16
+					]
+				}
+			}
+		}
+	}
+}

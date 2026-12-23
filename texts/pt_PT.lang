@@ -159,6 +159,9 @@ entity.udaw:grapple_hook.name=Gancho de captura
 entity.udaw:oil_bottle_v1.name=Garrafa de óleo
 entity.udaw:oil_bottle_v2.name=Garrafa de óleo
 entity.udaw:headless_pumpkin_projectile.name=Abóbora sem cabeça
+entity.udaw:headless_axe.name=Machado espectral
+entity.udaw:headless_pumpkin_mine.name=Abóbora amaldiçoada
+entity.udaw:headless_phantom.name=Cavaleiro espectral
 
 ####
 ## Ovos geradores - entidades
@@ -321,6 +324,8 @@ udaw.rider.raise_dead=§8Levantai-vos, caídos!
 udaw.rider.crashed=§aO Cavaleiro embateu!
 udaw.rider.summon_dead=§6O Cavaleiro está a invocar os mortos...
 udaw.rider.enraged=§4O Cavaleiro cavalga com fúria!
+udaw.rider.harvest=§6Colheita amaldiçoada!
+udaw.rider.wild_hunt=§2A Caçada Selvagem! Procura a brecha!
 udaw.rider.defeated=§aO Cavaleiro Sem Cabeça foi derrotado.
 
 ####

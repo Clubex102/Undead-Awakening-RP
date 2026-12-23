@@ -160,6 +160,9 @@ entity.udaw:grapple_hook.name=Grapple Hook
 entity.udaw:oil_bottle_v1.name=Oil Bottle
 entity.udaw:oil_bottle_v2.name=Oil Bottle
 entity.udaw:headless_pumpkin_projectile.name=Headless Pumpkin
+entity.udaw:headless_axe.name=Spectral Axe
+entity.udaw:headless_pumpkin_mine.name=Cursed Pumpkin
+entity.udaw:headless_phantom.name=Spectral Rider
 
 ####
 ## Spawn eggs - entities
@@ -322,6 +325,8 @@ udaw.rider.raise_dead=§8Arise, fallen!
 udaw.rider.crashed=§aThe Horseman crashed!
 udaw.rider.summon_dead=§6The Horseman summons the dead...
 udaw.rider.enraged=§4The Horseman rides with fury!
+udaw.rider.harvest=§6Cursed harvest!
+udaw.rider.wild_hunt=§2The Wild Hunt! Find the gap!
 udaw.rider.defeated=§aThe Headless Horseman has been defeated.
 
 ####

@@ -16,7 +16,7 @@
       "minecraft:particle_initial_speed": 0,
       "minecraft:particle_appearance_billboard": {
         "size": [3.3, 3.3],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "direction_y",
         "uv": {
           "texture_width": 64,
           "texture_height": 384,

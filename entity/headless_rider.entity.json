@@ -25,7 +25,13 @@
         "stunned": "animation.udaw_headless_rider.stunned",
         "summon": "animation.udaw_headless_rider.summon",
         "roar": "animation.udaw_headless_rider.roar",
-        "recover": "animation.udaw_headless_rider.recover"
+        "recover": "animation.udaw_headless_rider.recover",
+        "throw": "animation.udaw_headless_rider.throw",
+        "catch": "animation.udaw_headless_rider.catch",
+        "breath": "animation.udaw_headless_rider.breath",
+        "kick": "animation.udaw_headless_rider.kick",
+        "harvest": "animation.udaw_headless_rider.harvest",
+        "hunt": "animation.udaw_headless_rider.hunt"
       },
       "spawn_egg": { "base_color": "#d86a10", "overlay_color": "#1a1020" },
       "render_controllers": ["controller.render.udaw_headless_rider"],

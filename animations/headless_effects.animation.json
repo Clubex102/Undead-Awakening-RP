@@ -1,0 +1,97 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.udaw_headless_axe.spin": {
+			"loop": true,
+			"animation_length": 0.4,
+			"bones": {
+				"axe": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.4": [-360, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.udaw_headless_mine.pulse": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 3,
+			"bones": {
+				"bb_main": {
+					"position": {
+						"0.0": [0, -13, 0],
+						"0.25": [0, 3, 0],
+						"0.4": [0, 0, 0]
+					},
+					"rotation": {
+						"0.0": [0, -120, 0],
+						"0.4": [0, 0, 0]
+					},
+					"scale": "query.anim_time < 0.4 ? 0.9 : 0.9 + math.abs(math.sin((query.anim_time - 0.4) * (query.anim_time - 0.4) * 420)) * 0.12 * query.anim_time"
+				}
+			}
+		},
+		"animation.udaw_headless_phantom.gallop": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"Body": {
+					"rotation": [
+						"-6 + math.sin(query.anim_time * 1080 + 60) * 5",
+						0,
+						0
+					],
+					"position": [
+						0,
+						"math.abs(math.sin(query.anim_time * 1080)) * 3",
+						0
+					]
+				},
+				"Neck": {
+					"rotation": [
+						"-12 + math.sin(query.anim_time * 1080 + 40) * 8",
+						0,
+						0
+					]
+				},
+				"root": {
+					"rotation": [12, 0, 0]
+				},
+				"LegFL": {
+					"rotation": [
+						"math.sin(query.anim_time * 1080 + 0) * 55",
+						0,
+						0
+					]
+				},
+				"LegFR": {
+					"rotation": [
+						"math.sin(query.anim_time * 1080 + 40) * 55",
+						0,
+						0
+					]
+				},
+				"LegBL": {
+					"rotation": [
+						"math.sin(query.anim_time * 1080 + 150) * 55",
+						0,
+						0
+					]
+				},
+				"LegBR": {
+					"rotation": [
+						"math.sin(query.anim_time * 1080 + 190) * 55",
+						0,
+						0
+					]
+				},
+				"left_arm": {
+					"rotation": [-70, 0, 0]
+				},
+				"right_arm": {
+					"rotation": [-20, 0, 0]
+				}
+			}
+		}
+	}
+}

@@ -159,6 +159,9 @@ entity.udaw:grapple_hook.name=Gancho de agarre
 entity.udaw:oil_bottle_v1.name=Botella de aceite
 entity.udaw:oil_bottle_v2.name=Botella de aceite
 entity.udaw:headless_pumpkin_projectile.name=Calabaza sin cabeza
+entity.udaw:headless_axe.name=Hacha espectral
+entity.udaw:headless_pumpkin_mine.name=Calabaza maldita
+entity.udaw:headless_phantom.name=Jinete espectral
 
 ####
 ## Huevos generadores - entidades
@@ -321,6 +324,8 @@ udaw.rider.raise_dead=§8¡Levantaos, caídos!
 udaw.rider.crashed=§a¡El Jinete se ha estrellado!
 udaw.rider.summon_dead=§6El Jinete invoca a los muertos...
 udaw.rider.enraged=§4¡El Jinete cabalga con furia!
+udaw.rider.harvest=§6¡Cosecha maldita!
+udaw.rider.wild_hunt=§2¡La Cacería Salvaje! ¡Busca el hueco!
 udaw.rider.defeated=§aEl Jinete sin Cabeza ha sido derrotado.
 
 ####
