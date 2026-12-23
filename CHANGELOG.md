@@ -4,6 +4,15 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Ragdoll procedural
+- Se retiran las 9 caidas pre hechas y sus 7 ficheros de animacion. Cada cadaver **simula su caida en Molang**, fotograma a fotograma: pelvis, torso, cabeza, brazos y piernas son pendulos con gravedad, inercia, limites de articulacion, suelo y rozamiento. Dos muertes nunca son iguales.
+- El suelo es el plano del propio cadaver: **no hay colision real con el mundo** ni coste de scripts por hueso. A los 3 s la simulacion se duerme.
+- Los `entity/corpse_*.entity.json` los genera `tools/generate-ragdoll.mjs` a partir de los modelos: los ajustes (gravedad, fuerza, rozamiento...) estan al principio de ese fichero. No se editan a mano.
+- Los cadaveres del pala y del TNT usan una copia del modelo (`models/entity/corpse_*.geo.json`) con el brazo izquierdo colgado del cuerpo. Los modelos vivos no cambian.
+
+### Zombi minero
+- Se anade `animation.zombieminer.climb`: el client entity la usaba al escalar, pero no existia.
+
 ### Sables: 4 modos de tajo en tercera persona
 - Se añaden las 4 animaciones de tajo del sable en `animations/humanoid.custom.animation.json`. Las 4 duran lo mismo (**1,1667 s**) y todas tienen anticipacion antes de que la hoja pase:
   - `animation.humanoid.sable_tpp_up`: tajo hacia arriba (el brazo carga en el primer cuarto de segundo y golpea en el 0,50 s).
