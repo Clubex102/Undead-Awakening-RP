@@ -317,6 +317,7 @@ udaw.ship.repaired=§aShip repaired:
 ####
 udaw.rider.music=§e» Ghosts n' Heroes §7— §fComposer: §eBOBJT
 udaw.rider.pumpkin_thrown=§6The Horseman threw his pumpkin! Break it before he retrieves it.
+udaw.rider.immune=§eHe is immune without his pumpkin! Find it and break it.
 udaw.rider.pumpkin_broken=§aThe pumpkin broke. The Horseman is stunned.
 udaw.rider.pumpkin_recovered=§cThe Horseman retrieved his pumpkin, and he is furious!
 udaw.rider.chains=§5Spectral chains!

@@ -316,6 +316,7 @@ udaw.ship.repaired=§aBarco reparado:
 ####
 udaw.rider.music=§e» Ghosts n' Heroes §7— §fCompositor: §eBOBJT
 udaw.rider.pumpkin_thrown=§6¡El Jinete ha lanzado su calabaza! Rómpela antes de que la recupere.
+udaw.rider.immune=§e¡Es inmune sin su calabaza! Búscala y rómpela.
 udaw.rider.pumpkin_broken=§aLa calabaza se ha roto. El Jinete está aturdido.
 udaw.rider.pumpkin_recovered=§cEl Jinete ha recuperado su calabaza, ¡y está furioso!
 udaw.rider.chains=§5¡Cadenas espectrales!

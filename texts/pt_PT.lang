@@ -316,6 +316,7 @@ udaw.ship.repaired=§aNavio reparado:
 ####
 udaw.rider.music=§e» Ghosts n' Heroes §7— §fCompositor: §eBOBJT
 udaw.rider.pumpkin_thrown=§6O Cavaleiro lançou a sua abóbora! Quebra-a antes que ele a recupere.
+udaw.rider.immune=§eEle é imune sem a abóbora! Encontra-a e parte-a.
 udaw.rider.pumpkin_broken=§aA abóbora partiu-se. O Cavaleiro está atordoado.
 udaw.rider.pumpkin_recovered=§cO Cavaleiro recuperou a sua abóbora, e está furioso!
 udaw.rider.chains=§5Cadeias espectrais!
