@@ -21,6 +21,7 @@ Todas las versiones relevantes de Undead Awakening.
 - Las genera `tools/generate-hand-cannon-reload.mjs`.
 
 ### Arreglos
+- Al recargar cualquier arma de fuego se oculta el item de la mano secundaria (escudo, botella...): en primera persona se veia estirado, porque heredaba la escala del brazo.
 - **La recarga de la flintlock no se veia en algunos dispositivos**: el attachable de `flintlockgun_unusable` se declaraba para `udaw:flintlockgun`, asi que dos attachables competian por la misma arma y ganaba el ultimo en cargarse. Lo mismo pasaba con `arcabuz_unusable`.
 
 ### Sables: los 4 tajos tambien en primera persona

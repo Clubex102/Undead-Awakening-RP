@@ -1059,6 +1059,9 @@
 						"9.0": ["variable.is_first_person && !variable.is_paperdoll ? -24.19 : -1", "variable.is_first_person && !variable.is_paperdoll ? -11.22 : 0", "variable.is_first_person && !variable.is_paperdoll ? 2.38 : -1.5"]
 					},
 					"scale": ["variable.is_first_person && !variable.is_paperdoll ? 0.58 : 1", "variable.is_first_person && !variable.is_paperdoll ? 1.6 : 1", "variable.is_first_person && !variable.is_paperdoll ? 0.58 : 1"]
+				},
+				"leftItem": {
+					"scale": [0, 0, 0]
 				}
 			}
 		},

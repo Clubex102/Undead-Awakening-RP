@@ -52,6 +52,13 @@ export const visible = (from, to) => [
     { t: to, pre: [1, 1, 1], v: [0, 0, 0] },
 ];
 
+/**
+ * Hueso que esconde el item de la mano secundaria (escudo, antorcha...). La
+ * mano izquierda esta ocupada, y en primera persona el item heredaria la
+ * escala del brazo y se veria estirado.
+ */
+export const HIDE_OFFHAND = { leftItem: { scale: [{ t: 0, v: [0, 0, 0] }] } };
+
 /* ================= ESCRITURA ================= */
 
 export const FP = "variable.is_first_person && !variable.is_paperdoll";

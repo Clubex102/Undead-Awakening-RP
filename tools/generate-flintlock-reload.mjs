@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { add, apply, boneAngles, boneMatrix, compose, flip, frame, length, mix, mul, sub, thin, transpose } from "./bone-math.mjs";
-import { BIND_ORIGIN, FP, FP_ARM, LEFT_ARM, RIGHT_ARM, RIGHT_ITEM, animation, cam, camDir, clamp01, dual, hit, leftArm, objectEnd, pulse, smooth, track } from "./reload-kit.mjs";
+import { BIND_ORIGIN, FP, FP_ARM, HIDE_OFFHAND, LEFT_ARM, RIGHT_ARM, RIGHT_ITEM, animation, cam, camDir, clamp01, dual, hit, leftArm, objectEnd, pulse, smooth, track } from "./reload-kit.mjs";
 
 const RP = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (path) => JSON.parse(readFileSync(join(RP, path), "utf8").replace(/^\uFEFF/, ""));
@@ -229,6 +229,7 @@ const arms = {
         position: dual(pick(fpLeft, "position"), pick(tpLeft, "position"), 0.12),
         scale: `[${first.armScale.map((x) => `"${FP} ? ${x} : 1"`).join(", ")}]`,
     },
+    ...HIDE_OFFHAND,
 };
 
 let text = readFileSync(join(RP, FILE), "utf8");
