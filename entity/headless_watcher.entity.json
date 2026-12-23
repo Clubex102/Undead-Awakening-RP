@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:headless_watcher",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/headless_rider"
+      },
+      "geometry": {
+        "default": "geometry.udaw_headless_rider"
+      },
+      "animations": {
+        "ride": "animation.udaw_headless_rider.ride"
+      },
+      "scripts": {
+        "animate": [
+          "ride"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.udaw_headless_watcher"
+      ]
+    }
+  }
+}

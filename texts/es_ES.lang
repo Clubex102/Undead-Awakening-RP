@@ -133,6 +133,7 @@ entity.udaw:musketeer.name=Mosquetero
 entity.udaw:pikeman.name=Piquero
 entity.udaw:swordman.name=Espadachín
 entity.udaw:headless_rider.name=Jinete sin Cabeza
+entity.udaw:headless_watcher.name=Jinete sin Cabeza
 
 ####
 ## Entidades - barcos y artillería

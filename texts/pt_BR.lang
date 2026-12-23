@@ -133,6 +133,7 @@ entity.udaw:musketeer.name=Mosqueteiro
 entity.udaw:pikeman.name=Piqueiro
 entity.udaw:swordman.name=Espadachim
 entity.udaw:headless_rider.name=Cavaleiro Sem Cabeça
+entity.udaw:headless_watcher.name=Cavaleiro Sem Cabeça
 
 ####
 ## Entidades - navios e artilharia
