@@ -4,6 +4,10 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Golem zombi
+- Modelo nuevo a tamaño de golem (`models/entity/zombie_golem.geo.json`), con UV de caja para editarlo en Blockbench. Reutiliza la cabeza, el zombi y la paleta de hierro de la textura original.
+- 13 animaciones, huevo de aparicion, sonidos, nombres en los 5 idiomas y restos propios al morir.
+
 ### Arcabuz: recarga nueva en primera y tercera persona
 - La recarga se rehace sobre los tiempos de `reload3.ogg`: destapar el frasco, verter la polvora, taparlo, meter la bala, sacar la baqueta en dos tirones, empujarla por el canon y dar los dos golpes. Cada gesto cae sobre su ruido.
 - **Tercera persona**: el arma se apoya en vertical y la mano izquierda hace la recarga. En primera persona tambien se ve la mano.

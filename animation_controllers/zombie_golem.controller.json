@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.zombie_golem.punch": {
+      "initial_state": "rest",
+      "states": {
+        "rest": {
+          "transitions": [
+            {
+              "right": "query.is_delayed_attacking && math.random(0, 1) < 0.5"
+            },
+            {
+              "left": "query.is_delayed_attacking"
+            }
+          ]
+        },
+        "right": {
+          "animations": [
+            "punch_right"
+          ],
+          "transitions": [
+            {
+              "rest": "!query.is_delayed_attacking || query.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "left": {
+          "animations": [
+            "punch_left"
+          ],
+          "transitions": [
+            {
+              "rest": "!query.is_delayed_attacking || query.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    }
+  }
+}

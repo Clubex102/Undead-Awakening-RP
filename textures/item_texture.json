@@ -56,6 +56,9 @@
         "oilbottle": {
             "textures": "textures/items/oil_bottle"
         },
+        "spawn_egg_zombie_golem": {
+            "textures": "textures/items/egg_zombiegolem"
+        },
         "spawn_egg_zombie_cuirassier": {
             "textures": "textures/items/egg_zombiecuirassier"
         },

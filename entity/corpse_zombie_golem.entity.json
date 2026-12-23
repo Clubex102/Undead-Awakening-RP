@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:corpse_zombie_golem",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zombie_golem"
+      },
+      "geometry": {
+        "default": "geometry.zombie_golem"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "collapse": "animation.zombie_golem.collapse"
+      },
+      "scripts": {
+        "animate": [
+          "collapse"
+        ]
+      }
+    }
+  }
+}

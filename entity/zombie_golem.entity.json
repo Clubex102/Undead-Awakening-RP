@@ -1,0 +1,52 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:zombie_golem",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "sound_effects": {
+        "step": "mob.irongolem.walk"
+      },
+      "textures": {
+        "default": "textures/entity/zombie_golem"
+      },
+      "geometry": {
+        "default": "geometry.zombie_golem"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_zombie_golem"
+      },
+      "animations": {
+        "walk": "animation.zombie_golem.walk",
+        "idle": "animation.zombie_golem.idle",
+        "punch_right": "animation.zombie_golem.punch_right",
+        "punch_left": "animation.zombie_golem.punch_left",
+        "punch": "controller.animation.zombie_golem.punch",
+        "look_at_target": "animation.common.look_at_target",
+        "slam": "animation.zombie_golem.slam",
+        "windup": "animation.zombie_golem.windup",
+        "charge": "animation.zombie_golem.charge",
+        "throw": "animation.zombie_golem.throw",
+        "stun": "animation.zombie_golem.stun",
+        "bounce": "animation.zombie_golem.bounce",
+        "rise": "animation.zombie_golem.rise",
+        "awaken": "animation.zombie_golem.awaken"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "walk": "math.clamp(query.modified_move_speed * 2.5, 0, 1)"
+          },
+          "idle",
+          "punch",
+          "look_at_target"
+        ]
+      }
+    }
+  }
+}
