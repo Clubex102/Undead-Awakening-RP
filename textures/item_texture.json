@@ -77,6 +77,9 @@
         "spawn_egg_pikeman": {
             "textures": "textures/items/pikeman_spawn_egg"
         },
+        "spawn_egg_plague_doctor": {
+            "textures": "textures/items/plague_doctor_spawn_egg"
+        },
         "spawn_egg_swordman": {
             "textures": "textures/items/swordman_spawn_egg"
         },

@@ -132,6 +132,7 @@ entity.udaw:scarecrow.name=Espantapájaros
 entity.udaw:musketeer.name=Mosquetero
 entity.udaw:pikeman.name=Piquero
 entity.udaw:swordman.name=Espadachín
+entity.udaw:plague_doctor.name=Médico de la plaga
 entity.udaw:headless_rider.name=Jinete sin Cabeza
 entity.udaw:headless_watcher.name=Jinete sin Cabeza
 
@@ -191,6 +192,7 @@ item.spawn_egg.entity.udaw:zombie_fisher.name=Huevo generador de zombi pescador
 item.spawn_egg.entity.udaw:musketeer.name=Huevo generador de mosquetero
 item.spawn_egg.entity.udaw:pikeman.name=Huevo generador de piquero
 item.spawn_egg.entity.udaw:swordman.name=Huevo generador de espadachín
+item.spawn_egg.entity.udaw:plague_doctor.name=Huevo generador de médico de la plaga
 item.spawn_egg.entity.udaw:headless_rider.name=Huevo generador de Jinete sin Cabeza
 
 ####

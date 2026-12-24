@@ -132,6 +132,7 @@ entity.udaw:scarecrow.name=Espantalho
 entity.udaw:musketeer.name=Mosqueteiro
 entity.udaw:pikeman.name=Piqueiro
 entity.udaw:swordman.name=Espadachim
+entity.udaw:plague_doctor.name=Médico da peste
 entity.udaw:headless_rider.name=Cavaleiro Sem Cabeça
 entity.udaw:headless_watcher.name=Cavaleiro Sem Cabeça
 
@@ -191,6 +192,7 @@ item.spawn_egg.entity.udaw:zombie_fisher.name=Ovo gerador de zumbi pescador
 item.spawn_egg.entity.udaw:musketeer.name=Ovo gerador de mosqueteiro
 item.spawn_egg.entity.udaw:pikeman.name=Ovo gerador de piqueiro
 item.spawn_egg.entity.udaw:swordman.name=Ovo gerador de espadachim
+item.spawn_egg.entity.udaw:plague_doctor.name=Ovo gerador de médico da peste
 item.spawn_egg.entity.udaw:headless_rider.name=Ovo gerador de Cavaleiro Sem Cabeça
 
 ####

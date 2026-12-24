@@ -4,6 +4,10 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Medico de la plaga
+- Modelo con huesos, centrado, y con la tunica partida en torso y faldon para que ande bien. Maletin y frasco nuevos; el resto de la textura es la original.
+- Cuatro animaciones (quieto, andar, curar y rito), huevo y nombres en los 5 idiomas.
+
 ### El jinete te observa
 - Entidad de cliente `udaw:headless_watcher`: usa el modelo, la textura y las animaciones del jinete, con un tono palido para que se distinga de lejos.
 

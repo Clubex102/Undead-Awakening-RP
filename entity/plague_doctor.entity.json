@@ -1,0 +1,41 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:plague_doctor",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/plague_doctor"
+      },
+      "geometry": {
+        "default": "geometry.plague_doctor"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_plague_doctor"
+      },
+      "animations": {
+        "idle": "animation.plague_doctor.idle",
+        "walk": "animation.plague_doctor.walk",
+        "heal": "animation.plague_doctor.heal",
+        "rite": "animation.plague_doctor.rite",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "idle": "1 - math.clamp(query.modified_move_speed * 2.5, 0, 1)"
+          },
+          {
+            "walk": "math.clamp(query.modified_move_speed * 2.5, 0, 1)"
+          },
+          "look_at_target"
+        ]
+      }
+    }
+  }
+}

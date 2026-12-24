@@ -133,6 +133,7 @@ entity.udaw:scarecrow.name=Scarecrow
 entity.udaw:musketeer.name=Musketeer
 entity.udaw:pikeman.name=Pikeman
 entity.udaw:swordman.name=Swordman
+entity.udaw:plague_doctor.name=Plague Doctor
 entity.udaw:headless_rider.name=Headless Horseman
 entity.udaw:headless_watcher.name=Headless Horseman
 
@@ -192,6 +193,7 @@ item.spawn_egg.entity.udaw:zombie_fisher.name=Zombie Fisher Spawn Egg
 item.spawn_egg.entity.udaw:musketeer.name=Musketeer Spawn Egg
 item.spawn_egg.entity.udaw:pikeman.name=Pikeman Spawn Egg
 item.spawn_egg.entity.udaw:swordman.name=Swordman Spawn Egg
+item.spawn_egg.entity.udaw:plague_doctor.name=Plague Doctor Spawn Egg
 item.spawn_egg.entity.udaw:headless_rider.name=Headless Horseman Spawn Egg
 
 ####
