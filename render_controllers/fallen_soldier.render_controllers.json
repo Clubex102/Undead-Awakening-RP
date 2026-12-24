@@ -55,7 +55,7 @@
         }
       ],
       "textures": [
-        "Array.skin[query.property('udaw:kind') + (query.property('udaw:stage') == 1 ? 3 : 0)]"
+        "Array.skin[query.property('udaw:kind') + (query.property('udaw:stage') == 1 || query.property('udaw:stage') == 3 ? 3 : 0)]"
       ]
     }
   }
