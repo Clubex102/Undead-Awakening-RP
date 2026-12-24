@@ -17,12 +17,12 @@ OUT = R + "textures/entity/pillager_%s.png"
 VAN = np.array(Image.open(sys.argv[1] if len(sys.argv) > 1 else OUT % "soldier").convert("RGBA")).astype(float)
 SKIN=(134,146,146)
 PALS={'negro':dict(coat='2b2e37',coat2='23252d',face='7a2230',pants='8d8a84',officer='2b2e37',ofd='22242c',offace='7a2230',sash='7a2230',cape='1c1d22',cape2='7a2230')}
-COM=dict(white='d6d0bd',brass='c9983a',gold='dcb24c',black='1f1f23',fur='1c1a1d',boot='201d1f',leather='4a3324',wool='7d7f7c',steel='a7adb3',steel2='c9ced2',iron='6a6e74',plume='c03a34',wood='5a3d28')
+COM=dict(plate='474b55',plate2='5d626d',hose='4a4648',straw='a88a55',boot2='4a3324',plume2='8f2723',white='d6d0bd',brass='c9983a',gold='dcb24c',black='1f1f23',fur='1c1a1d',boot='201d1f',leather='4a3324',wool='7d7f7c',steel='a7adb3',steel2='c9ced2',iron='6a6e74',plume='c03a34',wood='5a3d28')
 hx=lambda s:tuple(int(s[i:i+2],16) for i in(0,2,4))
 def build(kind,pal='negro',seed=3):
     rng=np.random.default_rng(seed);C={**COM,**PALS[pal]};C={k:hx(v) for k,v in C.items()};C['skin']=SKIN
     K=dict(w='white',b='brass',g='gold',k='black',l='leather',f='offace' if kind=='officer' else 'face',c='coat',s='steel',S='steel2',p='plume',h='skin',i='iron',W='wool',r='sash',d='coat2')
-    T=np.zeros((128,128,4));bones=[];free=[[64,0,64,64],[0,64,64,64]];shelf={0:[64,0,0],1:[0,64,0]}
+    T=np.zeros((256,256,4));bones=[];free=[[128,0,128,128],[0,128,256,128]];shelf={0:[128,0,0],1:[0,128,0]}
     def alloc(w,h):
         for z,(x0,y0,W,H) in enumerate(free):
             x,y,sh=shelf[z]
@@ -59,57 +59,89 @@ def build(kind,pal='negro',seed=3):
         if mirror:b['mirror']=True
         if cubes:b['cubes']=list(cubes)
         bones.append(b)
-    of=kind=='officer';coat='officer' if of else 'coat';C['coat2']=C['ofd'] if of else C['coat2']
-    # base del pillager: mismos huesos, cubos y sitio en la textura
+    of=kind=='officer';C['coat2']=C['coat'];coat='coat'
+    K.update(a='plate',A='plate2',t='hose',n='straw',o='wood')
     T[0:18,0:32]=VAN[0:18,0:32]
-    bone('waist',None,[0,12,0])
-    body=[cube([-4,12,-3],[8,12,6],coat,[16,20])]
-    if of:
-        L=['ffhhhhff','fgffffgf','.gkwwkg.','.g.wk.g.','.gkwwkg.','.g.wk.g.','.gkwwkg.','.g.wk.g.','.gkwwkg.','rrrrrrrr','rrgggrrr','rrrrrrrr','.fkkkkf.','.fkkkkf.','.fkkkkf.','.fkkkkf.','.fkkkkf.','ggkkkkgg']
-        body.append(cube([-4,6,-3],[8,18,6],coat,[0,38],.5,front=L,left=['ffffff']+['']*8+['rrrrrr']*3+['']*5+['gggggg'],right=['ffffff']+['']*8+['rrrrrr']*3+['']*5+['gggggg'],back=['ffffffff','...gg...']+['']*7+['rrrrrrrr']*3+['...ff...']*5+['gggffggg']))
-    else:
-        X=[['.']*8 for _ in range(12)]
-        for y in range(1,12):
-            i=round((y-1)*7/10);X[y][i]='w';X[y][7-i]='w'
-        X=[''.join(r) for r in X];X[0]='ffffffff';X[6]=X[6][:3]+'bb'+X[6][5:];X[5]=X[5][:3]+'bb'+X[5][5:];X[11]='kkkbbkkk'
-        body.append(cube([-4,12,-3],[8,12,6],coat,[0,38],.45,front=X,back=X,left=['ffffff']+['']*10+['kkkkkk'],right=['ffffff']+['']*10+['kkkkkk']))
+    bone('waist',None,[0,12,0]);body=[cube([-4,12,-3],[8,12,6],coat,[16,20])]
+    # jubon con cortes; la banda roja cruza el pecho
+    back=['','...ff...','..f..f..','','..f..f..','','..f..f..','','','rrrrrrrr','rrrrrrrr','cccccccc']
+    fr=['','f.gggg.f','f..gg..f','...gg...','f..gg..f','...gg...','f..gg..f','...gg...','...gg...','rrrrrrrr','rrrrrrrr','cccccccc'] if of else ['','f..kk..f','f..bk..f','...kk...','f..bk..f','...kk...','f..bk..f','...kk...','...bk...','llllllll','lllbblll','cccccccc']
+    sd=['']*9+(['rrrrrr']*2 if of else ['llllll']*2)+['']
+    body.append(cube([-4,12,-3],[8,12,6],coat,[0,38],.4,front=fr,back=back if of else ['']*9+['llllllll']*2+[''],left=sd,right=sd))
     bone('body','waist',[0,0,0],body)
     bone('head','body',[0,24,0],[{'origin':[-4,24,-4],'size':[8,10,8],'uv':[0,0]}]);bone('nose','head',[0,26,0],[{'origin':[-1,23,-6],'size':[2,4,2],'uv':[24,0]}])
-    # brazos: manga, vuelta y mano
-    cuff=['']*7+(['gggg','ffff','ffff','wwww','wwww'] if of else ['']+['ffff','fbff','hhhh','hhhh'])
-    arm=lambda s:[cube([4 if s>0 else -8,12,-2],[4,12,4],coat,[40,46],all=cuff,bottom=['wwww']*4 if of else ['hhhh']*4,top=[])]
+    # peto con la bandolera (o la banda) cruzada
+    M='plate';tr='g' if of else 'A'
+    X=[[(tr if y in(0,8) or x in(0,8) else '.') for x in range(9)] for y in range(9)]
+    for y in range(9):
+        x=round(y*.95)
+        for q in(x,x-1):
+            if 0<=q<9:X[y][q]='r' if of else 'l'
+    X=[''.join(r) for r in X]
+    pl=[cube([-4.6,14.8,-3.9],[9.2,9,7.8],M,mode='metal',front=X,back=[r[::-1] for r in X],top=[]),cube([-1.5,15.4,-4.5],[3,5.5,1],M,mode='metal',front=(['...','r..','rr.','.rr','..r'] if of else ['...','l..','ll.','.ll','..l']))]
+    bone('plate','body',[0,18,0],pl)
+    # escarcelas: dos placas sobre los muslos
+    for s in(-1,1):
+        bone('tasset%d'%(s>0),'body',[2.4*s,14,-3.4],[cube([.3 if s>0 else -4.7,9.6,-4.3],[4.4,4.6,.9],M,mode='metal',front=[tr*5,'','AAAAA','',tr*5])],[-9,0,3*s])
+    # cuello
+    if of:bone('ruff','body',[0,24,0],[cube([-5.6,23.2,-5],[11.2,1.5,10],'white',all=['.W.W.W.W.W.W','W.W.W.W.W.W.'],top=[('W.' if j%2 else '.W')*6 for j in range(10)])])
+    else:bone('ruff','body',[0,24,0],[cube([-4.5,23.3,-3.9],[9,1.2,7.8],'white',front=['','W.WW.WW.W'])])
+    if not of:
+        # bandolera con las cargas de polvora colgando
+        P=[(3.2,20.6),(1.5,18.9),(-.3,17.2),(-2.2,15.4)]
+        q=[]
+        for i,(x,y) in enumerate(P):q.append(cube([x-.6,y-2.1,-5.5],[1.2,2.1,1.2],'wood',all=['oo','kk']));
+        bone('charges','body',[0,18,0],q)
+        bone('pouch','body',[-4,12,2],[cube([-5.8,9.6,-.6],[2,4.4,4],'leather',right=['llll','kkkk','.bb.'])])
+        bone('horn','body',[4.6,12,1],[cube([4.4,9.5,-.4],[1.6,4,2],'straw',all=['bb']),cube([4.6,8.4,-1.2],[1.2,1.6,1.4],'straw',all=['bb'])],[14,0,-6])
+        bone('roll','body',[0,20,3.6],[cube([-4.6,13.4,3.7],[9.2,2.8,2.8],'wool',back=['.l.....l.']*3,top=['.l.....l.']*3,bottom=['.l.....l.']*3)])
+    # mangas acuchilladas
+    cuff=['','f.f.','f.f.','f.f.','','.f.f','.f.f','.f.f']+(['wwww','wwww','hhhh','hhhh'])
     for s,n in((-1,'right'),(1,'left')):
-        c=arm(s) if s<0 else copy.deepcopy(A0);A0=c
+        if s<0:A0=[cube([-8,12,-2],[4,12,4],coat,[40,46],all=cuff,bottom=['hhhh']*4,top=[])]
+        c=copy.deepcopy(A0)
         if s>0:c[0]['origin']=[4,12,-2]
-        if of:
-            e=cube([4.0 if s>0 else -8.8,23.2,-2.4],[4.8,1.4,4.8],'gold',mode='metal',top=['','.bbb','.b.b','.bbb']);f=cube([6.6 if s>0 else -8.9,21.6,-2.5],[2.3,2,5],'brass',all=['.g.g.','g.g.g']);c=c[:1]+[e,f]
-        else:c=c[:1]+[cube([3.9 if s>0 else -8.7,22.4,-2.4],[4.8,2.2,4.8],'white',mode='fur')]
+        c+=[cube([3.6 if s>0 else -8.9,19.6,-2.6],[5.3,4.8,5.2],coat,all=['.f.f.','.f.f.','.f.f.','.f.f.','ggggg' if of else 'lllll'],top=['.f.f.']*5)]
         bone(n+'Arm','body',[5*s,22,0],c,mirror=s>0)
     bone('rightItem','rightArm',[-6,15,1]);bone('leftItem','leftArm',[6,15,1])
-    boots=dict(col='boot',mode='metal') 
-    lg=cube([0,0,-2],[4,12,4],'black' if of else 'pants',[0,22],left=['..f.']*12 if of else ['..c.']*12,right=['..f.']*12 if of else ['..c.']*12)
-    bt=cube([0,0,-2],[4,6 if of else 5,4],'boot',None,.3,front=(['llll','.ll.'] if of else ['']),left=(['llll'] if of else ['','..b.','','..b.']),right=(['llll'] if of else ['','..b.','','..b.']))
+    # calzas abombadas, medias y calzado
+    lg=cube([0,0,-2],[4,12,4],'hose',[0,22])
+    br=cube([-.35,6.2,-2.6],[4.6,5.9,5.2],coat,all=['.f.f.','.f.f.','.f.f.','.f.f.','.f.f.','ggggg' if of else 'lllll'],top=[],bottom=[])
+    bt=[cube([0,0,-2],[4,5,4],'boot',None,.25),cube([-.4,4.4,-2.5],[4.8,1.6,5],'boot2')] if of else [cube([0,0,-2],[4,2,4],'boot',None,.25,front=['.bb.'])]
     for s,n in((1,'leftLeg'),(-1,'rightLeg')):
-        c=copy.deepcopy([lg,bt])
+        c=copy.deepcopy([lg,br,*bt])
         if s<0:
-            for q in c:q['origin']=[-4,0,-2]
+            for q in c:q['origin'][0]=round(-q['origin'][0]-q['size'][0],3)
         bone(n,'body',[2*s,12,0],c,mirror=s<0)
     if of:
-        bone('hat','head',[0,33,0],[cube([-4.5,32,-4.5],[9,2,9],'black',all=['ggggggggg'],top=[]),cube([-8,33.2,-2.6],[16,4,5],'black',front=['gggggggggggggggg','g..............g','..........ppp...','..........ppp...'],back=['gggggggggggggggg','g..............g'],left=['ggggg'],right=['ggggg']),cube([-4.5,37.2,-2.6],[9,2,5],'black',front=['ggggggggg'],back=['ggggggggg'],left=['ggggg'],right=['ggggg'])])
-        bone('plume','hat',[3.5,36,0],[cube([2.8,36,-1.5],[2,7,3],'plume',mode='fur')],[0,0,-14])
-        bone('cape','body',[0,23.5,3.6],[cube([-4.5,8,3.7],[9,15.5,.6],'cape',front=['f'*9]*16 and [],back=['ggggggggg','','','','','','','','','','','','','','ggggggggg'],cols={'front':'cape2'})],[7,0,0])
-        bone('scabbard','body',[4.6,13,0],[cube([4.6,0.5,-.6],[1,12.5,1.6],'black',mode='metal',all=['gg','','','gg','','','','','','','','gg','gg'])],[24,0,-6])
-        hilt=[cube([4.4,13,-.8],[1.4,1,2.6],'gold',mode='metal'),cube([4.6,14,-.2],[1,3.4,1],'leather'),cube([4.5,17.2,-.3],[1.2,1,1.2],'gold',mode='metal')];bone('hilt','scabbard',[4.6,13,0],hilt)
-        # sable desenvainado, en la mano derecha
-        g=[cube([-6.5,14.6,-3],[1,1,5],'leather'),cube([-6.8,13.6,-4],[1.6,3,1],'gold',mode='metal'),cube([-6.3,12.4,-3.6],[.6,1,5.2],'gold',mode='metal'),cube([-6.7,14.4,2],[1.4,1.4,1],'gold',mode='metal'),cube([-6.2,14.3,-13],[.4,1.6,9],'steel2',mode='metal'),cube([-6.2,14.9,-19],[.4,1.4,6],'steel2',mode='metal')]
-        bone('saber','rightItem',[-6,15,0],g)
+        bone('hat','head',[0,33,0],[cube([-8,32.3,-8],[16,.8,16],'black',all=['g'*16],top=['g'*16]+['g'+' '*14+'g']*14+['g'*16],bottom=[]),cube([-4.4,33,-4.4],[8.8,4.6,8.8],'black',all=['','','','rrrrrrrrr','rrrrrrrrr'],front=['','','','rrrrrggrr','rrrrrggrr'],top=[]),
+            {**cube([7.2,32.3,-7],[1,3.6,14],'black',right=['g'*14],left=['g'*14]),'rotation':[0,0,-14],'pivot':[7.6,32.3,0]}])
+        bone('plume','hat',[4.6,34,-1],[cube([4.5,34,-2.4],[2,5,3],'plume',mode='fur'),cube([4.6,37.6,-.4],[1.8,3.4,4.4],'plume',mode='fur'),cube([4.7,37.4,3.6],[1.6,2.6,4],'plume',mode='fur'),cube([4.8,35.4,7],[1.4,2.8,2],'plume2',mode='fur')],[0,0,-8])
     else:
-        bone('hat','head',[0,33,0],[cube([-4.6,31.8,-4.6],[9.2,10.5,9.2],'fur',mode='fur',cols={'top':'coat'}),cube([-2.5,33,-5.3],[5,5,1],'brass',mode='metal',front=['g.g.g','.k.k.','..k..','.kkk.','g.k.g'])])
-        bone('cord','hat',[0,40,0],[cube([-4.6,38.4,-4.6],[9.2,1,9.2],'white',None,.12)],[0,0,7])
-        bone('plume','hat',[4.6,38,0],[cube([4.5,36.5,-1],[2,7,2],'white',mode='fur',all=['pp']*3)],[0,0,-6])
-        bone('pack','body',[0,18,3.5],[cube([-3.5,14.5,3.5],[7,6,3],'leather',back=['.w...w.','.w...w.','kwkkkwk','.b...b.','.w...w.','.w...w.'],top=['.w...w.']*3),cube([-4.5,20.5,3.6],[9,2.6,2.6],'wool',back=['.w.....w.']*3,top=['.w.....w.']*3)])
-        bone('pouch','body',[-4,12,2],[cube([-5.6,10.6,.6],[2,4,4],'black',right=['','','.bb.'],mode='metal')])
-        bone('tails','body',[0,12,3],[cube([-4.2,5.2,2.9],[8.4,7.4,.8],coat,back=['','','f......f.','ff....ff.','fff..fff.','fff..fff.','ffff.ffff','ffff.ffff'])],[6,0,0])
+        M,tr,comb='plate2','b','plate'      # morrion
+        rot=lambda c,r,p:{**c,'rotation':r,'pivot':p}
+        bone('hat','head',[0,33,0],[
+            cube([-4.7,31.4,-4.7],[9.4,3.6,9.4],M,mode='metal',all=['','',tr+'...'+tr+'...'+tr,tr*10],top=[]),
+            cube([-3.7,34.9,-4],[7.4,1.7,8],M,mode='metal'),cube([-2.4,36.4,-3],[4.8,.9,6],M,mode='metal'),
+            cube([-6.4,31,-4.6],[12.8,.7,9.2],M,mode='metal',top=[tr+' '*11+tr]*9),
+            rot(cube([-5.4,31,-8],[10.8,.7,3.7],M,mode='metal',top=[tr*11]),[-24,0,0],[0,31.3,-4.4]),
+            rot(cube([-3.2,32.4,-9.7],[6.4,.7,2.3],M,mode='metal',top=[tr*6]),[-38,0,0],[0,32.7,-7.6]),
+            rot(cube([-5.4,31,4.3],[10.8,.7,3.4],M,mode='metal',top=['','','',tr*11]),[24,0,0],[0,31.3,4.4]),
+            rot(cube([-3.2,32.4,7.1],[6.4,.7,1.9],M,mode='metal'),[36,0,0],[0,32.7,7.2]),
+            cube([-.5,35.2,-5.1],[1,2.8,10.2],comb,mode='metal'),cube([-.5,38,-4],[1,1.4,8],comb,mode='metal'),cube([-.5,39.4,-2.4],[1,1,4.8],comb,mode='metal')])
+    # encajar el sombrero en la frente
+    for q in bones:
+        if q['name'] in('hat','plume'):
+            q['pivot'][1]=round(q['pivot'][1]-.8,3)
+            for c in q['cubes']:
+                c['origin'][1]=round(c['origin'][1]-.8,3)
+                if 'pivot' in c:c['pivot'][1]=round(c['pivot'][1]-.8,3)
+    if of:
+        bone('cape','body',[0,23.5,4.2],[cube([-5,11,4.3],[10,12.5,.6],'cape',back=['gggggggggg','','','','','','','','','','','','gggggggggg'],cols={'front':'cape2'})],[8,0,0])
+        bone('sash','body',[4,13,-3],[cube([3.2,8.6,-3.9],[1.8,5.6,.8],'sash',front=['','','','','gg'])],[-6,0,8])
+        bone('scabbard','body',[4.6,13,0],[cube([4.9,0.5,-.6],[1,12.5,1.6],'black',mode='metal',all=['gg','','','gg','','','','','','','','gg','gg'])],[24,0,-6])
+        bone('hilt','scabbard',[4.6,13,0],[cube([4.7,13,-.8],[1.4,1,2.6],'gold',mode='metal'),cube([4.9,14,-.2],[1,3.4,1],'leather'),cube([4.8,17.2,-.3],[1.2,1,1.2],'gold',mode='metal')])
+        bone('saber','rightItem',[-6,15,0],[cube([-6.5,14.6,-3],[1,1,5],'leather'),cube([-6.8,13.6,-4],[1.6,3,1],'gold',mode='metal'),cube([-6.3,12.4,-3.6],[.6,1,5.2],'gold',mode='metal'),cube([-6.7,14.4,2],[1.4,1.4,1],'gold',mode='metal'),cube([-6.2,14.3,-13],[.4,1.6,9],'steel2',mode='metal'),cube([-6.2,14.9,-19],[.4,1.4,6],'steel2',mode='metal')])
     # arma real del addon, con sus piezas moviles
     f,t,pre=('flintlock','texture_gun','') if of else('arcabuz','texturearquebus','')
     G=json.load(open(R+f'models/entity/{f}.geo.json'))['minecraft:geometry'][0]
@@ -134,7 +166,7 @@ def build(kind,pal='negro',seed=3):
                 f['east'],f['west']=f['west'],f['east'];f={k:[x+w,y,-w,h] for k,(x,y,w,h) in f.items()}
             c['uv']={k:{'uv':[x,y],'uv_size':[w,h]} for k,(x,y,w,h) in f.items()}
     Image.fromarray(T.clip(0,255).astype(np.uint8),'RGBA').save(OUT%kind)
-    geo={'format_version':'1.12.0','minecraft:geometry':[{'description':{'identifier':f'geometry.pillager_{kind}','texture_width':128,'texture_height':128,'visible_bounds_width':4,'visible_bounds_height':4,'visible_bounds_offset':[0,1.5,0]},'bones':bones}]}
+    geo={'format_version':'1.12.0','minecraft:geometry':[{'description':{'identifier':f'geometry.pillager_{kind}','texture_width':256,'texture_height':256,'visible_bounds_width':4,'visible_bounds_height':4,'visible_bounds_offset':[0,1.5,0]},'bones':bones}]}
     json.dump(geo,open(R+f'models/entity/pillager_{kind}.geo.json','w'),indent=1)
 
 
@@ -282,8 +314,8 @@ for kind in ("soldier", "officer"):
         for i in range(a0, a1):
             c = (43, 46, 55) if j > 5 else (134, 146, 146)
             if kind == "soldier":
-                if j > 5 and i - a0 in (j - 5, a1 - a0 - 1 - (j - 5)): c = (214, 208, 189)
-                if j < 3: c = (28, 26, 29)
+                if j > 5 and i - a0 in (j - 5, a1 - a0 - 1 - (j - 5)): c = (90, 62, 44)
+                if j < 3: c = (93, 98, 109)
             else:
                 if j == 9 or (j > 5 and i in (6, 9)): c = (220, 178, 76)
                 if j < 3: c = (220, 178, 76) if j == 2 else (31, 31, 35)
