@@ -13,7 +13,7 @@
 				"default": "geometry.zombie_tnt"
 			},
 			"render_controllers": [
-				"controller.render.default"
+				"controller.render.udaw_zombie_tnt"
 			],
 			"spawn_egg": {
 				"texture": "spawn_egg_zombie_tnt"
@@ -23,12 +23,13 @@
 				"idle": "animation.zombietnt.idle",
 				"explode": "animation.zombietnt.explode",
 				"controller": "controller.animation.zombie.tnt",
-				"look_at_target": "animation.common.look_at_target"
+				"look_at_target": "animation.common.look_at_target",
+				"throw_barrel": "animation.udaw_horde.throw_barrel",
+				"horde": "controller.animation.udaw_horde.tnt"
 			},
 			"scripts": {
 				"animate": [
-					"controller",
-					"look_at_target"
+					"horde"
 				]
 			}
 		}

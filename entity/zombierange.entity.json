@@ -3,30 +3,31 @@
     "minecraft:client_entity": {
         "description": {
             "identifier": "udaw:zombierange",
-            "materials": { 
-                "default": "entity_alphatest" 
+            "materials": {
+                "default": "entity_alphatest"
             },
             "textures": {
-                "default": "textures/entity/zombierange" 
+                "default": "textures/entity/zombierange"
             },
-            "geometry": { 
-                "default": "geometry.zombierange" 
+            "geometry": {
+                "default": "geometry.zombierange"
             },
-            "spawn_egg": {  
-                "texture": "spawn_egg_zombie_range" 
+            "spawn_egg": {
+                "texture": "spawn_egg_zombie_range"
             },
-            "animations":{  
-                "walk": "animation.zombierange.walk", 
-                "idle":"animation.zombierange.idle",
-                "ac" :"controller.animation.zombie_range",
+            "animations": {
+                "walk": "animation.zombierange.walk",
+                "idle": "animation.zombierange.idle",
+                "ac": "controller.animation.zombie_range",
                 "attack": "animation.zombierange.attack",
-                "look_at_target": "animation.common.look_at_target"
+                "look_at_target": "animation.common.look_at_target",
+                "volley": "animation.udaw_horde.volley",
+                "horde": "controller.animation.udaw_horde.range"
             },
             "scripts": {
                 "animate": [
-                    "ac",
-                    "look_at_target"
-                ] 
+                    "horde"
+                ]
             },
             "render_controllers": [
                 "controller.render.default"

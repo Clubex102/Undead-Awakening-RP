@@ -6,47 +6,44 @@
       "materials": {
         "default": "entity_alphatest"
       },
-       "sound_effects": {
+      "sound_effects": {
         "idle": "mob.pillagerzombie.idle",
         "hurt": "mob.pillagerzombie.hurt",
         "death": "mob.pillagerzombie.death"
-        },
+      },
       "textures": {
-        "default": "textures/entity/zombieshovel.png"
+        "default": "textures/entity/zombieshovel.png",
+        "mound": "textures/entity/udaw_mound"
       },
       "geometry": {
-        "default": "geometry.zombie_shovel"
+        "default": "geometry.zombie_shovel",
+        "mound": "geometry.udaw_mound"
       },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.udaw_zombie_shovel"
       ],
       "spawn_egg": {
         "texture": "spawn_egg_zombie_shovel"
       },
       "animations": {
         "walk": "animation.zombieshovel.walk",
-        "idle":"animation.zombieshovel.idle",
-
+        "idle": "animation.zombieshovel.idle",
         "attack": "controller.animation.pillagerzombie",
         "animation.pillagerzombie.atack": "animation.pillagerzombie.atack",
-        "look_at_target": "animation.common.look_at_target"
+        "look_at_target": "animation.common.look_at_target",
+        "dig_in": "animation.udaw_horde.dig_in",
+        "mound": "animation.udaw_horde.mound",
+        "dig_out": "animation.udaw_horde.dig_out",
+        "dazed": "animation.udaw_horde.dazed",
+        "horde": "controller.animation.udaw_horde.shovel"
       },
       "scripts": {
         "animate": [
-          {
-            "walk": "query.is_moving"
-          },
-          {
-            "idle": "!query.is_moving"
-          },
-          {
-            "attack": "variable.attack_time > 0"
-          },
-          "look_at_target"
+          "horde"
         ],
         "pre_animation": [
-            "variable.attack = math.sin(variable.attack_time*30.0);"
-          ]
+          "variable.attack = math.sin(variable.attack_time*30.0);"
+        ]
       }
     }
   }

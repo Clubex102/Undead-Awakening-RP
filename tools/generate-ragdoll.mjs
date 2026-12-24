@@ -68,6 +68,11 @@ const CORPSES = {
     vindicatorzombie: { armPose: [-10, -10] },
     evocatorzombie: { armPose: [-10, -20] },
     zombietnt: { armPose: [-65, -70] },
+    // Variantes del mismo zombi. base: de quien copian modelo y textura;
+    // lying: ya estaba en el suelo boca abajo al morir; hide: huesos que no lleva.
+    zombiecomun_legless: { base: "zombiecomun", armPose: [-85, -80], lying: true, hide: ["rightLeg", "leftLeg"] },
+    zombiecomun_lying: { base: "zombiecomun", armPose: [-85, -80], lying: true },
+    zombietnt_unarmed: { base: "zombietnt", armPose: [-65, -70], hide: ["tnt"] },
 };
 
 // Modelos con un brazo que no cuelga del cuerpo. El cadaver usa una copia con
@@ -177,6 +182,8 @@ function buildInitialize(rig, cfg) {
             `v.${id}_vx = 0; v.${id}_vy = 0; v.${id}_vz = 0; v.${id}_rx = ${n(rx)}; v.${id}_rz = 0;`
         );
     }
+    // Mientras llega la semilla espera tumbado, no de pie.
+    if (cfg.lying) out.push("v.root_rx = 84; v.root_y = -9; v.hd_rx = -40; v.ra_rx = -150; v.la_rx = -150;");
     return out;
 }
 
@@ -227,10 +234,12 @@ function limbLines(id, limb, rig) {
     ];
 }
 
-function buildPreAnimation(rig) {
+function buildPreAnimation(rig, cfg) {
     const T = TUNE;
     const lever = rig.rootY - 12;
     const seed = "q.property('udaw:corpse_seed')";
+    // Hacia donde apunta la cabeza al empezar tumbado: el golpe, o el frente si ya lo estaba.
+    const [fx, fz, bx, bz] = cfg.lying ? ["0", "-1", "0", "1"] : ["v.dx", "v.dz", "-v.dx", "-v.dz"];
     return [
         // --- Tiempo: se mide con life_time (delta_time puede llegar a 0).
         // v.gap: el cadaver no se estaba dibujando y hay que ponerse al dia.
@@ -256,12 +265,13 @@ function buildPreAnimation(rig) {
         `v.kick ? { v.rl_vx = -v.k * v.dx * ${n(T.kickLegs)} - 10 - 14 * v.s1; v.rl_vz = -v.k * v.dz * ${n(T.kickLegs)} + 22 * v.s2; ` +
         `v.ll_vx = -v.k * v.dx * ${n(T.kickLegs)} + 10 - 14 * v.s3; v.ll_vz = -v.k * v.dz * ${n(T.kickLegs)} - 22 * v.s2; };`,
         // --- Si no se estaba dibujando, se empieza ya tumbado.
-        `v.on && v.gap ? { v.sim = 1; v.py = 3; v.pvy = 0; v.ux = v.dx * 0.995; v.uy = 0.0998; v.uz = v.dz * 0.995; v.nvx = 0; v.nvy = 0; v.nvz = 0; v.twv = 0; v.tw = v.s2 * 90; ` +
-        `v.hd_x = v.dx * 16; v.hd_y = 4; v.hd_z = v.dz * 16; v.hd_vx = 0; v.hd_vy = 0; v.hd_vz = 0; };`,
-        `v.on && v.gap ? { v.ra_x = v.dx * 6 - 6; v.ra_y = 2; v.ra_z = v.dz * 6 - 6 * v.s1; v.ra_vx = 0; v.ra_vy = 0; v.ra_vz = 0; ` +
-        `v.la_x = v.dx * 6 + 6; v.la_y = 2; v.la_z = v.dz * 6 + 6 * v.s3; v.la_vx = 0; v.la_vy = 0; v.la_vz = 0; ` +
-        `v.rl_x = -v.dx * 12 - 3; v.rl_y = 2; v.rl_z = -v.dz * 12; v.rl_vx = 0; v.rl_vy = 0; v.rl_vz = 0; ` +
-        `v.ll_x = -v.dx * 12 + 3; v.ll_y = 2; v.ll_z = -v.dz * 12; v.ll_vx = 0; v.ll_vy = 0; v.ll_vz = 0; };`,
+        ...(cfg.lying ? ["v.gap = v.gap || v.kick;"] : []),
+        `v.on && v.gap ? { v.sim = 1; v.py = 3; v.pvy = 0; v.ux = ${fx} * 0.995; v.uy = 0.0998; v.uz = ${fz} * 0.995; v.nvx = 0; v.nvy = 0; v.nvz = 0; v.twv = 0; v.tw = v.s2 * ${cfg.lying ? 20 : 90}; ` +
+        `v.hd_x = ${fx} * 16; v.hd_y = 4; v.hd_z = ${fz} * 16; v.hd_vx = 0; v.hd_vy = 0; v.hd_vz = 0; };`,
+        `v.on && v.gap ? { v.ra_x = ${fx} * 6 - 6; v.ra_y = 2; v.ra_z = ${fz} * 6 - 6 * v.s1; v.ra_vx = 0; v.ra_vy = 0; v.ra_vz = 0; ` +
+        `v.la_x = ${fx} * 6 + 6; v.la_y = 2; v.la_z = ${fz} * 6 + 6 * v.s3; v.la_vx = 0; v.la_vy = 0; v.la_vz = 0; ` +
+        `v.rl_x = ${bx} * 12 - 3; v.rl_y = 2; v.rl_z = ${bz} * 12; v.rl_vx = 0; v.rl_vy = 0; v.rl_vz = 0; ` +
+        `v.ll_x = ${bx} * 12 + 3; v.ll_y = 2; v.ll_z = ${bz} * 12; v.ll_vx = 0; v.ll_vy = 0; v.ll_vz = 0; };`,
 
         // --- Pelvis: cae segun van fallando las piernas y rebota un poco.
         // v.sup = altura a la que el torso apoya en el suelo.
@@ -306,19 +316,23 @@ let written = 0;
 
 for (const [name, cfg] of Object.entries(CORPSES)) {
     const path = join(RP, `entity/corpse_${name}.entity.json`);
-    const json = readJson(path);
+    const json = readJson(cfg.base ? join(RP, `entity/corpse_${cfg.base}.entity.json`) : path);
     const desc = json["minecraft:client_entity"].description;
 
     // Un cadaver con copia propia del modelo guarda el nombre original.
+    if (cfg.base) desc.identifier = `udaw:corpse_${name}`;
     const sourceId = desc.geometry.default.replace(/^geometry\.corpse\./, "geometry.");
     const source = geometries.get(sourceId);
     if (!source) throw new Error(`${name}: no encuentro el modelo ${sourceId}`);
     let { geo } = source;
 
-    if (REPARENT[sourceId]) {
+    if (REPARENT[sourceId] || cfg.hide) {
         geo = structuredClone(geo);
-        geo.description.identifier = sourceId.replace(/^geometry\./, "geometry.corpse.");
-        for (const bone of geo.bones) Object.assign(bone, REPARENT[sourceId][bone.name]);
+        geo.description.identifier = cfg.base ? `geometry.corpse.${name}` : sourceId.replace(/^geometry\./, "geometry.corpse.");
+        for (const bone of geo.bones) {
+            Object.assign(bone, REPARENT[sourceId]?.[bone.name]);
+            if (cfg.hide?.includes(bone.name)) delete bone.cubes;
+        }
         const copy = source.legacy
             ? { format_version: source.format, [geo.description.identifier]: { ...source.legacy, bones: geo.bones } }
             : { format_version: source.format, "minecraft:geometry": [geo] };
@@ -354,7 +368,7 @@ for (const [name, cfg] of Object.entries(CORPSES)) {
     desc.animations = { ragdoll: `animation.corpse.ragdoll.${name}` };
     desc.scripts = {
         initialize: buildInitialize(rig, cfg),
-        pre_animation: buildPreAnimation(rig),
+        pre_animation: buildPreAnimation(rig, cfg),
         animate: ["ragdoll"],
     };
     writeFileSync(path, JSON.stringify(json, null, 2) + "\n");

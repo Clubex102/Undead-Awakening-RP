@@ -780,6 +780,162 @@
           ]
         }
       }
+    },
+    "animation.corpse.ragdoll.zombiecomun_legless": {
+      "loop": true,
+      "bones": {
+        "waist": {
+          "rotation": [
+            "v.root_rx",
+            "v.root_ry",
+            "v.root_rz"
+          ],
+          "position": [
+            "v.root_x",
+            "v.root_y",
+            "v.root_z"
+          ]
+        },
+        "head": {
+          "rotation": [
+            "v.hd_rx",
+            0,
+            "v.hd_rz"
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "v.ra_rx",
+            0,
+            "v.ra_rz"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "v.la_rx",
+            0,
+            "v.la_rz"
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "v.rl_rx",
+            0,
+            "v.rl_rz"
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "v.ll_rx",
+            0,
+            "v.ll_rz"
+          ]
+        }
+      }
+    },
+    "animation.corpse.ragdoll.zombiecomun_lying": {
+      "loop": true,
+      "bones": {
+        "waist": {
+          "rotation": [
+            "v.root_rx",
+            "v.root_ry",
+            "v.root_rz"
+          ],
+          "position": [
+            "v.root_x",
+            "v.root_y",
+            "v.root_z"
+          ]
+        },
+        "head": {
+          "rotation": [
+            "v.hd_rx",
+            0,
+            "v.hd_rz"
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "v.ra_rx",
+            0,
+            "v.ra_rz"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "v.la_rx",
+            0,
+            "v.la_rz"
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "v.rl_rx",
+            0,
+            "v.rl_rz"
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "v.ll_rx",
+            0,
+            "v.ll_rz"
+          ]
+        }
+      }
+    },
+    "animation.corpse.ragdoll.zombietnt_unarmed": {
+      "loop": true,
+      "bones": {
+        "waist": {
+          "rotation": [
+            "v.root_rx",
+            "v.root_ry",
+            "v.root_rz"
+          ],
+          "position": [
+            "v.root_x",
+            "v.root_y",
+            "v.root_z"
+          ]
+        },
+        "head": {
+          "rotation": [
+            "v.hd_rx",
+            0,
+            "v.hd_rz"
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "v.ra_rx + 80",
+            0,
+            "v.ra_rz"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "v.la_rx + 80",
+            0,
+            "v.la_rz"
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "v.rl_rx",
+            0,
+            "v.rl_rz"
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "v.ll_rx",
+            0,
+            "v.ll_rz"
+          ]
+        }
+      }
     }
   }
 }

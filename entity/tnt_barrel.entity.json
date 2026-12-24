@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:tnt_barrel",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zombietnt"
+      },
+      "geometry": {
+        "default": "geometry.udaw_tnt_barrel"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "tumble": "animation.udaw_horde.barrel_tumble"
+      },
+      "scripts": {
+        "animate": [
+          "tumble"
+        ]
+      }
+    }
+  }
+}

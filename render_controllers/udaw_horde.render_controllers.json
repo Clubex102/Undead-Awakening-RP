@@ -1,0 +1,71 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.udaw_zombie_comun": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "rightLeg": "q.property('udaw:kind') != 1"
+        },
+        {
+          "leftLeg": "q.property('udaw:kind') != 1"
+        }
+      ]
+    },
+    "controller.render.udaw_zombie_tnt": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "tnt": "q.property('udaw:armed')"
+        }
+      ]
+    },
+    "controller.render.udaw_zombie_shovel": {
+      "arrays": {
+        "geometries": {
+          "Array.geo": [
+            "Geometry.default",
+            "Geometry.mound"
+          ]
+        },
+        "textures": {
+          "Array.skin": [
+            "Texture.default",
+            "Texture.mound"
+          ]
+        }
+      },
+      "geometry": "Array.geo[q.property('udaw:act') == 2]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skin[q.property('udaw:act') == 2]"
+      ]
+    }
+  }
+}

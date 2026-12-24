@@ -6,12 +6,12 @@
       "materials": {
         "default": "entity_alphatest"
       },
-       "sound_effects": {
+      "sound_effects": {
         "ambient": "mob.zombie.ambient",
         "hurt": "mob.zombie.hurt",
         "death": "mob.zombie.death",
         "step": "mob.zombie.step"
-        },
+      },
       "textures": {
         "default": "textures/entity/zombiecomun.png"
       },
@@ -19,7 +19,7 @@
         "default": "geometry.zombie_comun"
       },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.udaw_zombie_comun"
       ],
       "spawn_egg": {
         "texture": "spawn_egg_zombie_comun"
@@ -30,18 +30,22 @@
         "climb": "animation.zombie_comun.climb",
         "attack": "animation.zombie_comun.atack",
         "attack_controller": "controller.animation.zombie_comun_atack",
-        "look_at_target": "animation.common.look_at_target"
+        "look_at_target": "animation.common.look_at_target",
+        "rise": "animation.udaw_horde.rise",
+        "grab": "animation.udaw_horde.grab",
+        "crawl": "animation.udaw_horde.crawl",
+        "crawl_idle": "animation.udaw_horde.crawl_idle",
+        "crawl_attack": "animation.udaw_horde.crawl_attack",
+        "play_dead": "animation.udaw_horde.play_dead",
+        "reach": "animation.udaw_horde.reach",
+        "horde": "controller.animation.udaw_horde.comun"
       },
       "scripts": {
         "pre_animation": [
-            "variable.attack = math.sin(variable.attack_time*30.0);"
+          "variable.attack = math.sin(variable.attack_time*30.0);"
         ],
         "animate": [
-          {"walk": "query.is_moving"},
-          {"idle": "!query.is_moving"},
-          {"climb": "query.is_wall_climbing"},
-          "attack_controller",
-          "look_at_target"
+          "horde"
         ]
       }
     }

@@ -19,22 +19,22 @@
                 "texture": "spawn_egg_zombie_lance"
             },
             "animations": {
-                "idle":              "animation.zombielance.idle",
-                "walk":              "animation.zombielance.walk",
-                "atack":             "animation.zombielance.atack",
-                "attack2":           "animation.zombielance.attack2",
+                "idle": "animation.zombielance.idle",
+                "walk": "animation.zombielance.walk",
+                "atack": "animation.zombielance.atack",
                 "attack_controller": "controller.animation.zombie_lance",
-                "look_at_target": "animation.common.look_at_target"
+                "look_at_target": "animation.common.look_at_target",
+                "lance_ready": "animation.udaw_horde.lance_ready",
+                "lance_charge": "animation.udaw_horde.lance_charge",
+                "lance_stuck": "animation.udaw_horde.lance_stuck",
+                "horde": "controller.animation.udaw_horde.lance"
             },
             "scripts": {
                 "pre_animation": [
                     "variable.attack = math.sin(variable.attack_time * 30.0);"
                 ],
                 "animate": [
-                    {"walk": "query.is_moving"},
-                    {"idle": "!query.is_moving"},
-                    "attack_controller",
-                    "look_at_target"
+                    "horde"
                 ]
             }
         }

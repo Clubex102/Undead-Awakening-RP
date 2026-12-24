@@ -1,0 +1,381 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.udaw_horde.lance": {
+      "initial_state": "base",
+      "states": {
+        "base": {
+          "animations": [
+            {
+              "walk": "query.is_moving"
+            },
+            {
+              "idle": "!query.is_moving"
+            },
+            "attack_controller",
+            "look_at_target"
+          ],
+          "transitions": [
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "act1": {
+          "animations": [
+            "lance_ready"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "act2": {
+          "animations": [
+            "lance_charge"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "act3": {
+          "animations": [
+            "lance_stuck"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            }
+          ],
+          "blend_transition": 0.12
+        }
+      }
+    },
+    "controller.animation.udaw_horde.comun": {
+      "initial_state": "base",
+      "states": {
+        "base": {
+          "animations": [
+            {
+              "walk": "query.is_moving"
+            },
+            {
+              "idle": "!query.is_moving"
+            },
+            {
+              "climb": "query.is_wall_climbing"
+            },
+            "attack_controller",
+            "look_at_target",
+            {
+              "reach": "q.property('udaw:kind') == 3"
+            }
+          ],
+          "transitions": [
+            {
+              "kind1": "q.property('udaw:act') == 0 && q.property('udaw:kind') == 1"
+            },
+            {
+              "kind2": "q.property('udaw:act') == 0 && q.property('udaw:kind') == 2"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            }
+          ],
+          "blend_transition": 0.05
+        },
+        "kind1": {
+          "animations": [
+            {
+              "crawl": "q.is_moving"
+            },
+            {
+              "crawl_idle": "!q.is_moving"
+            },
+            {
+              "crawl_attack": "v.attack_time > 0"
+            }
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0 && q.property('udaw:kind') != 1 && q.property('udaw:kind') != 2"
+            },
+            {
+              "kind2": "q.property('udaw:act') == 0 && q.property('udaw:kind') == 2"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            }
+          ],
+          "blend_transition": 0.05
+        },
+        "kind2": {
+          "animations": [
+            "play_dead"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0 && q.property('udaw:kind') != 1 && q.property('udaw:kind') != 2"
+            },
+            {
+              "kind1": "q.property('udaw:act') == 0 && q.property('udaw:kind') == 1"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            }
+          ],
+          "blend_transition": 0.05
+        },
+        "act1": {
+          "animations": [
+            "rise"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0 && q.property('udaw:kind') != 1 && q.property('udaw:kind') != 2"
+            },
+            {
+              "kind1": "q.property('udaw:act') == 0 && q.property('udaw:kind') == 1"
+            },
+            {
+              "kind2": "q.property('udaw:act') == 0 && q.property('udaw:kind') == 2"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            }
+          ],
+          "blend_transition": 0.05
+        },
+        "act2": {
+          "animations": [
+            "grab"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0 && q.property('udaw:kind') != 1 && q.property('udaw:kind') != 2"
+            },
+            {
+              "kind1": "q.property('udaw:act') == 0 && q.property('udaw:kind') == 1"
+            },
+            {
+              "kind2": "q.property('udaw:act') == 0 && q.property('udaw:kind') == 2"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            }
+          ],
+          "blend_transition": 0.05
+        }
+      }
+    },
+    "controller.animation.udaw_horde.shovel": {
+      "initial_state": "base",
+      "states": {
+        "base": {
+          "animations": [
+            {
+              "walk": "query.is_moving"
+            },
+            {
+              "idle": "!query.is_moving"
+            },
+            {
+              "attack": "variable.attack_time > 0"
+            },
+            "look_at_target"
+          ],
+          "transitions": [
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            },
+            {
+              "act4": "q.property('udaw:act') == 4"
+            }
+          ],
+          "blend_transition": 0.0
+        },
+        "act1": {
+          "animations": [
+            "dig_in"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            },
+            {
+              "act4": "q.property('udaw:act') == 4"
+            }
+          ],
+          "blend_transition": 0.0
+        },
+        "act2": {
+          "animations": [
+            "mound"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            },
+            {
+              "act4": "q.property('udaw:act') == 4"
+            }
+          ],
+          "blend_transition": 0.0
+        },
+        "act3": {
+          "animations": [
+            "dig_out"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            },
+            {
+              "act4": "q.property('udaw:act') == 4"
+            }
+          ],
+          "blend_transition": 0.0
+        },
+        "act4": {
+          "animations": [
+            "dazed"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            }
+          ],
+          "blend_transition": 0.0
+        }
+      }
+    },
+    "controller.animation.udaw_horde.tnt": {
+      "initial_state": "base",
+      "states": {
+        "base": {
+          "animations": [
+            "controller",
+            "look_at_target"
+          ],
+          "transitions": [
+            {
+              "act1": "q.property('udaw:act') == 1"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "act1": {
+          "animations": [
+            "throw_barrel"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        }
+      }
+    },
+    "controller.animation.udaw_horde.range": {
+      "initial_state": "base",
+      "states": {
+        "base": {
+          "animations": [
+            "ac",
+            "look_at_target"
+          ],
+          "transitions": [
+            {
+              "act1": "q.property('udaw:act') == 1"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "act1": {
+          "animations": [
+            "volley"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        }
+      }
+    }
+  }
+}
