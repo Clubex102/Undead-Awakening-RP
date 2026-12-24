@@ -1,0 +1,18 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.udaw_grenade.roll": {
+      "loop": true,
+      "bones": {
+        "ball": {
+          "rotation": [
+            "query.is_on_ground ? 25 : query.life_time*620",
+            0,
+            "math.sin(query.life_time*1400)*4"
+          ],
+          "scale": "1.15+math.sin(query.life_time*1100)*0.06"
+        }
+      }
+    }
+  }
+}

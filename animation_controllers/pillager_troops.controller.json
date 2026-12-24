@@ -22,6 +22,15 @@
             },
             {
               "guard0": "query.property('udaw:pose') == 2"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            },
+            {
+              "throw": "query.property('udaw:pose') == 5"
             }
           ],
           "blend_transition": 0.1
@@ -39,6 +48,15 @@
             },
             {
               "guard0": "query.property('udaw:pose') == 2"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            },
+            {
+              "throw": "query.property('udaw:pose') == 5"
             }
           ],
           "blend_transition": 0.2
@@ -70,6 +88,15 @@
             },
             {
               "hit0": "variable.attack_time > 0"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            },
+            {
+              "throw": "query.property('udaw:pose') == 5"
             }
           ],
           "blend_transition": 0.12
@@ -84,6 +111,84 @@
             }
           ],
           "blend_transition": 0.05
+        },
+        "march": {
+          "animations": [
+            "ease"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "guard0": "query.property('udaw:pose') == 2"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            },
+            {
+              "throw": "query.property('udaw:pose') == 5"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "present": {
+          "animations": [
+            "aim"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "guard0": "query.property('udaw:pose') == 2"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "throw": "query.property('udaw:pose') == 5"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "throw": {
+          "animations": [
+            "throw"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "guard0": "query.property('udaw:pose') == 2"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            }
+          ],
+          "blend_transition": 0.2
         }
       }
     },
@@ -108,6 +213,18 @@
             },
             {
               "guard0": "query.property('udaw:pose') == 2"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            },
+            {
+              "signal": "query.property('udaw:pose') == 5"
+            },
+            {
+              "cut": "query.property('udaw:pose') == 6"
             }
           ],
           "blend_transition": 0.1
@@ -125,6 +242,18 @@
             },
             {
               "guard0": "query.property('udaw:pose') == 2"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            },
+            {
+              "signal": "query.property('udaw:pose') == 5"
+            },
+            {
+              "cut": "query.property('udaw:pose') == 6"
             }
           ],
           "blend_transition": 0.2
@@ -156,6 +285,18 @@
             },
             {
               "hit0": "variable.attack_time > 0"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            },
+            {
+              "signal": "query.property('udaw:pose') == 5"
+            },
+            {
+              "cut": "query.property('udaw:pose') == 6"
             }
           ],
           "blend_transition": 0.12
@@ -187,6 +328,18 @@
             },
             {
               "hit1": "variable.attack_time > 0"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            },
+            {
+              "signal": "query.property('udaw:pose') == 5"
+            },
+            {
+              "cut": "query.property('udaw:pose') == 6"
             }
           ],
           "blend_transition": 0.12
@@ -218,6 +371,18 @@
             },
             {
               "hit2": "variable.attack_time > 0"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            },
+            {
+              "signal": "query.property('udaw:pose') == 5"
+            },
+            {
+              "cut": "query.property('udaw:pose') == 6"
             }
           ],
           "blend_transition": 0.12
@@ -232,6 +397,122 @@
             }
           ],
           "blend_transition": 0.05
+        },
+        "march": {
+          "animations": [
+            "ease"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "guard0": "query.property('udaw:pose') == 2"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            },
+            {
+              "signal": "query.property('udaw:pose') == 5"
+            },
+            {
+              "cut": "query.property('udaw:pose') == 6"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "present": {
+          "animations": [
+            "aim"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "guard0": "query.property('udaw:pose') == 2"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "signal": "query.property('udaw:pose') == 5"
+            },
+            {
+              "cut": "query.property('udaw:pose') == 6"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "signal": {
+          "animations": [
+            "signal"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "guard0": "query.property('udaw:pose') == 2"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            },
+            {
+              "cut": "query.property('udaw:pose') == 6"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "cut": {
+          "animations": [
+            "down"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "guard0": "query.property('udaw:pose') == 2"
+            },
+            {
+              "march": "query.property('udaw:pose') == 3"
+            },
+            {
+              "present": "query.property('udaw:pose') == 4"
+            },
+            {
+              "signal": "query.property('udaw:pose') == 5"
+            }
+          ],
+          "blend_transition": 0.06
         }
       }
     }

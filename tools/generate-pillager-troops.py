@@ -301,6 +301,11 @@ for n, (hi, lo) in SLASH.items():
     seq = [(0, REST), (.1, hi), (.22, lo), (.36, lo), (.62, REST)]
     anim("officer." + n, {**{c: {"rotation": {f"{t:g}": p[i] for t, p in seq}} for i, c in enumerate(CH)}, **GUN_OFF}, .62, "hold_on_last_frame")
 
+# --- patrulla: el oficial avisa de la descarga con el sable en alto y un soldado tira la granada con la zurda
+anim("officer.signal", {**GUN_OFF, "rightArm": {"rotation": [-176, 0, -24]}, "leftArm": {"rotation": [14, 0, -14]}, "saber": {"rotation": [78, 0, 0]}}, loop=True)
+THROW = [(0, [4, 0, -3], [0, 0, 0]), (.3, [58, 0, -12], [-4, -18, 0]), (.5, [60, 0, -12], [-6, -20, 0]), (.64, [-120, 0, 6], [12, 16, 0]), (.8, [-70, 0, 10], [12, 18, 0]), (1.1, [4, 0, -3], [0, 0, 0])]
+anim("soldier.throw", {"rightArm": {"rotation": EASE_ARM}, "root_item": {"rotation": EASE_ROT, "position": EASE_POS}, **{b: {"rotation": {f"{k[0]:g}": k[i] for k in THROW}} for b, i in (("leftArm", 1), ("waist", 2))}}, THROW[-1][0], "hold_on_last_frame")
+
 # --- victoria
 anim("soldier.cheer", {**copy.deepcopy(S_AIM), "rightArm": {"rotation": ["-155+math.sin(query.life_time*500)*14", 0, 8]}, "leftArm": {"rotation": ["-150-math.sin(query.life_time*500)*14", 0, -10]}}, loop=True)
 anim("officer.cheer", {**GUN_OFF, "rightArm": {"rotation": ["-168+math.sin(query.life_time*400)*8", 0, 10]}, "leftArm": {"rotation": [14, 0, -14]}, "saber": {"rotation": [66, 0, 0]}}, loop=True)

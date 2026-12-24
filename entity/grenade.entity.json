@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:grenade",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/grenade"
+      },
+      "geometry": {
+        "default": "geometry.udaw_grenade"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "roll": "animation.udaw_grenade.roll"
+      },
+      "scripts": {
+        "animate": [
+          "roll"
+        ]
+      }
+    }
+  }
+}

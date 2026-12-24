@@ -28,6 +28,7 @@
         "walk": "animation.pillager_troop.walk",
         "look": "animation.common.look_at_target",
         "riding": "animation.humanoid.riding.legs",
+        "throw": "animation.pillager_troop.soldier.throw",
         "combat": "controller.animation.pillager_soldier"
       },
       "scripts": {

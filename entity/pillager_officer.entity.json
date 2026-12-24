@@ -30,6 +30,7 @@
         "walk": "animation.pillager_troop.walk",
         "look": "animation.common.look_at_target",
         "riding": "animation.humanoid.riding.legs",
+        "signal": "animation.pillager_troop.officer.signal",
         "combat": "controller.animation.pillager_officer"
       },
       "scripts": {

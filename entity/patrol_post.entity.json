@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:patrol_post",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/grenade"
+      },
+      "geometry": {
+        "default": "geometry.udaw_patrol_post"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}
