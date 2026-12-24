@@ -4,6 +4,11 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Los caidos vuelven
+- Version infectada de las tres tropas: piel verde, ojos rojos, armadura oxidada y la pica partida. Texturas y modelos parten de los originales.
+- Ocho animaciones comunes a las tres: quieto, andar, atacar, ultimo disparo, caer, sacudirse, levantarse y salir de la tierra.
+- Placa de soldado, huevo, sonidos y textos en los 5 idiomas.
+
 ### Medico de la plaga
 - Modelo con huesos, centrado, y con la tunica partida en torso y faldon para que ande bien. Maletin y frasco nuevos; el resto de la textura es la original.
 - Cuatro animaciones (quieto, andar, curar y rito), huevo y nombres en los 5 idiomas.

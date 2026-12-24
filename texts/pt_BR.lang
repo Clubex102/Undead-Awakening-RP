@@ -69,6 +69,9 @@ item.udaw.plate_fragment.name=Fragmento de placa
 item.udaw.heavy_plate=Placa pesada
 item.udaw:heavy_plate=Placa pesada
 item.udaw:heavy_plate.name=Placa pesada
+item.udaw.dog_tag=Placa de soldado
+item.udaw:dog_tag=Placa de soldado
+item.udaw:dog_tag.name=Placa de soldado
 
 ####
 ## Itens - consumíveis e especiais
@@ -132,6 +135,8 @@ entity.udaw:scarecrow.name=Espantalho
 entity.udaw:musketeer.name=Mosqueteiro
 entity.udaw:pikeman.name=Piqueiro
 entity.udaw:swordman.name=Espadachim
+entity.udaw:zombie_soldier.name=Soldado caído
+entity.udaw:fallen_soldier.name=Restos de soldado
 entity.udaw:plague_doctor.name=Médico da peste
 entity.udaw:headless_rider.name=Cavaleiro Sem Cabeça
 entity.udaw:headless_watcher.name=Cavaleiro Sem Cabeça
@@ -192,6 +197,7 @@ item.spawn_egg.entity.udaw:zombie_fisher.name=Ovo gerador de zumbi pescador
 item.spawn_egg.entity.udaw:musketeer.name=Ovo gerador de mosqueteiro
 item.spawn_egg.entity.udaw:pikeman.name=Ovo gerador de piqueiro
 item.spawn_egg.entity.udaw:swordman.name=Ovo gerador de espadachim
+item.spawn_egg.entity.udaw:zombie_soldier.name=Ovo gerador de soldado caído
 item.spawn_egg.entity.udaw:plague_doctor.name=Ovo gerador de médico da peste
 item.spawn_egg.entity.udaw:headless_rider.name=Ovo gerador de Cavaleiro Sem Cabeça
 
@@ -421,3 +427,11 @@ udaw.snail.self.2=Estou aqui desde antes do mundo existir. Quer dizer, quase. Ta
 udaw.snail.self.3=Minha confiança é proporcional à minha velocidade: zero. E mesmo assim nunca me mataram.
 udaw.snail.self.4=Sou feito de textura e geometria. De certo jeito, sou a experiência mais honesta do multiverso.
 udaw.snail.self.5=Se você me colocar e for embora, eu continuo aqui. É a única coisa que sei fazer bem.
+
+## Tropas caidas
+udaw.dog_tag.day=Caiu no dia %1$s
+udaw.fallen.fell=%1$s caiu. Queime o corpo ou traga o médico!
+udaw.fallen.rose=%1$s se levantou como zumbi
+udaw.fallen.rest=%1$s descansa em paz
+udaw.fallen.burned=O corpo de %1$s queimou: não voltará
+udaw.fallen.returned=%1$s voltou com a horda

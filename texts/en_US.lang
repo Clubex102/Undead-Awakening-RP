@@ -70,6 +70,9 @@ item.udaw.plate_fragment.name=Plate Fragment
 item.udaw.heavy_plate=Heavy Plate
 item.udaw:heavy_plate=Heavy Plate
 item.udaw:heavy_plate.name=Heavy Plate
+item.udaw.dog_tag=Dog Tag
+item.udaw:dog_tag=Dog Tag
+item.udaw:dog_tag.name=Dog Tag
 
 ####
 ## Items - consumables & special
@@ -133,6 +136,8 @@ entity.udaw:scarecrow.name=Scarecrow
 entity.udaw:musketeer.name=Musketeer
 entity.udaw:pikeman.name=Pikeman
 entity.udaw:swordman.name=Swordman
+entity.udaw:zombie_soldier.name=Fallen Soldier
+entity.udaw:fallen_soldier.name=Soldier's Remains
 entity.udaw:plague_doctor.name=Plague Doctor
 entity.udaw:headless_rider.name=Headless Horseman
 entity.udaw:headless_watcher.name=Headless Horseman
@@ -193,6 +198,7 @@ item.spawn_egg.entity.udaw:zombie_fisher.name=Zombie Fisher Spawn Egg
 item.spawn_egg.entity.udaw:musketeer.name=Musketeer Spawn Egg
 item.spawn_egg.entity.udaw:pikeman.name=Pikeman Spawn Egg
 item.spawn_egg.entity.udaw:swordman.name=Swordman Spawn Egg
+item.spawn_egg.entity.udaw:zombie_soldier.name=Fallen Soldier Spawn Egg
 item.spawn_egg.entity.udaw:plague_doctor.name=Plague Doctor Spawn Egg
 item.spawn_egg.entity.udaw:headless_rider.name=Headless Horseman Spawn Egg
 
@@ -422,3 +428,11 @@ udaw.snail.self.2=I've been here since before the world existed. Well, almost. M
 udaw.snail.self.3=My confidence is proportional to my speed: zero. And yet nobody has ever killed me.
 udaw.snail.self.4=I'm made of texture and geometry. In a way, I'm the multiverse's most honest experience.
 udaw.snail.self.5=If you place me and walk away, I'll still be here. It's the one thing I'm good at.
+
+## Tropas caidas
+udaw.dog_tag.day=Fell on day %1$s
+udaw.fallen.fell=%1$s has fallen. Burn the body or bring the doctor!
+udaw.fallen.rose=%1$s has risen as a zombie
+udaw.fallen.rest=%1$s rests in peace
+udaw.fallen.burned=%1$s's body has burned: they will not return
+udaw.fallen.returned=%1$s has returned with the horde

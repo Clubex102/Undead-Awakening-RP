@@ -106,6 +106,14 @@
                     "ambient":   { "sound": "mob.zombie.ambient",    "volume": 1.0, "pitch": 1.0 }
                 }
             },
+            "udaw:zombie_soldier": {
+                "events": {
+                    "ambient":   { "sound": "mob.zombie.ambient",    "volume": 1.0, "pitch": 0.85 },
+                    "hurt":      { "sound": "mob.zombie.hurt",       "volume": 1.0, "pitch": 0.9 },
+                    "death":     { "sound": "mob.zombie.death",      "volume": 1.0, "pitch": 0.85 },
+                    "step":      { "sound": "mob.zombie.step",       "volume": 0.5, "pitch": 1.0 }
+                }
+            },
             "udaw:zombie_golem": {
                 "events": {
                     "ambient":   { "sound": "mob.zombie.ambient",    "volume": 1.0, "pitch": 0.6 },

@@ -1,0 +1,41 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:fallen_soldier",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/swordman",
+        "s0": "textures/entity/swordman",
+        "s1": "textures/entity/pikeman",
+        "s2": "textures/entity/musketeer",
+        "z0": "textures/entity/fallen_swordman",
+        "z1": "textures/entity/fallen_pikeman",
+        "z2": "textures/entity/fallen_musketeer"
+      },
+      "geometry": {
+        "default": "geometry.fallen_swordman",
+        "g0": "geometry.fallen_swordman",
+        "g1": "geometry.fallen_pikeman",
+        "g2": "geometry.fallen_musketeer"
+      },
+      "render_controllers": [
+        "controller.render.fallen_soldier"
+      ],
+      "animations": {
+        "fall": "animation.fallen_soldier.fall",
+        "twitch": "animation.fallen_soldier.twitch"
+      },
+      "scripts": {
+        "animate": [
+          "fall",
+          {
+            "twitch": "query.property('udaw:stage') == 1"
+          }
+        ]
+      }
+    }
+  }
+}

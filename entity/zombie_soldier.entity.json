@@ -1,0 +1,52 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:zombie_soldier",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/fallen_swordman",
+        "z0": "textures/entity/fallen_swordman",
+        "z1": "textures/entity/fallen_pikeman",
+        "z2": "textures/entity/fallen_musketeer"
+      },
+      "geometry": {
+        "default": "geometry.fallen_swordman",
+        "g0": "geometry.fallen_swordman",
+        "g1": "geometry.fallen_pikeman",
+        "g2": "geometry.fallen_musketeer"
+      },
+      "render_controllers": [
+        "controller.render.zombie_soldier"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_zombie_soldier"
+      },
+      "animations": {
+        "idle": "animation.fallen_soldier.idle",
+        "walk": "animation.fallen_soldier.walk",
+        "attack": "animation.fallen_soldier.attack",
+        "shoot": "animation.fallen_soldier.shoot",
+        "rise": "animation.fallen_soldier.rise",
+        "dig_out": "animation.fallen_soldier.dig_out",
+        "swing": "controller.animation.fallen_soldier.swing",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "walk": "math.clamp(query.modified_move_speed * 3, 0, 1)"
+          },
+          "look_at_target",
+          "swing"
+        ]
+      },
+      "sound_effects": {
+        "step": "mob.zombie.step"
+      }
+    }
+  }
+}

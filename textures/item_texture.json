@@ -80,6 +80,12 @@
         "spawn_egg_plague_doctor": {
             "textures": "textures/items/plague_doctor_spawn_egg"
         },
+        "dog_tag": {
+            "textures": "textures/items/dog_tag"
+        },
+        "spawn_egg_zombie_soldier": {
+            "textures": "textures/items/zombie_soldier_spawn_egg"
+        },
         "spawn_egg_swordman": {
             "textures": "textures/items/swordman_spawn_egg"
         },
