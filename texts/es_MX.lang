@@ -435,3 +435,6 @@ udaw.fallen.rose=%1$s se ha levantado como zombi
 udaw.fallen.rest=%1$s descansa en paz
 udaw.fallen.burned=El cuerpo de %1$s ha ardido: no volverá
 udaw.fallen.returned=%1$s ha vuelto con la horda
+
+## Noches de niebla
+udaw.mist.begin=Esta noche entra una niebla espesa...

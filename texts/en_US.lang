@@ -436,3 +436,6 @@ udaw.fallen.rose=%1$s has risen as a zombie
 udaw.fallen.rest=%1$s rests in peace
 udaw.fallen.burned=%1$s's body has burned: they will not return
 udaw.fallen.returned=%1$s has returned with the horde
+
+## Noches de niebla
+udaw.mist.begin=A thick mist rolls in tonight...

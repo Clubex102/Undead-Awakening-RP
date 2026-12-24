@@ -209,6 +209,42 @@
                     "sounds/items/reload4"
                 ]
             },
+            "udaw.distant.shot": {
+                "category": "ambient",
+                "min_distance": 14,
+                "max_distance": 40,
+                "sounds": ["sounds/distant/shot1", "sounds/distant/shot2", "sounds/distant/shot3"]
+            },
+            "udaw.distant.volley": {
+                "category": "ambient",
+                "min_distance": 14,
+                "max_distance": 40,
+                "sounds": ["sounds/distant/volley1", "sounds/distant/volley2"]
+            },
+            "udaw.distant.cannon": {
+                "category": "ambient",
+                "min_distance": 14,
+                "max_distance": 40,
+                "sounds": ["sounds/distant/cannon1", "sounds/distant/cannon2"]
+            },
+            "udaw.distant.melee": {
+                "category": "ambient",
+                "min_distance": 14,
+                "max_distance": 40,
+                "sounds": ["sounds/distant/melee1", "sounds/distant/melee2", "sounds/distant/melee3"]
+            },
+            "udaw.distant.scream": {
+                "category": "ambient",
+                "min_distance": 14,
+                "max_distance": 40,
+                "sounds": ["sounds/distant/scream1", "sounds/distant/scream2"]
+            },
+            "udaw.distant.horde": {
+                "category": "ambient",
+                "min_distance": 14,
+                "max_distance": 40,
+                "sounds": ["sounds/distant/horde"]
+            },
             "arquebusshot":{
                 "category": "hostile",
                 "max_distance": 60,

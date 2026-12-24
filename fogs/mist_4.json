@@ -1,0 +1,22 @@
+{
+    "format_version": "1.20.70",
+    "minecraft:fog_settings": {
+        "description": {
+            "identifier": "udaw:mist_4"
+        },
+        "distance": {
+            "air": {
+                "fog_color": "#596572",
+                "fog_start": 25.0,
+                "fog_end": 87.1,
+                "render_distance_type": "fixed"
+            },
+            "weather": {
+                "fog_color": "#596572",
+                "fog_start": 25.0,
+                "fog_end": 87.1,
+                "render_distance_type": "fixed"
+            }
+        }
+    }
+}
