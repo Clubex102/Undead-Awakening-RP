@@ -466,3 +466,6 @@ udaw.manor.letter_5=He bajado las mejores piezas al sótano, tras la reja, con e
 udaw.manor.letter_6=Si lees esto, no te fíes de los guardias, aunque vistan nuestros colores.
 udaw.manor.guarded=El guardián del sótano sigue en pie. Acaba con él primero.
 udaw.manor.silent=La casa queda en silencio. No vendrán más guardias.
+udaw.dog_tag.hint=Entrégala a un aldeano
+udaw.dog_tag.returned=La familia de %1$s te da las gracias.
+udaw.dog_tag.returned_unknown=Su familia te da las gracias.

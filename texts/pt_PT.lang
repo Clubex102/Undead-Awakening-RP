@@ -466,3 +466,6 @@ udaw.manor.letter_5=Levei as melhores peças para a cave, atrás da grade, com o
 udaw.manor.letter_6=Se estás a ler isto, não confies nos guardas, mesmo que vistam as nossas cores.
 udaw.manor.guarded=O guardião da cave ainda está de pé. Acaba com ele primeiro.
 udaw.manor.silent=A casa fica em silêncio. Não virão mais guardas.
+udaw.dog_tag.hint=Entrega-a a um aldeão
+udaw.dog_tag.returned=A família de %1$s agradece.
+udaw.dog_tag.returned_unknown=A família agradece.

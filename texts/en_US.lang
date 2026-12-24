@@ -467,3 +467,6 @@ udaw.manor.letter_5=I have moved the best pieces to the cellar, behind the grill
 udaw.manor.letter_6=If you are reading this, do not trust the guards, even if they wear our colours.
 udaw.manor.guarded=The cellar guardian still stands. Deal with it first.
 udaw.manor.silent=The house falls silent. No more guards will come.
+udaw.dog_tag.hint=Give it to a villager
+udaw.dog_tag.returned=%1$s's family thanks you.
+udaw.dog_tag.returned_unknown=Their family thanks you.

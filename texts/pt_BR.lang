@@ -466,3 +466,6 @@ udaw.manor.letter_5=Levei as melhores peças para o porão, atrás da grade, com
 udaw.manor.letter_6=Se você está lendo isto, não confie nos guardas, mesmo que vistam as nossas cores.
 udaw.manor.guarded=O guardião do porão ainda está de pé. Acabe com ele primeiro.
 udaw.manor.silent=A casa fica em silêncio. Não virão mais guardas.
+udaw.dog_tag.hint=Entregue-a a um aldeão
+udaw.dog_tag.returned=A família de %1$s agradece.
+udaw.dog_tag.returned_unknown=A família agradece.
