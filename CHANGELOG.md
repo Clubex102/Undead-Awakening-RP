@@ -6,7 +6,7 @@ Todas las versiones relevantes de Undead Awakening.
 
 ### Noches de niebla y batallas lejanas
 - `fogs/mist_1` a `mist_12`: capas de la niebla, de 130 a 30 bloques de vision.
-- `sounds/distant/`: 13 sonidos de batalla lejana (244 KB), hechos con los del addon, sin agudos y con eco. Los genera `tools/generate-distant-battle.py`. Van en la categoria de sonido ambiente.
+- `sounds/distant/`: 14 sonidos de batalla lejana (260 KB), hechos con los del addon (armas, pillagers, zombis, carga del coracero y horda), sin agudos y con eco. Nada sintetizado: los golpes de metal son los de Minecraft (yunque, tridente, golem de hierro, puerta de hierro y escudo), citados por su ruta y sin copiarlos. Los genera `tools/generate-distant-battle.py`. Van en la categoria de sonido ambiente.
 
 ### Los caidos vuelven
 - Version infectada de las tres tropas: piel verde, ojos rojos, armadura oxidada y la pica partida. Texturas y modelos parten de los originales.
