@@ -1,0 +1,40 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "udaw:arcabuz_bayonet_netherite_unusable",
+      "item": {
+        "udaw:arcabuz_bayonet_netherite_unusable": "query.is_owner_identifier_any('minecraft:player')"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/arcabuz_bayonet_netherite_model"
+      },
+      "geometry": {
+        "default": "geometry.udaw.arquebus_bayonet"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "tpp": "animation.udaw.arquebus.thirdperson",
+        "fpp_hold": "animation.udaw.arquebus.firstpersonempty",
+        "fpp_reload": "animation.udaw.arquebus.firstpersonempty",
+        "controller": "controller.animation.arcabuzunusable",
+        "fpp_aim": "animation.udaw.arquebus.fpp_aim"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "tpp": "!c.is_first_person"
+          },
+          {
+            "controller": "c.is_first_person"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -35,6 +35,27 @@
         "raid_bottle": {
             "textures": "textures/items/raid_bottle"
         },
+        "arcabuz_bayonet_wood": {
+            "textures": "textures/items/arcabuz_bayonet_wood"
+        },
+        "arcabuz_bayonet_stone": {
+            "textures": "textures/items/arcabuz_bayonet_stone"
+        },
+        "arcabuz_bayonet_copper": {
+            "textures": "textures/items/arcabuz_bayonet_copper"
+        },
+        "arcabuz_bayonet_iron": {
+            "textures": "textures/items/arcabuz_bayonet_iron"
+        },
+        "arcabuz_bayonet_gold": {
+            "textures": "textures/items/arcabuz_bayonet_gold"
+        },
+        "arcabuz_bayonet_diamond": {
+            "textures": "textures/items/arcabuz_bayonet_diamond"
+        },
+        "arcabuz_bayonet_netherite": {
+            "textures": "textures/items/arcabuz_bayonet_netherite"
+        },
         "arcabuz":{
             "textures": "textures/items/arcabuz"
         },

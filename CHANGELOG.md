@@ -4,6 +4,10 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Bayoneta para el arcabuz
+- `geometry.udaw.arquebus_bayonet`, una textura y un icono por espada vanilla y 21 attachables en `attachables/arcabuz_bayonet/` (`tools/generate-bayonet.py`).
+- Tajos hacia abajo y hacia arriba en primera y tercera persona: `animations/bayonet_combat.animation.json` (`tools/generate-bayonet-combat.mjs`).
+
 ### Alabarda: cuatro tajos a dos manos
 - `animations/halberd_combat.animation.json`: arriba, abajo, izquierda y derecha, en primera y tercera persona. Las dos manos van sobre el asta y el agarre se desliza para ganar alcance.
 - El cuerpo acompaña: giro de cintura y paso adelante, sumados a lo que ya hagan las piernas y la cabeza.

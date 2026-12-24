@@ -446,3 +446,9 @@ udaw.mist.begin=Esta noche entra una niebla espesa...
 
 ## Barco fantasma
 udaw.ghost_ship.no_sea=El barco fantasma necesita un buen trozo de mar cerca
+
+## Bayoneta
+udaw.bayonet.on=Bayoneta puesta
+udaw.bayonet.off=Bayoneta quitada
+udaw.bayonet.broken=§c¡Se ha roto la bayoneta!
+udaw.bayonet.none=Para poner la bayoneta, lleva una espada en la barra rápida

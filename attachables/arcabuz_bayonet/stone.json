@@ -1,0 +1,42 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "udaw:arcabuz_bayonet_stone",
+      "item": {
+        "udaw:arcabuz_bayonet_stone": "query.is_owner_identifier_any('minecraft:player')"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/arcabuz_bayonet_stone_model"
+      },
+      "geometry": {
+        "default": "geometry.udaw.arquebus_bayonet"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "tpp": "animation.udaw.arquebus.thirdperson",
+        "tpp_reload": "animation.udaw.arquebus.thirdpersonreload",
+        "tpp_controller": "controller.animation.arcabuzdefault_tpp",
+        "fpp_reload": "animation.udaw.arquebus.firstpersonreload",
+        "fpp_hold": "animation.udaw.arquebus.firstpersonempty",
+        "controller": "controller.animation.arcabuzdefault",
+        "fpp_aim": "animation.udaw.arquebus.fpp_aim"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "tpp_controller": "!c.is_first_person"
+          },
+          {
+            "controller": "c.is_first_person"
+          }
+        ]
+      }
+    }
+  }
+}

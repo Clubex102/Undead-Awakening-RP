@@ -446,3 +446,9 @@ udaw.mist.begin=Esta noite chega uma névoa densa...
 
 ## Navio fantasma
 udaw.ghost_ship.no_sea=O navio fantasma precisa de um bom trecho de mar por perto
+
+## Baioneta
+udaw.bayonet.on=Baioneta encaixada
+udaw.bayonet.off=Baioneta retirada
+udaw.bayonet.broken=§cA baioneta quebrou!
+udaw.bayonet.none=Para encaixar a baioneta, leve uma espada na barra rápida

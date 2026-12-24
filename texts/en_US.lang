@@ -447,3 +447,9 @@ udaw.mist.begin=A thick mist rolls in tonight...
 
 ## Ghost ship
 udaw.ghost_ship.no_sea=The ghost ship needs a wide stretch of sea nearby
+
+## Bayonet
+udaw.bayonet.on=Bayonet fixed
+udaw.bayonet.off=Bayonet removed
+udaw.bayonet.broken=§cThe bayonet broke!
+udaw.bayonet.none=To fix a bayonet, keep a sword in your hotbar
