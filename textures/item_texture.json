@@ -107,6 +107,9 @@
         "spawn_egg_plague_doctor": {
             "textures": "textures/items/plague_doctor_spawn_egg"
         },
+        "manor_key": {
+            "textures": "textures/items/manor_key"
+        },
         "dog_tag": {
             "textures": "textures/items/dog_tag"
         },
