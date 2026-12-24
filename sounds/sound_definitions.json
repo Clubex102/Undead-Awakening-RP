@@ -263,6 +263,18 @@
                 "max_distance": 40,
                 "sounds": ["sounds/distant/shield1", "sounds/distant/shield2", "sounds/distant/shield3"]
             },
+            "udaw.distant.ship_bell": {
+                "category": "ambient",
+                "min_distance": 14,
+                "max_distance": 40,
+                "sounds": ["sounds/distant/ship_bell1", "sounds/distant/ship_bell2"]
+            },
+            "udaw.distant.ship_creak": {
+                "category": "ambient",
+                "min_distance": 14,
+                "max_distance": 40,
+                "sounds": ["sounds/distant/ship_creak1", "sounds/distant/ship_creak2", "sounds/distant/ship_creak3"]
+            },
             "arquebusshot":{
                 "category": "hostile",
                 "max_distance": 60,

@@ -1,4 +1,4 @@
-"""Genera los sonidos de batalla lejana (sounds/distant/) a partir de los del addon.
+"""Genera los sonidos lejanos (batallas y barco fantasma, sounds/distant/) a partir de los del addon.
 
 No sintetiza nada: todo sale de grabaciones del addon y de Minecraft. De lejos se pierden los
 agudos y llega el eco, asi que cada sonido se filtra y se repite a si mismo,
@@ -115,3 +115,8 @@ if os.environ.get("VANILLA"):
         save(f"blade{i + 1}", far(hit, 1900, 1.4, 1.1), 0.5)
     for i in range(3):
         save(f"shield{i + 1}", far(vanilla(f"item/shield/block{i + 1}", 0.8), 1300, 1.4, 1.1), 0.34)
+    # Barco fantasma: la campana y la madera que cruje (una puerta, muy despacio)
+    for i in range(2):
+        save(f"ship_bell{i + 1}", far(vanilla(f"block/bell/bell_use0{i + 1}", 0.62), 1500, 2.6, 0.9), 0.6)
+    for i, (name, pitch) in enumerate((("random/door_open", 0.3), ("random/door_close", 0.34), ("random/door_open", 0.24))):
+        save(f"ship_creak{i + 1}", far(vanilla(name, pitch), 1500, 1.4, 0.9), 0.5)

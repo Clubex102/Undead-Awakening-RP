@@ -141,6 +141,7 @@ entity.udaw:fallen_soldier.name=Soldier's Remains
 entity.udaw:plague_doctor.name=Plague Doctor
 entity.udaw:headless_rider.name=Headless Horseman
 entity.udaw:headless_watcher.name=Headless Horseman
+entity.udaw:ghost_ship.name=Ghost Ship
 
 ####
 ## Entities - ships & artillery
@@ -439,3 +440,6 @@ udaw.fallen.returned=%1$s has returned with the horde
 
 ## Noches de niebla
 udaw.mist.begin=A thick mist rolls in tonight...
+
+## Ghost ship
+udaw.ghost_ship.no_sea=The ghost ship needs a wide stretch of sea nearby

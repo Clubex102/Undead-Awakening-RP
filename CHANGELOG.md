@@ -9,6 +9,10 @@ Todas las versiones relevantes de Undead Awakening.
 - El cuerpo acompaña: giro de cintura y paso adelante, sumados a lo que ya hagan las piernas y la cabeza.
 - Las genera `tools/generate-halberd.mjs`: no se editan a mano. Se quita `animation.udaw.halberd_attack`, que ya no se usa.
 
+### Barco fantasma
+- Usa el modelo del barco grande con texturas propias (velas rotas y cuatro fases para deshacerse), mas faroles y tripulacion. Las genera `tools/generate-ghost-ship.py`.
+- Campana y crujidos de madera: grabaciones de Minecraft filtradas para que suenen lejos (`tools/generate-distant-battle.py`).
+
 ### Noches de niebla y batallas lejanas
 - `fogs/mist_1` a `mist_12`: capas de la niebla, de 130 a 30 bloques de vision.
 - `sounds/distant/`: 24 sonidos de batalla lejana (unos 370 KB), sin agudos y con eco. Nada sintetizado: salen de los del addon (armas, pillagers, zombis, carga del coracero y horda) y, para los golpes de metal, de los de Minecraft (yunque, tridente, golem de hierro, puerta de hierro y escudo) pasados por el mismo filtro. Los genera `tools/generate-distant-battle.py`. Van en la categoria de sonido ambiente.

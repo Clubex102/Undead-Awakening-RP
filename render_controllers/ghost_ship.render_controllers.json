@@ -1,0 +1,57 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.udaw_ghost_ship": {
+      "arrays": {
+        "textures": {
+          "Array.fade": [
+            "Texture.fade_0",
+            "Texture.fade_1",
+            "Texture.fade_2",
+            "Texture.fade_3"
+          ]
+        }
+      },
+      "geometry": "Geometry.ship",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.fade[query.property('udaw:fade')]"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.udaw_ghost_crew": {
+      "geometry": "Geometry.crew",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.crew"
+      ],
+      "ignore_lighting": true,
+      "overlay_color": {
+        "r": 0.3,
+        "g": 0.48,
+        "b": 0.46,
+        "a": 0.65
+      }
+    },
+    "controller.render.udaw_ghost_lamps": {
+      "geometry": "Geometry.lamps",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.lamp"
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

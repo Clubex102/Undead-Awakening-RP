@@ -140,6 +140,7 @@ entity.udaw:fallen_soldier.name=Restos de soldado
 entity.udaw:plague_doctor.name=Médico da peste
 entity.udaw:headless_rider.name=Cavaleiro Sem Cabeça
 entity.udaw:headless_watcher.name=Cavaleiro Sem Cabeça
+entity.udaw:ghost_ship.name=Navio fantasma
 
 ####
 ## Entidades - navios e artilharia
@@ -438,3 +439,6 @@ udaw.fallen.returned=%1$s voltou com a horda
 
 ## Noches de niebla
 udaw.mist.begin=Esta noite chega uma névoa densa...
+
+## Navio fantasma
+udaw.ghost_ship.no_sea=O navio fantasma precisa de um bom trecho de mar por perto

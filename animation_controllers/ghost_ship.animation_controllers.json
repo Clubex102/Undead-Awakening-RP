@@ -1,0 +1,54 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.udaw_ghost_ship.lights": {
+      "initial_state": "off",
+      "states": {
+        "off": {
+          "transitions": [
+            {
+              "on": "query.property('udaw:fade') < 1"
+            }
+          ]
+        },
+        "on": {
+          "particle_effects": [
+            {
+              "effect": "glow",
+              "locator": "lamp1"
+            },
+            {
+              "effect": "glow",
+              "locator": "lamp2"
+            },
+            {
+              "effect": "glow",
+              "locator": "lamp3"
+            },
+            {
+              "effect": "glow",
+              "locator": "lamp4"
+            },
+            {
+              "effect": "glow",
+              "locator": "lamp5"
+            },
+            {
+              "effect": "glow",
+              "locator": "lamp6"
+            },
+            {
+              "effect": "glow",
+              "locator": "lamp7"
+            }
+          ],
+          "transitions": [
+            {
+              "off": "query.property('udaw:fade') > 0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

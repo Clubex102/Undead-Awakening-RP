@@ -1,0 +1,54 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:ghost_ship",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "fade_0": "textures/entity/ghost_ship_0",
+        "fade_1": "textures/entity/ghost_ship_1",
+        "fade_2": "textures/entity/ghost_ship_2",
+        "fade_3": "textures/entity/ghost_ship_3",
+        "crew": "textures/entity/zombiecomun",
+        "lamp": "textures/entity/ghost_lantern"
+      },
+      "geometry": {
+        "ship": "geometry.ship",
+        "crew": "geometry.udaw_ghost_crew",
+        "lamps": "geometry.udaw_ghost_lamps"
+      },
+      "animations": {
+        "sway": "animation.udaw_ghost_ship.sway",
+        "look": "animation.udaw_ghost_ship.look",
+        "lights": "controller.animation.udaw_ghost_ship.lights"
+      },
+      "particle_effects": {
+        "glow": "udaw:ghost_lantern"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.look = 0;"
+        ],
+        "pre_animation": [
+          "variable.look = math.lerprotate(variable.look, query.property('udaw:look'), math.min(1, query.delta_time * 1.5));"
+        ],
+        "animate": [
+          "sway",
+          "look",
+          "lights"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.udaw_ghost_ship",
+        {
+          "controller.render.udaw_ghost_crew": "query.property('udaw:fade') < 2"
+        },
+        {
+          "controller.render.udaw_ghost_lamps": "query.property('udaw:fade') < 1"
+        }
+      ]
+    }
+  }
+}

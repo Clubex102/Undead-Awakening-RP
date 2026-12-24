@@ -140,6 +140,7 @@ entity.udaw:fallen_soldier.name=Restos de soldado
 entity.udaw:plague_doctor.name=Médico de la plaga
 entity.udaw:headless_rider.name=Jinete sin Cabeza
 entity.udaw:headless_watcher.name=Jinete sin Cabeza
+entity.udaw:ghost_ship.name=Barco fantasma
 
 ####
 ## Entidades - barcos y artillería
@@ -438,3 +439,6 @@ udaw.fallen.returned=%1$s ha vuelto con la horda
 
 ## Noches de niebla
 udaw.mist.begin=Esta noche entra una niebla espesa...
+
+## Barco fantasma
+udaw.ghost_ship.no_sea=El barco fantasma necesita un buen tramo de mar cerca
