@@ -4,6 +4,11 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Alabarda: cuatro tajos a dos manos
+- `animations/halberd_combat.animation.json`: arriba, abajo, izquierda y derecha, en primera y tercera persona. Las dos manos van sobre el asta y el agarre se desliza para ganar alcance.
+- El cuerpo acompaña: giro de cintura y paso adelante, sumados a lo que ya hagan las piernas y la cabeza.
+- Las genera `tools/generate-halberd.mjs`: no se editan a mano. Se quita `animation.udaw.halberd_attack`, que ya no se usa.
+
 ### Noches de niebla y batallas lejanas
 - `fogs/mist_1` a `mist_12`: capas de la niebla, de 130 a 30 bloques de vision.
 - `sounds/distant/`: 24 sonidos de batalla lejana (unos 370 KB), sin agudos y con eco. Nada sintetizado: salen de los del addon (armas, pillagers, zombis, carga del coracero y horda) y, para los golpes de metal, de los de Minecraft (yunque, tridente, golem de hierro, puerta de hierro y escudo) pasados por el mismo filtro. Los genera `tools/generate-distant-battle.py`. Van en la categoria de sonido ambiente.

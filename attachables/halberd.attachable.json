@@ -21,8 +21,6 @@
             "animations": {
                 "tpp": "animation.udaw.halberd_tpp",
                 "fpp": "animation.udaw.halberd_fpp",
-                "attack": "animation.udaw.halberd_attack",
-                "animation.udaw.halberd_attack": "animation.udaw.halberd_attack",
                 "controller": "controller.animation.halberd"
             },
             "scripts": {
