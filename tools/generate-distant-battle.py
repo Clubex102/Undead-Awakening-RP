@@ -1,14 +1,17 @@
 """Genera los sonidos de batalla lejana (sounds/distant/) a partir de los del addon.
 
-No sintetiza nada: todo sale de grabaciones del addon. De lejos se pierden los
+No sintetiza nada: todo sale de grabaciones del addon y de Minecraft. De lejos se pierden los
 agudos y llega el eco, asi que cada sonido se filtra y se repite a si mismo,
 cada vez mas flojo y apagado. Las descargas y el griterio van ya mezclados en
-un archivo. Los golpes de metal son los de Minecraft y los lanza el script
-(udaw.distant.blade y udaw.distant.shield en sound_definitions.json).
+un archivo; los golpes de metal van sueltos (blade, shield) y los lanza el script.
+
+Los golpes son los de Minecraft. Para rehacerlos hace falta el repositorio
+Mojang/bedrock-samples y decir donde esta: VANILLA=<ruta>/resource_pack/sounds
+Sin esa variable se dejan como estan.
 
 Necesita ffmpeg, numpy y scipy. Uso: python3 tools/generate-distant-battle.py
 """
-import os, subprocess
+import os, struct, subprocess
 import numpy as np
 from scipy.signal import butter, sosfilt
 
@@ -21,6 +24,35 @@ rng = np.random.default_rng(46)
 def load(path, pitch=1.0):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(ROOT, path), "-ac", "1", "-ar", str(int(SR / pitch)), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
+
+
+def vanilla(path, pitch=1.0):
+    """Lee un .fsb de Minecraft (FSB5 con audio FADPCM)."""
+    d = open(os.path.join(os.environ["VANILLA"], path + ".fsb"), "rb").read()
+    head, names, _, mode = struct.unpack_from("<4I", d, 12)
+    assert d[:4] == b"FSB5" and mode == 16, path
+    h = struct.unpack_from("<Q", d, 60)[0]
+    rate = {8: 44100, 9: 48000}.get((h >> 1) & 15) or struct.unpack_from("<I", d, 72)[0]
+    channels = ((h >> 5) & 3) + 1
+    table = [(0, 0), (60, 0), (122, 60), (115, 52), (98, 55), (0, 0), (0, 0)]
+    data, out = d[60 + head + names:], [[] for _ in range(channels)]
+    for f in range(len(data) // 140):
+        b = data[f * 140:f * 140 + 140]
+        coefs, shifts = struct.unpack_from("<2I", b)
+        h1, h2 = struct.unpack_from("<2h", b, 8)
+        for i in range(8):
+            c1, c2 = table[((coefs >> (i * 4)) & 15) % 7]
+            shift = 22 - ((shifts >> (i * 4)) & 15)
+            for word in struct.unpack_from("<4I", b, 12 + 16 * i):
+                for k in range(8):
+                    n = (word >> (k * 4)) & 15
+                    n = (((n - 16 if n > 7 else n) << 28) >> shift) - h2 * c2 + h1 * c1
+                    h1, h2 = max(-32768, min(32767, n >> 6)), h1
+                    out[f % channels].append(h1)
+    size = min(map(len, out))
+    x = np.mean([np.array(c[:size]) for c in out], 0)[: h >> 34] / 32768
+    t = np.arange(0, len(x) - 1, rate * pitch / SR)
+    return np.interp(t, np.arange(len(x)), x)
 
 
 def far(x, cut, tail, wet):
@@ -74,3 +106,12 @@ for i in range(2):
     save(f"scream{i + 1}", far(shouts[3 + i], 1700, 2, 1.3), 0.6)
 save("charge", far(load("mob/zombie/cuirassier_charge.ogg", 0.9), 1300, 2, 1.1), 0.75)
 save("horde", far(load("horde_sound.ogg", 0.85), 900, 2, 1.2), 0.7)
+
+if os.environ.get("VANILLA"):
+    blades = [("random/anvil_land", 1.25), ("random/anvil_land", 1.5), ("item/trident/ground_impact1", 0.75), ("item/trident/ground_impact2", 0.75), ("mob/irongolem/hit1", 1.1), ("mob/irongolem/hit3", 1.2), ("block/iron_door/close1", 1.2)]
+    for i, (name, pitch) in enumerate(blades):
+        # Sin graves: si no, tras el filtro solo quedaria un golpe sordo
+        hit = sosfilt(butter(4, 700, "high", fs=SR, output="sos"), vanilla(name, pitch))
+        save(f"blade{i + 1}", far(hit, 1900, 1.4, 1.1), 0.5)
+    for i in range(3):
+        save(f"shield{i + 1}", far(vanilla(f"item/shield/block{i + 1}", 0.8), 1300, 1.4, 1.1), 0.34)
