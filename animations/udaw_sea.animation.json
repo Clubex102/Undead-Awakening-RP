@@ -1,0 +1,1233 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.udaw_sea.ballast_idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "14 + math.sin(q.anim_time * 70 + 0) * 2",
+            0,
+            "math.sin(q.anim_time * 45 + 0) * 1.5"
+          ]
+        },
+        "head": {
+          "rotation": [
+            -4,
+            "math.sin(q.anim_time * 33 + 0) * 8",
+            "5 + math.sin(q.anim_time * 50 + 0) * 3"
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "-20 + math.sin(q.anim_time * 70 + 30) * 4",
+            0,
+            5
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "-12 + math.sin(q.anim_time * 70 + 80) * 4",
+            0,
+            -5
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            -8,
+            0,
+            2
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            -10,
+            0,
+            -2
+          ]
+        },
+        "ball": {
+          "rotation": [
+            10,
+            20,
+            0
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.ballast_walk": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "18 + math.sin(q.modified_distance_moved * 45 + 0) * 3 * math.min(1, q.modified_move_speed * 2.5)",
+            "math.sin(q.modified_distance_moved * 45 + 0) * 5 * math.min(1, q.modified_move_speed * 2.5)",
+            "math.sin(q.modified_distance_moved * 45 + 0) * 4 * math.min(1, q.modified_move_speed * 2.5)"
+          ]
+        },
+        "head": {
+          "rotation": [
+            -8,
+            "math.sin(q.modified_distance_moved * 45 + 0) * -5 * math.min(1, q.modified_move_speed * 2.5)",
+            "4 + math.sin(q.modified_distance_moved * 45 + 40) * 4 * math.min(1, q.modified_move_speed * 2.5)"
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "-30 + math.sin(q.modified_distance_moved * 45 + 180) * 16 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            6
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "-22 + math.sin(q.modified_distance_moved * 45 + 0) * 16 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            -6
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "-14 + math.sin(q.modified_distance_moved * 45 + 0) * 30 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            1
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "-8 + math.sin(q.modified_distance_moved * 45 + 180) * 16 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            -1
+          ]
+        },
+        "ball": {
+          "rotation": [
+            "8 + math.sin(q.modified_distance_moved * 45 + 180) * -14 * math.min(1, q.modified_move_speed * 2.5)",
+            18,
+            0
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.ballast_attack": {
+      "loop": true,
+      "bones": {
+        "rightArm": {
+          "rotation": [
+            "-70 * math.sin(variable.attack_time * 180)",
+            "-24 * math.sin(variable.attack_time * 180)",
+            0
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "-80 * math.sin(variable.attack_time * 180)",
+            "20 * math.sin(variable.attack_time * 180)",
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "12 * math.sin(variable.attack_time * 180)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.ballast_crouch": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            34,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -3,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            -62,
+            "math.sin(q.anim_time * 900 + 0) * 4",
+            0
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            -60,
+            20,
+            20
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            -60,
+            -20,
+            -20
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            -62,
+            0,
+            8
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            -20,
+            0,
+            -8
+          ]
+        },
+        "ball": {
+          "rotation": [
+            30,
+            20,
+            0
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.ballast_rise": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            4,
+            0,
+            "math.sin(q.anim_time * 400 + 0) * 3"
+          ]
+        },
+        "head": {
+          "rotation": [
+            -34,
+            0,
+            0
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            -176,
+            0,
+            -4
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            -174,
+            0,
+            4
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "10 + math.sin(q.anim_time * 500 + 0) * 12",
+            0,
+            2
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "6 + math.sin(q.anim_time * 500 + 120) * 8",
+            0,
+            -2
+          ]
+        },
+        "ball": {
+          "rotation": [
+            -60,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.ballast_grab": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            4,
+            "math.sin(q.anim_time * 320 + 0) * 6",
+            "math.sin(q.anim_time * 400 + 0) * 5"
+          ]
+        },
+        "head": {
+          "rotation": [
+            "-26 + math.sin(q.anim_time * 300 + 0) * 5",
+            "math.sin(q.anim_time * 210 + 0) * 8",
+            0
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "-160 + math.sin(q.anim_time * 520 + 0) * 7",
+            0,
+            -8
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "-158 + math.sin(q.anim_time * 520 + 160) * 7",
+            0,
+            8
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "6 + math.sin(q.anim_time * 220 + 0) * 6",
+            0,
+            3
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "-4 + math.sin(q.anim_time * 220 + 90) * 6",
+            0,
+            -3
+          ]
+        },
+        "ball": {
+          "rotation": [
+            -20,
+            10,
+            0
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.ballast_dazed": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "24 + math.sin(q.anim_time * 150 + 0) * 4",
+            0,
+            "math.sin(q.anim_time * 180 + 0) * 7"
+          ]
+        },
+        "head": {
+          "rotation": [
+            24,
+            "math.sin(q.anim_time * 260 + 0) * 14",
+            "math.sin(q.anim_time * 200 + 0) * 12"
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            -6,
+            0,
+            "18 + math.sin(q.anim_time * 180 + 0) * 8"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            -6,
+            0,
+            "-18 + math.sin(q.anim_time * 180 + 60) * 8"
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            -16,
+            0,
+            4
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            -12,
+            0,
+            -4
+          ]
+        },
+        "ball": {
+          "rotation": [
+            14,
+            20,
+            0
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.caulker_idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "6 + math.sin(q.anim_time * 80 + 0) * 2",
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            0,
+            "math.sin(q.anim_time * 40 + 0) * 12",
+            "math.sin(q.anim_time * 65 + 0) * 4"
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "-16 + math.sin(q.anim_time * 80 + 0) * 3",
+            0,
+            7
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "-30 + math.sin(q.anim_time * 80 + 60) * 3",
+            10,
+            -5
+          ]
+        },
+        "mallet": {
+          "rotation": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            -3,
+            0,
+            1
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            3,
+            0,
+            -1
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.caulker_walk": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            10,
+            "math.sin(q.modified_distance_moved * 45 + 0) * 4 * math.min(1, q.modified_move_speed * 2.5)",
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            -4,
+            0,
+            "math.sin(q.modified_distance_moved * 45 + 0) * 4 * math.min(1, q.modified_move_speed * 2.5)"
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "-24 + math.sin(q.modified_distance_moved * 45 + 180) * 22 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            8
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "-30 + math.sin(q.modified_distance_moved * 45 + 0) * 20 * math.min(1, q.modified_move_speed * 2.5)",
+            8,
+            -5
+          ]
+        },
+        "mallet": {
+          "rotation": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "math.sin(q.modified_distance_moved * 45 + 0) * 36 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            0
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "math.sin(q.modified_distance_moved * 45 + 180) * 36 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.caulker_swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            72,
+            0,
+            "math.sin(q.anim_time * 360 + 0) * 6"
+          ],
+          "position": [
+            0,
+            -8,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            -60,
+            0,
+            "math.sin(q.anim_time * 300 + 0) * 5"
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "-14 + math.sin(q.anim_time * 360 + 0) * 20",
+            0,
+            12
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "-14 + math.sin(q.anim_time * 360 + 180) * 20",
+            0,
+            -12
+          ]
+        },
+        "mallet": {
+          "rotation": [
+            60,
+            0,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "math.sin(q.anim_time * 540 + 0) * 26",
+            0,
+            3
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "math.sin(q.anim_time * 540 + 180) * 26",
+            0,
+            -3
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.caulker_attack": {
+      "loop": true,
+      "bones": {
+        "rightArm": {
+          "rotation": [
+            "-130 * math.sin(variable.attack_time * 180) + 60 * variable.attack_time",
+            0,
+            "-14 * math.sin(variable.attack_time * 180)"
+          ]
+        },
+        "mallet": {
+          "rotation": [
+            "-30 * math.sin(variable.attack_time * 180)",
+            0,
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "14 * math.sin(variable.attack_time * 180)",
+            "16 * math.sin(variable.attack_time * 180)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.caulker_hammer": {
+      "loop": true,
+      "animation_length": 2.0,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": [
+              -6,
+              0,
+              0
+            ],
+            "0.9": [
+              -10,
+              10,
+              0
+            ],
+            "1.15": [
+              -2,
+              -8,
+              0
+            ],
+            "1.4": [
+              -6,
+              0,
+              0
+            ],
+            "2.0": [
+              -6,
+              0,
+              0
+            ]
+          }
+        },
+        "head": {
+          "rotation": [
+            -34,
+            -6,
+            0
+          ]
+        },
+        "leftArm": {
+          "rotation": {
+            "0.0": [
+              -152,
+              14,
+              0
+            ],
+            "1.1": [
+              -152,
+              14,
+              0
+            ],
+            "1.15": [
+              -146,
+              14,
+              0
+            ],
+            "1.4": [
+              -152,
+              14,
+              0
+            ],
+            "2.0": [
+              -152,
+              14,
+              0
+            ]
+          }
+        },
+        "rightArm": {
+          "rotation": {
+            "0.0": [
+              -110,
+              0,
+              10
+            ],
+            "0.8": [
+              -52,
+              0,
+              26
+            ],
+            "1.0": [
+              -48,
+              0,
+              28
+            ],
+            "1.15": [
+              -166,
+              0,
+              -10
+            ],
+            "1.35": [
+              -156,
+              0,
+              -6
+            ],
+            "2.0": [
+              -110,
+              0,
+              10
+            ]
+          }
+        },
+        "mallet": {
+          "rotation": {
+            "0.0": [
+              30,
+              0,
+              0
+            ],
+            "0.95": [
+              24,
+              0,
+              0
+            ],
+            "1.15": [
+              74,
+              0,
+              0
+            ],
+            "1.35": [
+              64,
+              0,
+              0
+            ],
+            "2.0": [
+              30,
+              0,
+              0
+            ]
+          }
+        },
+        "rightLeg": {
+          "rotation": [
+            "16 + math.sin(q.anim_time * 150 + 0) * 9",
+            0,
+            4
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "8 + math.sin(q.anim_time * 150 + 140) * 9",
+            0,
+            -4
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.caulker_flinch": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            14,
+            "math.sin(q.anim_time * 700 + 0) * 8",
+            "math.sin(q.anim_time * 900 + 0) * 6"
+          ]
+        },
+        "head": {
+          "rotation": [
+            20,
+            "math.sin(q.anim_time * 500 + 0) * 14",
+            0
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            -40,
+            0,
+            30
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            -60,
+            0,
+            -24
+          ]
+        },
+        "mallet": {
+          "rotation": [
+            -20,
+            0,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            20,
+            0,
+            8
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            -14,
+            0,
+            -8
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.mine_float": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "-78 + math.sin(q.anim_time * 75 + 0) * 3",
+            "math.sin(q.anim_time * 38 + 0) * 4",
+            "math.sin(q.anim_time * 60 + 0) * 5"
+          ],
+          "position": [
+            0,
+            "-6 + math.sin(q.anim_time * 110 + 0) * 0.7",
+            4
+          ]
+        },
+        "head": {
+          "rotation": [
+            "-6 + math.sin(q.anim_time * 60 + 0) * 4",
+            "14 + math.sin(q.anim_time * 31 + 0) * 9",
+            -8
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            -80,
+            -26,
+            0
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            -66,
+            26,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "-14 + math.sin(q.anim_time * 80 + 0) * 5",
+            0,
+            6
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "-8 + math.sin(q.anim_time * 80 + 120) * 5",
+            0,
+            -6
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.mine_stand": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "4 + math.sin(q.anim_time * 90 + 0) * 3",
+            0,
+            "math.sin(q.anim_time * 60 + 0) * 3"
+          ]
+        },
+        "head": {
+          "rotation": [
+            12,
+            "14 + math.sin(q.anim_time * 45 + 0) * 14",
+            -8
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            -84,
+            -30,
+            0
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            -70,
+            28,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            0,
+            0,
+            3
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            0,
+            0,
+            -3
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.mine_fuse": {
+      "loop": true,
+      "bones": {
+        "barrel": {
+          "rotation": [
+            "math.sin(q.anim_time * 2600 + 0) * 3",
+            0,
+            "math.sin(q.anim_time * 3100 + 0) * 4"
+          ],
+          "scale": "1 + 0.05 * math.abs(math.sin(q.anim_time * 620))"
+        },
+        "head": {
+          "rotation": [
+            "math.sin(q.anim_time * 2100 + 0) * 6",
+            "math.sin(q.anim_time * 1700 + 0) * 6",
+            0
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.lantern_lure": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            7,
+            "math.sin(q.anim_time * 30 + 0) * 1.5",
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            4,
+            -6,
+            0
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            -26,
+            0,
+            8
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            -10,
+            0,
+            -9
+          ]
+        },
+        "pole": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "lantern": {
+          "rotation": [
+            -7,
+            0,
+            0
+          ]
+        },
+        "tails": {
+          "rotation": [
+            "14 + math.sin(q.anim_time * 60 + 0) * 5",
+            0,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "4 + math.sin(q.anim_time * 70 + 0) * 5",
+            0,
+            1
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "-2 + math.sin(q.anim_time * 70 + 150) * 5",
+            0,
+            -1
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.lantern_reveal": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1.5,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": [
+              7,
+              0,
+              0
+            ],
+            "0.35": [
+              24,
+              0,
+              0
+            ],
+            "0.75": [
+              -12,
+              0,
+              0
+            ],
+            "1.5": [
+              -8,
+              0,
+              0
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              4,
+              -6,
+              0
+            ],
+            "0.35": [
+              20,
+              0,
+              0
+            ],
+            "0.75": [
+              -14,
+              0,
+              12
+            ],
+            "1.5": [
+              -12,
+              0,
+              14
+            ]
+          }
+        },
+        "rightArm": {
+          "rotation": {
+            "0.0": [
+              -26,
+              0,
+              8
+            ],
+            "0.35": [
+              -10,
+              0,
+              10
+            ],
+            "0.75": [
+              -150,
+              0,
+              24
+            ],
+            "1.5": [
+              -144,
+              0,
+              28
+            ]
+          }
+        },
+        "leftArm": {
+          "rotation": {
+            "0.0": [
+              -10,
+              0,
+              -9
+            ],
+            "0.35": [
+              -6,
+              0,
+              -10
+            ],
+            "0.75": [
+              -150,
+              0,
+              -24
+            ],
+            "1.5": [
+              -144,
+              0,
+              -28
+            ]
+          }
+        },
+        "lantern": {
+          "rotation": {
+            "0.0": [
+              -7,
+              0,
+              0
+            ],
+            "0.45": [
+              -46,
+              0,
+              0
+            ],
+            "0.8": [
+              52,
+              0,
+              0
+            ],
+            "1.1": [
+              -24,
+              0,
+              0
+            ],
+            "1.5": [
+              10,
+              0,
+              0
+            ]
+          }
+        },
+        "tails": {
+          "rotation": {
+            "0.0": [
+              14,
+              0,
+              0
+            ],
+            "0.75": [
+              30,
+              0,
+              0
+            ],
+            "1.5": [
+              10,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.udaw_sea.lantern_idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "9 + math.sin(q.anim_time * 60 + 0) * 2",
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            -4,
+            "math.sin(q.anim_time * 35 + 0) * 10",
+            0
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "-14 + math.sin(q.anim_time * 60 + 0) * 3",
+            0,
+            8
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "-8 + math.sin(q.anim_time * 60 + 70) * 3",
+            0,
+            -8
+          ]
+        },
+        "lantern": {
+          "rotation": [
+            "-9 + math.sin(q.anim_time * 130 + 0) * 7",
+            0,
+            "math.sin(q.anim_time * 95 + 0) * 5"
+          ]
+        },
+        "tails": {
+          "rotation": [
+            "6 + math.sin(q.anim_time * 60 + 0) * 3",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.lantern_walk": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "13 + math.sin(q.modified_distance_moved * 45 + 0) * 3 * math.min(1, q.modified_move_speed * 2.5)",
+            "math.sin(q.modified_distance_moved * 45 + 0) * 3 * math.min(1, q.modified_move_speed * 2.5)",
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            -8,
+            0,
+            "math.sin(q.modified_distance_moved * 45 + 0) * 3 * math.min(1, q.modified_move_speed * 2.5)"
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "-62 + math.sin(q.modified_distance_moved * 45 + 180) * 18 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            6
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "-54 + math.sin(q.modified_distance_moved * 45 + 0) * 18 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            -6
+          ]
+        },
+        "lantern": {
+          "rotation": [
+            "-12 + math.sin(q.modified_distance_moved * 45 + 60) * 16 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            "math.sin(q.modified_distance_moved * 45 + 0) * 9 * math.min(1, q.modified_move_speed * 2.5)"
+          ]
+        },
+        "tails": {
+          "rotation": [
+            "16 + math.sin(q.modified_distance_moved * 45 + 0) * 8 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "math.sin(q.modified_distance_moved * 45 + 0) * 30 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            0
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "math.sin(q.modified_distance_moved * 45 + 180) * 30 * math.min(1, q.modified_move_speed * 2.5)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.udaw_sea.lantern_attack": {
+      "loop": true,
+      "bones": {
+        "rightArm": {
+          "rotation": [
+            "-60 * math.sin(variable.attack_time * 180)",
+            "-20 * math.sin(variable.attack_time * 180)",
+            "-20 * math.sin(variable.attack_time * 180)"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "-66 * math.sin(variable.attack_time * 180)",
+            "16 * math.sin(variable.attack_time * 180)",
+            "16 * math.sin(variable.attack_time * 180)"
+          ]
+        },
+        "body": {
+          "rotation": [
+            "16 * math.sin(variable.attack_time * 180)",
+            0,
+            0
+          ]
+        },
+        "lantern": {
+          "rotation": [
+            "-40 * math.sin(variable.attack_time * 180)",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

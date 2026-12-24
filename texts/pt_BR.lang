@@ -469,3 +469,17 @@ udaw.manor.silent=A casa fica em silêncio. Não virão mais guardas.
 udaw.dog_tag.hint=Entregue-a a um aldeão
 udaw.dog_tag.returned=A família de %1$s agradece.
 udaw.dog_tag.returned_unknown=A família agradece.
+
+## Zumbis do mar
+entity.udaw:zombie_ballast.name=Lastro
+item.spawn_egg.entity.udaw:zombie_ballast.name=Ovo gerador de Lastro
+entity.udaw:zombie_caulker.name=Calafate
+item.spawn_egg.entity.udaw:zombie_caulker.name=Ovo gerador de Calafate
+entity.udaw:zombie_mine.name=Mina
+item.spawn_egg.entity.udaw:zombie_mine.name=Ovo gerador de Mina
+entity.udaw:zombie_lantern.name=Lanterneiro
+item.spawn_egg.entity.udaw:zombie_lantern.name=Ovo gerador de Lanterneiro
+udaw.sea.knock=Algo está batendo no casco por baixo...
+udaw.sea.failing=O casco está prestes a ceder
+udaw.sea.grabbed=Ele pegou suas pernas! Bata nele até soltar
+udaw.sea.reveal=Não era um navio...

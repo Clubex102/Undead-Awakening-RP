@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:zombie_lantern",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zombie_lantern"
+      },
+      "geometry": {
+        "default": "geometry.udaw_zombie_lantern"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_zombie_lantern"
+      },
+      "animations": {
+        "idle": "animation.udaw_sea.lantern_idle",
+        "walk": "animation.udaw_sea.lantern_walk",
+        "attack": "animation.udaw_sea.lantern_attack",
+        "lure": "animation.udaw_sea.lantern_lure",
+        "reveal": "animation.udaw_sea.lantern_reveal",
+        "look_at_target": "animation.common.look_at_target",
+        "sea": "controller.animation.udaw_sea.lantern"
+      },
+      "scripts": {
+        "animate": [
+          "sea"
+        ]
+      },
+      "particle_effects": {
+        "glow": "udaw:lantern_glow"
+      }
+    }
+  }
+}

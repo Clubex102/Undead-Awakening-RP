@@ -4,6 +4,10 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Zombis del mar
+- Modelos, texturas y animaciones (`udaw_sea`) de Lastre, Calafate, Mina y Farolero, con sus huevos y el ragdoll de los tres que dejan cuerpo.
+- Particula `lantern_glow` para el farol. El huevo del abordador usa ya su propio icono.
+
 ### Bayoneta para el arcabuz
 - `geometry.udaw.arquebus_bayonet`, una textura y un icono por espada vanilla y 21 attachables en `attachables/arcabuz_bayonet/` (`tools/generate-bayonet.py`).
 - Tajos hacia abajo y hacia arriba en primera y tercera persona: `animations/bayonet_combat.animation.json` (`tools/generate-bayonet-combat.mjs`).

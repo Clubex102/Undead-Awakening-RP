@@ -1,0 +1,321 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.udaw_sea.ballast": {
+      "initial_state": "base",
+      "states": {
+        "base": {
+          "animations": [
+            {
+              "walk": "q.modified_move_speed > 0.05"
+            },
+            {
+              "idle": "q.modified_move_speed <= 0.05"
+            },
+            {
+              "attack": "variable.attack_time > 0"
+            },
+            "look_at_target"
+          ],
+          "transitions": [
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            },
+            {
+              "act4": "q.property('udaw:act') == 4"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "act1": {
+          "animations": [
+            "crouch"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            },
+            {
+              "act4": "q.property('udaw:act') == 4"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "act2": {
+          "animations": [
+            "rise"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            },
+            {
+              "act4": "q.property('udaw:act') == 4"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "act3": {
+          "animations": [
+            "grab"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            },
+            {
+              "act4": "q.property('udaw:act') == 4"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "act4": {
+          "animations": [
+            "dazed"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    },
+    "controller.animation.udaw_sea.caulker": {
+      "initial_state": "base",
+      "states": {
+        "base": {
+          "animations": [
+            {
+              "swim": "q.is_in_water"
+            },
+            {
+              "walk": "!q.is_in_water && q.modified_move_speed > 0.05"
+            },
+            {
+              "idle": "!q.is_in_water && q.modified_move_speed <= 0.05"
+            },
+            {
+              "attack": "variable.attack_time > 0"
+            }
+          ],
+          "transitions": [
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "act1": {
+          "animations": [
+            "swim"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "act2": {
+          "animations": [
+            "hammer"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act3": "q.property('udaw:act') == 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "act3": {
+          "animations": [
+            "flinch"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.udaw_sea.mine": {
+      "initial_state": "base",
+      "states": {
+        "base": {
+          "animations": [
+            {
+              "float": "q.is_in_water"
+            },
+            {
+              "stand": "!q.is_in_water"
+            }
+          ],
+          "transitions": [
+            {
+              "act1": "q.property('udaw:act') == 1"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "act1": {
+          "animations": [
+            {
+              "float": "q.is_in_water"
+            },
+            {
+              "stand": "!q.is_in_water"
+            },
+            "fuse"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            }
+          ],
+          "blend_transition": 0.05,
+          "particle_effects": [
+            {
+              "effect": "spark",
+              "locator": "fuse"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.udaw_sea.lantern": {
+      "initial_state": "base",
+      "states": {
+        "base": {
+          "animations": [
+            {
+              "walk": "q.modified_move_speed > 0.05"
+            },
+            {
+              "idle": "q.modified_move_speed <= 0.05"
+            },
+            {
+              "attack": "variable.attack_time > 0"
+            },
+            "look_at_target"
+          ],
+          "transitions": [
+            {
+              "act1": "q.property('udaw:act') == 1"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            }
+          ],
+          "blend_transition": 0.2,
+          "particle_effects": [
+            {
+              "effect": "glow",
+              "locator": "lantern"
+            }
+          ]
+        },
+        "act1": {
+          "animations": [
+            "lure"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act2": "q.property('udaw:act') == 2"
+            }
+          ],
+          "blend_transition": 0.2,
+          "particle_effects": [
+            {
+              "effect": "glow",
+              "locator": "lantern"
+            }
+          ]
+        },
+        "act2": {
+          "animations": [
+            "reveal"
+          ],
+          "transitions": [
+            {
+              "base": "q.property('udaw:act') == 0"
+            },
+            {
+              "act1": "q.property('udaw:act') == 1"
+            }
+          ],
+          "blend_transition": 0.1,
+          "particle_effects": [
+            {
+              "effect": "glow",
+              "locator": "lantern"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

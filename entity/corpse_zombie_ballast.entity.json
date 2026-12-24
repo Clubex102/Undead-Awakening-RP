@@ -1,0 +1,87 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:corpse_zombie_ballast",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zombie_ballast"
+      },
+      "geometry": {
+        "default": "geometry.udaw_zombie_ballast"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "ragdoll": "animation.corpse.ragdoll.zombie_ballast"
+      },
+      "scripts": {
+        "initialize": [
+          "v.t_last = 0; v.h = 0; v.sim = 0; v.on = 0; v.gap = 0; v.kicked = 0; v.kick = 0; v.byaw = 0; v.dyaw = 0; v.spd = 0; v.dv = 0; v.drag = 0;",
+          "v.dx = 0; v.dz = 1; v.s1 = 0; v.s2 = 0; v.s3 = 0; v.k = 0;",
+          "v.py = 12; v.pvy = 0; v.ux = 0; v.uy = 1; v.uz = 0; v.nvx = 0; v.nvy = 0; v.nvz = 0; v.tw = 0; v.twv = 0; v.hit = 0;",
+          "v.xx = 1; v.xy = 0; v.xz = 0; v.zx = 0; v.zy = 0; v.zz = 1; v.sup = 0;",
+          "v.root_rx = 0; v.root_ry = 0; v.root_rz = 0; v.root_x = 0; v.root_y = 0; v.root_z = 0;",
+          "v.hd_x = 0; v.hd_y = 28; v.hd_z = 0; v.hd_vx = 0; v.hd_vy = 0; v.hd_vz = 0; v.hd_rx = 0; v.hd_rz = 0;",
+          "v.ra_x = -6; v.ra_y = 12.6031; v.ra_z = -3.4202; v.ra_vx = 0; v.ra_vy = 0; v.ra_vz = 0; v.ra_rx = -20; v.ra_rz = 0;",
+          "v.la_x = 6; v.la_y = 12.2185; v.la_z = -2.0791; v.la_vx = 0; v.la_vy = 0; v.la_vz = 0; v.la_rx = -12; v.la_rz = 0;",
+          "v.rl_x = -2; v.rl_y = 0; v.rl_z = 0; v.rl_vx = 0; v.rl_vy = 0; v.rl_vz = 0; v.rl_rx = 0; v.rl_rz = 0;",
+          "v.ll_x = 2; v.ll_y = 0; v.ll_z = 0; v.ll_vx = 0; v.ll_vy = 0; v.ll_vz = 0; v.ll_rx = 0; v.ll_rz = 0;"
+        ],
+        "pre_animation": [
+          "v.h = q.life_time - v.t_last; v.t_last = q.life_time; v.gap = v.h > 0.6 && v.sim < 2; v.on = v.h > 0.0005 && v.sim < 3; v.h = math.clamp(v.h, 0.0005, 0.05);",
+          "v.kick = v.on && v.kicked == 0 && (q.property('udaw:corpse_seed') > 0 || q.life_time > 0.4); v.on = v.on && (v.kicked == 1 || v.kick);",
+          "v.on ? { v.sim = v.sim + v.h; v.dyaw = q.body_y_rotation - v.byaw; v.byaw = q.body_y_rotation; v.dyaw = v.sim > v.h * 1.5 ? (v.dyaw - 360 * math.round(v.dyaw / 360)) * 0.01745 : 0; v.q = q.property('udaw:corpse_push_yaw') - q.body_y_rotation; v.dx = -math.sin(v.q); v.dz = -math.cos(v.q); };",
+          "v.on ? { v.q = v.spd; v.spd = math.lerp(v.spd, q.property('udaw:corpse_flap') * 80, math.min(1, v.h * 14)); v.dv = math.max(0, v.q - v.spd); v.drag = 1.5 + 2 * v.sim; };",
+          "v.kick ? { v.kicked = 1; v.s1 = math.sin(q.property('udaw:corpse_seed') * 47.3); v.s2 = math.sin(q.property('udaw:corpse_seed') * 113.7 + 31); v.s3 = math.sin(q.property('udaw:corpse_seed') * 211.9 + 77); v.k = 0.65 + 0.7 * q.property('udaw:corpse_push'); v.twv = v.s2 * 150; v.nvx = v.k * (v.dx * 62 - v.dz * v.s1 * 26); v.nvz = v.k * (v.dz * 62 + v.dx * v.s1 * 26); };",
+          "v.kick ? { v.hd_vx = -v.k * v.dx * 40; v.hd_vz = -v.k * v.dz * 40; v.ra_vx = -v.k * v.dx * 34 - 25 - 25 * v.s3; v.ra_vz = -v.k * v.dz * 34 + 40 * v.s1; v.ra_vy = 40 + 50 * v.s3; v.la_vx = -v.k * v.dx * 34 + 25 - 25 * v.s2; v.la_vz = -v.k * v.dz * 34 + 40 * v.s3; v.la_vy = 40 - 50 * v.s3; };",
+          "v.kick ? { v.rl_vx = -v.k * v.dx * 46 - 10 - 14 * v.s1; v.rl_vz = -v.k * v.dz * 46 + 22 * v.s2; v.ll_vx = -v.k * v.dx * 46 + 10 - 14 * v.s3; v.ll_vz = -v.k * v.dz * 46 - 22 * v.s2; };",
+          "v.on && v.gap ? { v.sim = 1; v.py = 3; v.pvy = 0; v.ux = v.dx * 0.995; v.uy = 0.0998; v.uz = v.dz * 0.995; v.nvx = 0; v.nvy = 0; v.nvz = 0; v.twv = 0; v.tw = v.s2 * 90; v.hd_x = v.dx * 16; v.hd_y = 4; v.hd_z = v.dz * 16; v.hd_vx = 0; v.hd_vy = 0; v.hd_vz = 0; };",
+          "v.on && v.gap ? { v.ra_x = v.dx * 6 - 6; v.ra_y = 2; v.ra_z = v.dz * 6 - 6 * v.s1; v.ra_vx = 0; v.ra_vy = 0; v.ra_vz = 0; v.la_x = v.dx * 6 + 6; v.la_y = 2; v.la_z = v.dz * 6 + 6 * v.s3; v.la_vx = 0; v.la_vy = 0; v.la_vz = 0; v.rl_x = -v.dx * 12 - 3; v.rl_y = 2; v.rl_z = -v.dz * 12; v.rl_vx = 0; v.rl_vy = 0; v.rl_vz = 0; v.ll_x = -v.dx * 12 + 3; v.ll_y = 2; v.ll_z = -v.dz * 12; v.ll_vx = 0; v.ll_vy = 0; v.ll_vz = 0; };",
+          "v.on ? { v.ox = 12 * v.ux; v.oy = v.py + 12 * v.uy; v.oz = 12 * v.uz; v.pvy = v.pvy - 370 * math.lerp(0.12, 0.55, math.clamp(v.sim / 0.35, 0, 1)) * v.h; v.py = v.py + v.pvy * v.h; v.q = v.sup; v.pvy = v.py < v.q ? (v.pvy < -35 ? -0.22 * v.pvy : 0) : v.pvy; v.py = math.max(v.py, v.q); };",
+          "v.on ? { v.nvx = (v.nvx + v.dx * v.dv * 0.35) / (1 + 0.6 * v.h); v.nvz = (v.nvz + v.dz * v.dv * 0.35) / (1 + 0.6 * v.h); v.nvy = v.nvy - 370 * v.h; v.ex = v.ox + v.nvx * v.h; v.ey = v.oy + v.nvy * v.h - v.py; v.ez = v.oz + v.nvz * v.h; v.q = 1 / math.max(0.001, math.sqrt(v.ex * v.ex + v.ey * v.ey + v.ez * v.ez)); v.ux = v.ex * v.q; v.uy = v.ey * v.q; v.uz = v.ez * v.q; };",
+          "v.on ? { v.hit = v.py + 12 * v.uy < v.sup; v.uy = v.hit ? math.clamp((v.sup - v.py) / 12, -0.9, 0.9) : v.uy; v.q = v.hit ? math.sqrt((1 - v.uy * v.uy) / math.max(0.0001, v.ux * v.ux + v.uz * v.uz)) : 1; v.ux = v.ux * v.q; v.uz = v.uz * v.q; v.b = v.nvy; v.q = v.hit ? 1 / (1 + 11 * v.h) : 1; v.nvx = (12 * v.ux - v.ox) / v.h * v.q; v.nvz = (12 * v.uz - v.oz) / v.h * v.q; v.nvy = v.hit && v.b < -60 ? -0.2 * v.b : math.min(120, (v.py + 12 * v.uy - v.oy) / v.h); };",
+          "v.on ? { v.q = 1 - v.uy * v.uy; v.twv = (v.twv + 700 * 4 * v.q * v.q * math.clamp(v.xy * 5, -1, 1) * v.zy * v.h) / (1 + (1.5 + 7 * v.q) * v.h); v.tw = v.tw + v.twv * v.h; };",
+          "v.on ? { v.q = 1 / math.max(0.02, 1 + v.uy); v.a = math.cos(v.tw); v.b = math.sin(v.tw); v.ex = 1 - v.q * v.ux * v.ux; v.ey = -v.ux; v.ez = -v.q * v.ux * v.uz; v.c = 1 - v.q * v.uz * v.uz; v.xx = v.a * v.ex - v.b * v.ez; v.xy = v.a * v.ey + v.b * v.uz; v.xz = v.a * v.ez - v.b * v.c; v.zx = v.b * v.ex + v.a * v.ez; v.zy = v.b * v.ey - v.a * v.uz; v.zz = v.b * v.ez + v.a * v.c; v.sup = 5 * math.abs(v.xy) + math.max(3 * v.zy, -3 * v.zy); };",
+          "v.on ? { v.hd_vx = (v.hd_vx + v.dx * v.dv * 0.8) / (1 + v.drag * v.h); v.hd_vz = (v.hd_vz + v.dz * v.dv * 0.8) / (1 + v.drag * v.h); v.hd_vy = (v.hd_vy - 370 * v.h) / (1 + v.drag * v.h); v.ox = v.hd_x; v.oy = v.hd_y; v.oz = v.hd_z; v.hd_x = v.ox + v.hd_vx * v.h - v.oz * v.dyaw; v.hd_y = v.oy + v.hd_vy * v.h; v.hd_z = v.oz + v.hd_vz * v.h + v.ox * v.dyaw; };",
+          "v.on ? { v.jx = 0 * v.xx + 12 * v.ux; v.jy = v.py + 0 * v.xy + 12 * v.uy; v.jz = 0 * v.xz + 12 * v.uz; v.ex = v.hd_x - v.jx; v.ey = v.hd_y - v.jy; v.ez = v.hd_z - v.jz; v.q = 1 / math.max(0.001, math.sqrt(v.ex * v.ex + v.ey * v.ey + v.ez * v.ez)); };",
+          "v.on ? { v.a = math.clamp(v.q * (v.ex * v.xx + v.ey * v.xy + v.ez * v.xz), -0.6, 0.6); v.b = math.clamp(v.q * (v.ex * v.ux + v.ey * v.uy + v.ez * v.uz), 0.55, 1); v.c = v.q * (v.ex * v.zx + v.ey * v.zy + v.ez * v.zz); v.q = 4 / math.max(0.001, math.sqrt(v.a * v.a + v.b * v.b + v.c * v.c)); };",
+          "v.on ? { v.ex = v.q * (v.a * v.xx + v.b * v.ux + v.c * v.zx); v.ey = v.q * (v.a * v.xy + v.b * v.uy + v.c * v.zy); v.ez = v.q * (v.a * v.xz + v.b * v.uz + v.c * v.zz); v.c = 4.3; v.hit = v.jy + v.ey < v.c; v.ey = v.hit ? math.clamp(v.c - v.jy, -4, 4) : v.ey; v.q = v.hit ? math.sqrt(math.max(0, 16 - v.ey * v.ey) / math.max(0.0001, v.ex * v.ex + v.ez * v.ez)) : 1; v.ex = v.ex * v.q; v.ez = v.ez * v.q; };",
+          "v.on ? { v.hd_x = v.jx + v.ex; v.hd_y = v.jy + v.ey; v.hd_z = v.jz + v.ez; v.q = v.hit ? 1 / (1 + 11 * v.h) : 1; v.hd_vx = math.clamp((v.hd_x - v.ox) / v.h, -200, 200) * v.q; v.hd_vy = math.clamp((v.hd_y - v.oy) / v.h, -200, 200); v.hd_vz = math.clamp((v.hd_z - v.oz) / v.h, -200, 200) * v.q; };",
+          "v.on ? { v.a = (v.ex * v.xx + v.ey * v.xy + v.ez * v.xz) / 4; v.b = (v.ex * v.ux + v.ey * v.uy + v.ez * v.uz) / 4; v.c = (v.ex * v.zx + v.ey * v.zy + v.ez * v.zz) / 4; v.hd_rx = -math.asin(math.clamp(v.c, -1, 1)); v.hd_rz = math.atan2(v.a, v.b); };",
+          "v.on ? { v.ra_vx = (v.ra_vx + v.dx * v.dv * 0.8) / (1 + v.drag * v.h); v.ra_vz = (v.ra_vz + v.dz * v.dv * 0.8) / (1 + v.drag * v.h); v.ra_vy = (v.ra_vy - 370 * v.h) / (1 + v.drag * v.h); v.ox = v.ra_x; v.oy = v.ra_y; v.oz = v.ra_z; v.ra_x = v.ox + v.ra_vx * v.h - v.oz * v.dyaw; v.ra_y = v.oy + v.ra_vy * v.h; v.ra_z = v.oz + v.ra_vz * v.h + v.ox * v.dyaw; };",
+          "v.on ? { v.jx = -6 * v.xx + 10 * v.ux; v.jy = v.py + -6 * v.xy + 10 * v.uy; v.jz = -6 * v.xz + 10 * v.uz; v.ex = v.ra_x - v.jx; v.ey = v.ra_y - v.jy; v.ez = v.ra_z - v.jz; v.q = 1 / math.max(0.001, math.sqrt(v.ex * v.ex + v.ey * v.ey + v.ez * v.ez)); };",
+          "v.on ? { v.a = math.clamp(v.q * (v.ex * v.xx + v.ey * v.xy + v.ez * v.xz), -1, 0.25); v.b = math.clamp(v.q * (v.ex * v.ux + v.ey * v.uy + v.ez * v.uz), -1, 0.9); v.c = v.q * (v.ex * v.zx + v.ey * v.zy + v.ez * v.zz); v.q = 10 / math.max(0.001, math.sqrt(v.a * v.a + v.b * v.b + v.c * v.c)); };",
+          "v.on ? { v.ex = v.q * (v.a * v.xx + v.b * v.ux + v.c * v.zx); v.ey = v.q * (v.a * v.xy + v.b * v.uy + v.c * v.zy); v.ez = v.q * (v.a * v.xz + v.b * v.uz + v.c * v.zz); v.c = 2 * (1 - v.ey * v.ey / 100); v.hit = v.jy + v.ey < v.c; v.ey = v.hit ? math.clamp(v.c - v.jy, -10, 10) : v.ey; v.q = v.hit ? math.sqrt(math.max(0, 100 - v.ey * v.ey) / math.max(0.0001, v.ex * v.ex + v.ez * v.ez)) : 1; v.ex = v.ex * v.q; v.ez = v.ez * v.q; };",
+          "v.on ? { v.ra_x = v.jx + v.ex; v.ra_y = v.jy + v.ey; v.ra_z = v.jz + v.ez; v.q = v.hit ? 1 / (1 + 11 * v.h) : 1; v.ra_vx = math.clamp((v.ra_x - v.ox) / v.h, -240, 240) * v.q; v.ra_vy = math.clamp((v.ra_y - v.oy) / v.h, -240, 240); v.ra_vz = math.clamp((v.ra_z - v.oz) / v.h, -240, 240) * v.q; };",
+          "v.on ? { v.a = (v.ex * v.xx + v.ey * v.xy + v.ez * v.xz) / 10; v.b = (v.ex * v.ux + v.ey * v.uy + v.ez * v.uz) / 10; v.c = (v.ex * v.zx + v.ey * v.zy + v.ez * v.zz) / 10; v.ra_rx = math.asin(math.clamp(v.c, -1, 1)); v.ra_rz = -math.atan2(v.a, -v.b); };",
+          "v.on ? { v.la_vx = (v.la_vx + v.dx * v.dv * 0.8) / (1 + v.drag * v.h); v.la_vz = (v.la_vz + v.dz * v.dv * 0.8) / (1 + v.drag * v.h); v.la_vy = (v.la_vy - 370 * v.h) / (1 + v.drag * v.h); v.ox = v.la_x; v.oy = v.la_y; v.oz = v.la_z; v.la_x = v.ox + v.la_vx * v.h - v.oz * v.dyaw; v.la_y = v.oy + v.la_vy * v.h; v.la_z = v.oz + v.la_vz * v.h + v.ox * v.dyaw; };",
+          "v.on ? { v.jx = 6 * v.xx + 10 * v.ux; v.jy = v.py + 6 * v.xy + 10 * v.uy; v.jz = 6 * v.xz + 10 * v.uz; v.ex = v.la_x - v.jx; v.ey = v.la_y - v.jy; v.ez = v.la_z - v.jz; v.q = 1 / math.max(0.001, math.sqrt(v.ex * v.ex + v.ey * v.ey + v.ez * v.ez)); };",
+          "v.on ? { v.a = math.clamp(v.q * (v.ex * v.xx + v.ey * v.xy + v.ez * v.xz), -0.25, 1); v.b = math.clamp(v.q * (v.ex * v.ux + v.ey * v.uy + v.ez * v.uz), -1, 0.9); v.c = v.q * (v.ex * v.zx + v.ey * v.zy + v.ez * v.zz); v.q = 10 / math.max(0.001, math.sqrt(v.a * v.a + v.b * v.b + v.c * v.c)); };",
+          "v.on ? { v.ex = v.q * (v.a * v.xx + v.b * v.ux + v.c * v.zx); v.ey = v.q * (v.a * v.xy + v.b * v.uy + v.c * v.zy); v.ez = v.q * (v.a * v.xz + v.b * v.uz + v.c * v.zz); v.c = 2 * (1 - v.ey * v.ey / 100); v.hit = v.jy + v.ey < v.c; v.ey = v.hit ? math.clamp(v.c - v.jy, -10, 10) : v.ey; v.q = v.hit ? math.sqrt(math.max(0, 100 - v.ey * v.ey) / math.max(0.0001, v.ex * v.ex + v.ez * v.ez)) : 1; v.ex = v.ex * v.q; v.ez = v.ez * v.q; };",
+          "v.on ? { v.la_x = v.jx + v.ex; v.la_y = v.jy + v.ey; v.la_z = v.jz + v.ez; v.q = v.hit ? 1 / (1 + 11 * v.h) : 1; v.la_vx = math.clamp((v.la_x - v.ox) / v.h, -240, 240) * v.q; v.la_vy = math.clamp((v.la_y - v.oy) / v.h, -240, 240); v.la_vz = math.clamp((v.la_z - v.oz) / v.h, -240, 240) * v.q; };",
+          "v.on ? { v.a = (v.ex * v.xx + v.ey * v.xy + v.ez * v.xz) / 10; v.b = (v.ex * v.ux + v.ey * v.uy + v.ez * v.uz) / 10; v.c = (v.ex * v.zx + v.ey * v.zy + v.ez * v.zz) / 10; v.la_rx = math.asin(math.clamp(v.c, -1, 1)); v.la_rz = -math.atan2(v.a, -v.b); };",
+          "v.on ? { v.rl_vx = (v.rl_vx + v.dx * v.dv * 0.8) / (1 + v.drag * v.h); v.rl_vz = (v.rl_vz + v.dz * v.dv * 0.8) / (1 + v.drag * v.h); v.rl_vy = (v.rl_vy - 370 * v.h) / (1 + v.drag * v.h); v.ox = v.rl_x; v.oy = v.rl_y; v.oz = v.rl_z; v.rl_x = v.ox + v.rl_vx * v.h - v.oz * v.dyaw; v.rl_y = v.oy + v.rl_vy * v.h; v.rl_z = v.oz + v.rl_vz * v.h + v.ox * v.dyaw; };",
+          "v.on ? { v.jx = -2 * v.xx + 0 * v.ux; v.jy = v.py + -2 * v.xy + 0 * v.uy; v.jz = -2 * v.xz + 0 * v.uz; v.ex = v.rl_x - v.jx; v.ey = v.rl_y - v.jy; v.ez = v.rl_z - v.jz; v.q = 1 / math.max(0.001, math.sqrt(v.ex * v.ex + v.ey * v.ey + v.ez * v.ez)); };",
+          "v.on ? { v.a = math.clamp(v.q * (v.ex * v.xx + v.ey * v.xy + v.ez * v.xz), -0.6, 0.1); v.b = math.clamp(v.q * (v.ex * v.ux + v.ey * v.uy + v.ez * v.uz), -1, -0.3); v.c = v.q * (v.ex * v.zx + v.ey * v.zy + v.ez * v.zz); v.q = 12 / math.max(0.001, math.sqrt(v.a * v.a + v.b * v.b + v.c * v.c)); };",
+          "v.on ? { v.ex = v.q * (v.a * v.xx + v.b * v.ux + v.c * v.zx); v.ey = v.q * (v.a * v.xy + v.b * v.uy + v.c * v.zy); v.ez = v.q * (v.a * v.xz + v.b * v.uz + v.c * v.zz); v.c = 2 * (1 - v.ey * v.ey / 144); v.hit = v.jy + v.ey < v.c; v.ey = v.hit ? math.clamp(v.c - v.jy, -12, 12) : v.ey; v.q = v.hit ? math.sqrt(math.max(0, 144 - v.ey * v.ey) / math.max(0.0001, v.ex * v.ex + v.ez * v.ez)) : 1; v.ex = v.ex * v.q; v.ez = v.ez * v.q; };",
+          "v.on ? { v.rl_x = v.jx + v.ex; v.rl_y = v.jy + v.ey; v.rl_z = v.jz + v.ez; v.q = v.hit ? 1 / (1 + 11 * v.h) : 1; v.rl_vx = math.clamp((v.rl_x - v.ox) / v.h, -130, 130) * v.q; v.rl_vy = math.clamp((v.rl_y - v.oy) / v.h, -130, 130); v.rl_vz = math.clamp((v.rl_z - v.oz) / v.h, -130, 130) * v.q; };",
+          "v.on ? { v.a = (v.ex * v.xx + v.ey * v.xy + v.ez * v.xz) / 12; v.b = (v.ex * v.ux + v.ey * v.uy + v.ez * v.uz) / 12; v.c = (v.ex * v.zx + v.ey * v.zy + v.ez * v.zz) / 12; v.rl_rx = math.asin(math.clamp(v.c, -1, 1)); v.rl_rz = -math.atan2(v.a, -v.b); };",
+          "v.on ? { v.ll_vx = (v.ll_vx + v.dx * v.dv * 0.8) / (1 + v.drag * v.h); v.ll_vz = (v.ll_vz + v.dz * v.dv * 0.8) / (1 + v.drag * v.h); v.ll_vy = (v.ll_vy - 370 * v.h) / (1 + v.drag * v.h); v.ox = v.ll_x; v.oy = v.ll_y; v.oz = v.ll_z; v.ll_x = v.ox + v.ll_vx * v.h - v.oz * v.dyaw; v.ll_y = v.oy + v.ll_vy * v.h; v.ll_z = v.oz + v.ll_vz * v.h + v.ox * v.dyaw; };",
+          "v.on ? { v.jx = 2 * v.xx + 0 * v.ux; v.jy = v.py + 2 * v.xy + 0 * v.uy; v.jz = 2 * v.xz + 0 * v.uz; v.ex = v.ll_x - v.jx; v.ey = v.ll_y - v.jy; v.ez = v.ll_z - v.jz; v.q = 1 / math.max(0.001, math.sqrt(v.ex * v.ex + v.ey * v.ey + v.ez * v.ez)); };",
+          "v.on ? { v.a = math.clamp(v.q * (v.ex * v.xx + v.ey * v.xy + v.ez * v.xz), -0.1, 0.6); v.b = math.clamp(v.q * (v.ex * v.ux + v.ey * v.uy + v.ez * v.uz), -1, -0.3); v.c = v.q * (v.ex * v.zx + v.ey * v.zy + v.ez * v.zz); v.q = 12 / math.max(0.001, math.sqrt(v.a * v.a + v.b * v.b + v.c * v.c)); };",
+          "v.on ? { v.ex = v.q * (v.a * v.xx + v.b * v.ux + v.c * v.zx); v.ey = v.q * (v.a * v.xy + v.b * v.uy + v.c * v.zy); v.ez = v.q * (v.a * v.xz + v.b * v.uz + v.c * v.zz); v.c = 2 * (1 - v.ey * v.ey / 144); v.hit = v.jy + v.ey < v.c; v.ey = v.hit ? math.clamp(v.c - v.jy, -12, 12) : v.ey; v.q = v.hit ? math.sqrt(math.max(0, 144 - v.ey * v.ey) / math.max(0.0001, v.ex * v.ex + v.ez * v.ez)) : 1; v.ex = v.ex * v.q; v.ez = v.ez * v.q; };",
+          "v.on ? { v.ll_x = v.jx + v.ex; v.ll_y = v.jy + v.ey; v.ll_z = v.jz + v.ez; v.q = v.hit ? 1 / (1 + 11 * v.h) : 1; v.ll_vx = math.clamp((v.ll_x - v.ox) / v.h, -130, 130) * v.q; v.ll_vy = math.clamp((v.ll_y - v.oy) / v.h, -130, 130); v.ll_vz = math.clamp((v.ll_z - v.oz) / v.h, -130, 130) * v.q; };",
+          "v.on ? { v.a = (v.ex * v.xx + v.ey * v.xy + v.ez * v.xz) / 12; v.b = (v.ex * v.ux + v.ey * v.uy + v.ez * v.uz) / 12; v.c = (v.ex * v.zx + v.ey * v.zy + v.ez * v.zz) / 12; v.ll_rx = math.asin(math.clamp(v.c, -1, 1)); v.ll_rz = -math.atan2(v.a, -v.b); };",
+          "v.on ? { v.root_rx = -math.atan2(v.uz, v.zz); v.root_ry = math.asin(math.clamp(-v.xz, -1, 1)); v.root_rz = -math.atan2(v.xy, v.xx); v.root_x = 0 * v.ux; v.root_y = v.py - 12; v.root_z = 0 * v.uz; };"
+        ],
+        "animate": [
+          "ragdoll"
+        ]
+      }
+    }
+  }
+}

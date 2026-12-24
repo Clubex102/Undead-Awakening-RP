@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:zombie_mine",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zombie_mine"
+      },
+      "geometry": {
+        "default": "geometry.udaw_zombie_mine"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_zombie_mine"
+      },
+      "animations": {
+        "float": "animation.udaw_sea.mine_float",
+        "stand": "animation.udaw_sea.mine_stand",
+        "fuse": "animation.udaw_sea.mine_fuse",
+        "sea": "controller.animation.udaw_sea.mine"
+      },
+      "scripts": {
+        "animate": [
+          "sea"
+        ]
+      },
+      "particle_effects": {
+        "spark": "udaw:gun_sparks"
+      }
+    }
+  }
+}

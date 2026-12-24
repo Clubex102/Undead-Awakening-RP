@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:zombie_ballast",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zombie_ballast"
+      },
+      "geometry": {
+        "default": "geometry.udaw_zombie_ballast"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_zombie_ballast"
+      },
+      "animations": {
+        "idle": "animation.udaw_sea.ballast_idle",
+        "walk": "animation.udaw_sea.ballast_walk",
+        "attack": "animation.udaw_sea.ballast_attack",
+        "crouch": "animation.udaw_sea.ballast_crouch",
+        "rise": "animation.udaw_sea.ballast_rise",
+        "grab": "animation.udaw_sea.ballast_grab",
+        "dazed": "animation.udaw_sea.ballast_dazed",
+        "look_at_target": "animation.common.look_at_target",
+        "sea": "controller.animation.udaw_sea.ballast"
+      },
+      "scripts": {
+        "animate": [
+          "sea"
+        ]
+      }
+    }
+  }
+}

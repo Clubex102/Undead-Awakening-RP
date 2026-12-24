@@ -93,7 +93,19 @@
             "textures": "textures/items/egg_zombiewarrior"
         },
         "spawn_egg_zombie_boarder": {
-            "textures": "textures/items/egg_zombiewarrior"
+            "textures": "textures/items/egg_zombieboarder"
+        },
+        "spawn_egg_zombie_ballast": {
+            "textures": "textures/items/egg_zombie_ballast"
+        },
+        "spawn_egg_zombie_caulker": {
+            "textures": "textures/items/egg_zombie_caulker"
+        },
+        "spawn_egg_zombie_mine": {
+            "textures": "textures/items/egg_zombie_mine"
+        },
+        "spawn_egg_zombie_lantern": {
+            "textures": "textures/items/egg_zombie_lantern"
         },
         "spawn_egg_zombie_fisher": {
             "textures": "textures/items/egg_zombiefisher"

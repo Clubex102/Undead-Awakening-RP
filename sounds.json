@@ -148,6 +148,38 @@
                     "step":      { "sound": "mob.zombie.step",      "volume": 0.15, "pitch": 1.0 }
                 }
             },
+            "udaw:zombie_ballast": {
+                "events": {
+                    "ambient":   { "sound": "mob.zombie.ambient",    "volume": 1.0, "pitch": 0.75 },
+                    "hurt":      { "sound": "mob.zombie.hurt",       "volume": 1.0, "pitch": 0.75 },
+                    "death":     { "sound": "mob.zombie.death",      "volume": 1.0, "pitch": 0.75 },
+                    "step":      { "sound": "mob.zombie.step",      "volume": 0.15, "pitch": 1.0 }
+                }
+            },
+            "udaw:zombie_caulker": {
+                "events": {
+                    "ambient":   { "sound": "mob.zombie.ambient",    "volume": 1.0, "pitch": 0.95 },
+                    "hurt":      { "sound": "mob.zombie.hurt",       "volume": 1.0, "pitch": 0.95 },
+                    "death":     { "sound": "mob.zombie.death",      "volume": 1.0, "pitch": 0.95 },
+                    "step":      { "sound": "mob.zombie.step",      "volume": 0.15, "pitch": 1.0 }
+                }
+            },
+            "udaw:zombie_mine": {
+                "events": {
+                    "ambient":   { "sound": "mob.zombie.ambient",    "volume": 1.0, "pitch": 0.85 },
+                    "hurt":      { "sound": "mob.zombie.hurt",       "volume": 1.0, "pitch": 0.85 },
+                    "death":     { "sound": "mob.zombie.death",      "volume": 1.0, "pitch": 0.85 },
+                    "step":      { "sound": "mob.zombie.step",      "volume": 0.15, "pitch": 1.0 }
+                }
+            },
+            "udaw:zombie_lantern": {
+                "events": {
+                    "ambient":   { "sound": "mob.zombie.ambient",    "volume": 1.0, "pitch": 0.65 },
+                    "hurt":      { "sound": "mob.zombie.hurt",       "volume": 1.0, "pitch": 0.65 },
+                    "death":     { "sound": "mob.zombie.death",      "volume": 1.0, "pitch": 0.65 },
+                    "step":      { "sound": "mob.zombie.step",      "volume": 0.15, "pitch": 1.0 }
+                }
+            },
             "udaw:zombie_fisher": {
                 "events": {
                     "ambient":   { "sound": "mob.zombie.ambient",    "volume": 1.0, "pitch": 1.0 },

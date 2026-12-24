@@ -470,3 +470,17 @@ udaw.manor.silent=The house falls silent. No more guards will come.
 udaw.dog_tag.hint=Give it to a villager
 udaw.dog_tag.returned=%1$s's family thanks you.
 udaw.dog_tag.returned_unknown=Their family thanks you.
+
+## Sea zombies
+entity.udaw:zombie_ballast.name=Ballast
+item.spawn_egg.entity.udaw:zombie_ballast.name=Ballast Spawn Egg
+entity.udaw:zombie_caulker.name=Caulker
+item.spawn_egg.entity.udaw:zombie_caulker.name=Caulker Spawn Egg
+entity.udaw:zombie_mine.name=Mine
+item.spawn_egg.entity.udaw:zombie_mine.name=Mine Spawn Egg
+entity.udaw:zombie_lantern.name=Lantern Bearer
+item.spawn_egg.entity.udaw:zombie_lantern.name=Lantern Bearer Spawn Egg
+udaw.sea.knock=Something is hitting the hull from below...
+udaw.sea.failing=The hull is about to give way
+udaw.sea.grabbed=It has you by the legs! Hit it until it lets go
+udaw.sea.reveal=That was no ship...

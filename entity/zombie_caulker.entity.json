@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:zombie_caulker",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zombie_caulker"
+      },
+      "geometry": {
+        "default": "geometry.udaw_zombie_caulker"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_zombie_caulker"
+      },
+      "animations": {
+        "idle": "animation.udaw_sea.caulker_idle",
+        "walk": "animation.udaw_sea.caulker_walk",
+        "swim": "animation.udaw_sea.caulker_swim",
+        "attack": "animation.udaw_sea.caulker_attack",
+        "hammer": "animation.udaw_sea.caulker_hammer",
+        "flinch": "animation.udaw_sea.caulker_flinch",
+        "sea": "controller.animation.udaw_sea.caulker"
+      },
+      "scripts": {
+        "animate": [
+          "sea"
+        ]
+      }
+    }
+  }
+}
