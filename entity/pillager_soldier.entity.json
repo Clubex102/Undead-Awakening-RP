@@ -1,0 +1,50 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:pillager_soldier",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pillager_soldier"
+      },
+      "geometry": {
+        "default": "geometry.pillager_soldier"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_pillager_soldier"
+      },
+      "animations": {
+        "ease": "animation.pillager_troop.soldier.ease",
+        "aim": "animation.pillager_troop.soldier.aim",
+        "reload": "animation.pillager_troop.soldier.reload",
+        "guard": "animation.pillager_troop.soldier.guard",
+        "cheer": "animation.pillager_troop.soldier.cheer",
+        "butt": "animation.pillager_troop.soldier.butt",
+        "walk": "animation.pillager_troop.walk",
+        "look": "animation.common.look_at_target",
+        "riding": "animation.humanoid.riding.legs",
+        "combat": "controller.animation.pillager_soldier"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "walk": "!query.is_riding"
+          },
+          {
+            "riding": "query.is_riding"
+          },
+          "look",
+          "combat"
+        ]
+      },
+      "sound_effects": {
+        "reload": "reload3"
+      }
+    }
+  }
+}

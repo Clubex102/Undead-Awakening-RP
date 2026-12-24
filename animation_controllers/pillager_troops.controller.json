@@ -1,0 +1,239 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.pillager_soldier": {
+      "initial_state": "gun",
+      "states": {
+        "gun": {
+          "animations": [
+            {
+              "ease": "!query.has_target"
+            },
+            {
+              "aim": "query.has_target"
+            }
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "guard0": "query.property('udaw:pose') == 2"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "reload": {
+          "animations": [
+            "reload"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "guard0": "query.property('udaw:pose') == 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "cheer": {
+          "animations": [
+            "cheer"
+          ],
+          "transitions": [
+            {
+              "gun": "!query.is_celebrating"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "guard0": {
+          "animations": [
+            "guard"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "hit0": "variable.attack_time > 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "hit0": {
+          "animations": [
+            "butt"
+          ],
+          "transitions": [
+            {
+              "guard0": "query.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.05
+        }
+      }
+    },
+    "controller.animation.pillager_officer": {
+      "initial_state": "gun",
+      "states": {
+        "gun": {
+          "animations": [
+            {
+              "ease": "!query.has_target"
+            },
+            {
+              "aim": "query.has_target"
+            }
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "guard0": "query.property('udaw:pose') == 2"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "reload": {
+          "animations": [
+            "reload"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "guard0": "query.property('udaw:pose') == 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "cheer": {
+          "animations": [
+            "cheer"
+          ],
+          "transitions": [
+            {
+              "gun": "!query.is_celebrating"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "guard0": {
+          "animations": [
+            "guard"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "hit0": "variable.attack_time > 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "hit0": {
+          "animations": [
+            "down"
+          ],
+          "transitions": [
+            {
+              "guard1": "query.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.05
+        },
+        "guard1": {
+          "animations": [
+            "guard"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "hit1": "variable.attack_time > 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "hit1": {
+          "animations": [
+            "left"
+          ],
+          "transitions": [
+            {
+              "guard2": "query.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.05
+        },
+        "guard2": {
+          "animations": [
+            "guard"
+          ],
+          "transitions": [
+            {
+              "cheer": "query.is_celebrating"
+            },
+            {
+              "gun": "query.property('udaw:pose') == 0"
+            },
+            {
+              "reload": "query.property('udaw:pose') == 1"
+            },
+            {
+              "hit2": "variable.attack_time > 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "hit2": {
+          "animations": [
+            "thrust"
+          ],
+          "transitions": [
+            {
+              "guard0": "query.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.05
+        }
+      }
+    }
+  }
+}

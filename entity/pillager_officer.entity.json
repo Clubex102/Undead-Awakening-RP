@@ -1,0 +1,52 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:pillager_officer",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pillager_officer"
+      },
+      "geometry": {
+        "default": "geometry.pillager_officer"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_pillager_officer"
+      },
+      "animations": {
+        "ease": "animation.pillager_troop.officer.ease",
+        "aim": "animation.pillager_troop.officer.aim",
+        "reload": "animation.pillager_troop.officer.reload",
+        "guard": "animation.pillager_troop.officer.guard",
+        "cheer": "animation.pillager_troop.officer.cheer",
+        "down": "animation.pillager_troop.officer.down",
+        "left": "animation.pillager_troop.officer.left",
+        "thrust": "animation.pillager_troop.officer.thrust",
+        "walk": "animation.pillager_troop.walk",
+        "look": "animation.common.look_at_target",
+        "riding": "animation.humanoid.riding.legs",
+        "combat": "controller.animation.pillager_officer"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "walk": "!query.is_riding"
+          },
+          {
+            "riding": "query.is_riding"
+          },
+          "look",
+          "combat"
+        ]
+      },
+      "sound_effects": {
+        "reload": "reload2"
+      }
+    }
+  }
+}

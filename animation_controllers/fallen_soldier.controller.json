@@ -7,6 +7,9 @@
         "rest": {
           "transitions": [
             {
+              "club": "variable.attack_time > 0 && query.property('udaw:kind') == 2"
+            },
+            {
               "swing": "variable.attack_time > 0"
             }
           ]
@@ -14,6 +17,17 @@
         "swing": {
           "animations": [
             "attack"
+          ],
+          "transitions": [
+            {
+              "rest": "query.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "club": {
+          "animations": [
+            "club"
           ],
           "transitions": [
             {

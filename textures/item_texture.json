@@ -20,6 +20,12 @@
         "halberd": {
             "textures": "textures/items/halberd"
         },
+        "spawn_egg_pillager_soldier": {
+            "textures": "textures/items/pillager_soldier_spawn_egg"
+        },
+        "spawn_egg_pillager_officer": {
+            "textures": "textures/items/pillager_officer_spawn_egg"
+        },
         "spawn_egg_zombie_pillager": {
             "textures": "textures/items/pillagerzombiespawnegg"
         },

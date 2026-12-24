@@ -28,7 +28,7 @@
         "idle": "animation.fallen_soldier.idle",
         "walk": "animation.fallen_soldier.walk",
         "attack": "animation.fallen_soldier.attack",
-        "shoot": "animation.fallen_soldier.shoot",
+        "club": "animation.fallen_soldier.club",
         "rise": "animation.fallen_soldier.rise",
         "dig_out": "animation.fallen_soldier.dig_out",
         "swing": "controller.animation.fallen_soldier.swing",

@@ -12,6 +12,24 @@
                     "celebrate": { "sound": "mob.pillager.idle",     "volume": 1.0, "pitch": 1.0 }
                 }
             },
+            "udaw:pillager_soldier": {
+                "events": {
+                    "ambient":   { "sound": "mob.pillager.idle",     "volume": 1.0, "pitch": 1.0 },
+                    "hurt":      { "sound": "mob.pillager.hurt",     "volume": 1.0, "pitch": 1.0 },
+                    "death":     { "sound": "mob.pillager.death",    "volume": 1.0, "pitch": 1.0 },
+                    "step":      { "sound": "mob.zombie.step",      "volume": 0.4, "pitch": 1.0 },
+                    "celebrate": { "sound": "mob.pillager.idle",     "volume": 1.0, "pitch": 1.0 }
+                }
+            },
+            "udaw:pillager_officer": {
+                "events": {
+                    "ambient":   { "sound": "mob.pillager.idle",     "volume": 1.0, "pitch": 0.9 },
+                    "hurt":      { "sound": "mob.pillager.hurt",     "volume": 1.0, "pitch": 0.9 },
+                    "death":     { "sound": "mob.pillager.death",    "volume": 1.0, "pitch": 0.9 },
+                    "step":      { "sound": "mob.zombie.step",      "volume": 0.4, "pitch": 1.0 },
+                    "celebrate": { "sound": "mob.pillager.idle",     "volume": 1.0, "pitch": 0.9 }
+                }
+            },
             "udaw:pillagerzombie": {
                 "events": {
                     "ambient":   { "sound": "mob.pillagerzombie.idle",     "volume": 1.0, "pitch": 1.0 },
