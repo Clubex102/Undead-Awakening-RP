@@ -1,0 +1,37 @@
+{
+	"format_version": "1.20.30",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "udaw:lorenzoni_unusable",
+			"item": {
+				"udaw:lorenzoni_unusable": "query.is_owner_identifier_any('minecraft:player')"
+			},
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/items/lorenzoni"
+			},
+			"geometry": {
+				"default": "geometry.udaw.lorenzoni"
+			},
+			"render_controllers": [
+				"controller.render.default"
+			],
+			"animations": {
+				"fpp": "animation.udaw.lorenzoni.fpp_empty",
+				"tpp": "animation.udaw.lorenzoni.tpp"
+			},
+			"scripts": {
+				"animate": [
+					{
+						"fpp": "c.is_first_person"
+					},
+					{
+						"tpp": "!c.is_first_person"
+					}
+				]
+			}
+		}
+	}
+}

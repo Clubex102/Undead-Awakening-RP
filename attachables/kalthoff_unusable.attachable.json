@@ -1,0 +1,37 @@
+{
+	"format_version": "1.20.30",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "udaw:kalthoff_unusable",
+			"item": {
+				"udaw:kalthoff_unusable": "query.is_owner_identifier_any('minecraft:player')"
+			},
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/items/kalthoff"
+			},
+			"geometry": {
+				"default": "geometry.udaw.kalthoff"
+			},
+			"render_controllers": [
+				"controller.render.default"
+			],
+			"animations": {
+				"fpp": "animation.udaw.kalthoff.fpp_empty",
+				"tpp": "animation.udaw.kalthoff.tpp"
+			},
+			"scripts": {
+				"animate": [
+					{
+						"fpp": "c.is_first_person"
+					},
+					{
+						"tpp": "!c.is_first_person"
+					}
+				]
+			}
+		}
+	}
+}

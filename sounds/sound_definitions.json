@@ -209,6 +209,20 @@
                     "sounds/items/reload4"
                 ]
             },
+            "reload_kalthoff":{
+                "category": "player",
+                "max_distance": null,
+                "sounds": [
+                    "sounds/items/reload_kalthoff"
+                ]
+            },
+            "reload_lorenzoni":{
+                "category": "player",
+                "max_distance": null,
+                "sounds": [
+                    "sounds/items/reload_lorenzoni"
+                ]
+            },
             "udaw.distant.shot": {
                 "category": "ambient",
                 "min_distance": 14,
