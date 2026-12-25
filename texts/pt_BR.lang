@@ -503,15 +503,20 @@ udaw.weapon.unjamming=Desemperrando...
 
 ## ===== Fortaleza =====
 entity.udaw:vortex.name=Vórtice
-udaw.fortress.searching=A fortaleza ainda não tem lugar neste mundo; ele está sendo procurado.
+udaw.fortress.searching=Este mundo ainda não tem fortaleza: um lugar para ela está sendo procurado. Leva alguns minutos.
+udaw.fortress.progress=Lugares vistos: %1$s. Não carregaram: %2$s.
 udaw.fortress.where=Fortaleza: %1$s (a %2$s blocos)
 udaw.fortress.raising=Erguendo a fortaleza à sua frente. Leva alguns segundos...
 udaw.fortress.raised=A fortaleza está de pé.
-udaw.fortress.failed=Não foi possível erguer a fortaleza aqui.
+udaw.fortress.failed=A fortaleza não está pronta: falta carregar terreno. Vai continuar tentando enquanto você estiver por perto.
+udaw.fortress.busy=Uma fortaleza já está sendo erguida. Espere um momento.
+udaw.fortress.elsewhere=A fortaleza só pode ser erguida no Overworld.
 
 ## ===== O veterano =====
 entity.udaw:veteran.name=O Veterano
 udaw.veteran.none=Não há nenhum veterano por perto. Use o comando sem nada depois para colocá-lo.
+udaw.veteran.placed=O veterano está à sua frente, de joelhos. Ele se levanta quando alguém em sobrevivência chega perto.
+udaw.veteran.creative=§eO veterano não luta com quem está no criativo. Mude para sobrevivência.
 udaw.veteran.wake=§7O veterano se levanta.
 udaw.veteran.crashed=§eEle bateu no pilar! Está atordoado.
 udaw.veteran.cut=§eO fio se rompeu contra o pilar.

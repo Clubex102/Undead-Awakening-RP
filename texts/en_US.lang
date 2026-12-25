@@ -504,15 +504,20 @@ udaw.weapon.unjamming=Clearing the jam...
 
 ## ===== Fortaleza =====
 entity.udaw:vortex.name=Vortex
-udaw.fortress.searching=The fortress has no place in this world yet; the site is still being looked for.
+udaw.fortress.searching=There is no fortress in this world yet: a place for it is being searched. It takes a few minutes.
+udaw.fortress.progress=Places checked: %1$s. Could not be loaded: %2$s.
 udaw.fortress.where=Fortress: %1$s (%2$s blocks away)
 udaw.fortress.raising=Raising the fortress in front of you. It takes a few seconds...
 udaw.fortress.raised=The fortress is up.
-udaw.fortress.failed=The fortress could not be raised here.
+udaw.fortress.failed=The fortress is not finished: some terrain has not loaded. It will keep trying while you stay nearby.
+udaw.fortress.busy=A fortress is already being raised. Wait a moment.
+udaw.fortress.elsewhere=The fortress can only be raised in the Overworld.
 
 ## ===== The veteran =====
 entity.udaw:veteran.name=The Veteran
 udaw.veteran.none=There is no veteran nearby. Use the command with no word after it to place one.
+udaw.veteran.placed=The veteran is in front of you, on his knees. He gets up when someone in Survival comes near.
+udaw.veteran.creative=§eThe veteran does not fight players in Creative. Switch to Survival.
 udaw.veteran.wake=§7The veteran rises to his feet.
 udaw.veteran.crashed=§eHe hit the pillar! He is stunned.
 udaw.veteran.cut=§eThe thread snapped against the pillar.
