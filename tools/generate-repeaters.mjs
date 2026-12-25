@@ -2,12 +2,15 @@
 /**
  * Animaciones de la KALTHOFF y la LORENZONI, en primera y tercera persona.
  *
- * Cada arma tiene dos gestos con su linea de tiempo:
+ * Cada arma tiene cuatro gestos con su linea de tiempo:
  *   - RELOAD: frasco de polvora, balas una a una y palanca. El frasco y las
  *     balas suenan con los trozos de reload3.ogg que monta
  *     tools/generate-repeater-sounds.py; si cambias un tiempo, cambialo alli.
  *   - CYCLE: tras cada disparo, la palanca carga el siguiente.
- * La duracion de los dos y los ruidos de la palanca se repiten en el BP:
+ *   - UNJAM: desatasco. La palanca se queda a medias (JAMMED); la Kalthoff se
+ *     libera a palmadas en el cajon y la Lorenzoni sacudiendola boca abajo.
+ *   - REFILL: la recarga con solo N balas (animaciones fpp_refillN...).
+ * La duracion de todos y los ruidos de la palanca se repiten en el BP:
  * items/*_empty.json ("use_duration") y scripts/repeaters.js.
  *
  * Escribe entero animations/repeaters.animation.json. No lo edites a mano.
@@ -25,6 +28,8 @@ const GUN = "root_item";
 const PROPS = ["flask", "ball", "powder"];
 const FLASK = { uncork: 0.1, pour: [0.9, 1.62], cork: 2.33, away: 2.75 };
 const FLASK_SPOUT = [0, 0.766, 0.643];
+// Hasta donde llega la palanca cuando el arma se atasca (1 = abierta).
+const JAMMED = 0.3;
 const model = ([left, up, back]) => flip([left, up, back]);
 
 /* ================= ARMAS ================= */
@@ -41,6 +46,14 @@ const GUNS = {
         holdLeft: { rotation: [-90, 45, 0], position: [-1, 0, -1.5] },
         reload: { balls: { first: 3.2, every: 0.5, count: 8 }, lever: { grab: 7.25, open: [7.35, 7.65], close: [7.85, 8.15], drop: 8.25 }, raise: 0.4, lower: 8.5, end: 9 },
         cycle: { lever: { grab: 0.36, open: [0.4, 0.62], close: [0.74, 0.96], drop: 1 }, raise: [0.12, 0.36], lower: 1, end: 1.3 },
+        unjam: {
+            raise: 0.4, lower: 4.5, end: 5,
+            // Dos tirones que no pueden, tres palmadas, sale el hollin y cede.
+            lever: { grab: 0.5, drop: 1.55, keys: [[0.6, JAMMED], [0.75, 0.48], [0.92, JAMMED], [1.12, 0.48], [1.3, JAMMED], [3.4, JAMMED], [3.62, 1], [3.9, 1], [4.15, 0]] },
+            again: { grab: 3.3, drop: 4.25 },
+            work: [[0, 1], [1.5, 1], [1.8, 0.45], [2.95, 0.45], [3.25, 1]],
+            slaps: [1.95, 2.3, 2.65], slapAt: [1.9, 6.4, 2.5], soot: [2.68, 3.2], sootFrom: [1.2, 4, 3], shake: [],
+        },
         kick: 2.6,
         first: {
             load: { at: cam([2.5, -4, 16.5]), out: camDir([-0.9, 0.3, 0.3]), top: camDir([0.1, 0.8, -0.6]) },
@@ -62,6 +75,14 @@ const GUNS = {
         holdLeft: { rotation: [0, 0, 0], position: [0, 0, 0] },
         reload: { balls: { first: 3.1, every: 0.28, count: 6 }, lever: { grab: 4.75, open: [4.8, 5.05], close: [5.2, 5.45], drop: 5.5 }, raise: 0.4, lower: 5.6, end: 6 },
         cycle: { lever: { grab: 0.28, open: [0.3, 0.46], close: [0.56, 0.72], drop: 0.76 }, raise: [0.08, 0.28], lower: 0.76, end: 1 },
+        unjam: {
+            raise: 0.4, lower: 4.5, end: 5,
+            // Tres tirones cortos, la sacude boca abajo, sale el hollin y cede.
+            lever: { grab: 0.5, drop: 1.6, keys: [[0.6, JAMMED], [0.72, 0.45], [0.84, 0.2], [0.98, 0.45], [1.1, 0.2], [1.24, 0.45], [1.4, JAMMED], [3.4, JAMMED], [3.6, 1], [3.85, 1], [4.1, 0]] },
+            again: { grab: 3.3, drop: 4.2 },
+            work: [[0, 1]],
+            slaps: [], shake: [1.75, 2.95], soot: [2.05, 2.9], sootFrom: [2.6, 7.4, 0],
+        },
         kick: 2,
         first: {
             load: { at: cam([1.5, -3, 11.5]), out: camDir([-0.8, 0.35, 0.5]), top: camDir([0, 0.85, -0.5]) },
@@ -138,34 +159,53 @@ function build(name, spec) {
         })(),
     };
 
-    /** Todos los fotogramas de un gesto: "reload" o "cycle". */
-    function gesture(kind) {
-        const T = spec[kind];
-        const reload = kind === "reload";
+    /** La recarga con `count` balas en vez de todas. */
+    function refill(count) {
+        const { balls, lever, raise, lower, end } = spec.reload;
+        const less = (t) => +(t - (balls.count - count) * balls.every).toFixed(3);
+        const { grab, open, close, drop } = lever;
+        return { balls: { ...balls, count }, lever: { grab: less(grab), open: open.map(less), close: close.map(less), drop: less(drop) }, raise, lower: less(lower), end: less(end) };
+    }
+
+    /** Todos los fotogramas de un gesto: "reload", "cycle", "unjam" o "refillN". */
+    function gesture(kind, T = spec[kind]) {
+        const partial = kind.startsWith("refill");
+        const reload = kind === "reload" || partial;
+        const unjam = kind === "unjam";
+        const cycle = kind === "cycle";
         const contacts = reload ? Array.from({ length: T.balls.count }, (_, i) => T.balls.first + i * T.balls.every) : [];
         const lastBall = contacts.at(-1);
 
         /* Palanca */
         const { grab, open, close, drop } = T.lever;
-        const leverAngle = (t) => mul(spec.lever.open, track([
-            { t: open[0], v: [0] }, { t: open[1], v: [1], ease: hit }, { t: close[0], v: [1] }, { t: close[1], v: [0], ease: hit },
-        ], t)[0]);
-        const jolt = (t) => 0.5 * (pulse(t, open[1], 0.05) + pulse(t, close[1], 0.05)) + contacts.reduce((sum, at) => sum + 0.25 * pulse(t, at, 0.04), 0);
+        const leverKeys = (T.lever.keys ?? [[open[0], 0], [open[1], 1], [close[0], 1], [close[1], 0]])
+            .map(([t, v], i, all) => ({ t, v: [v], ...(Math.abs(v - (all[i - 1]?.[1] ?? v)) > 0.5 && { ease: hit }) }));
+        const leverAngle = (t) => mul(spec.lever.open, track(leverKeys, t)[0]);
+        const clacks = leverKeys.filter((k) => k.ease).map((k) => k.t);
+        const jolt = (t) => 0.5 * clacks.reduce((sum, at) => sum + pulse(t, at, 0.05), 0) + contacts.reduce((sum, at) => sum + 0.25 * pulse(t, at, 0.04), 0);
+        /** Palmadas (hacia abajo) y sacudidas (a lo largo del canon). */
+        const slap = (t) => (T.slaps ?? []).reduce((sum, at) => sum + pulse(t, at, 0.07), 0);
+        function shaking(t) {
+            if (!T.shake?.length) return 0;
+            const [from, to] = T.shake;
+            return clamp01((t - from) / 0.15) * clamp01((to - t) / 0.15) * Math.sin((t - from) * 2 * Math.PI * 3.4);
+        }
 
         /* Arma */
-        const up = (t) => (reload
+        const up = (t) => (!cycle
             ? Math.min(smooth(clamp01(t / T.raise)), 1 - smooth(clamp01((t - T.lower) / (T.end - T.lower))))
             : Math.min(smooth(clamp01((t - T.raise[0]) / (T.raise[1] - T.raise[0]))), 1 - smooth(clamp01((t - T.lower) / (T.end - T.lower)))));
         // Recargando, la palanca se maneja en la misma postura que entre disparos.
-        const toWork = (t) => (reload ? smooth(clamp01((t - lastBall - 0.1) / (grab - lastBall - 0.1))) : 1);
+        const toWork = (t) => (reload ? smooth(clamp01((t - lastBall - 0.1) / (grab - lastBall - 0.1)))
+            : unjam ? track(T.work.map(([at, v]) => ({ t: at, v: [v] })), t)[0] : 1);
         function gunAt(view, t) {
-            const from = reload && t < 1 ? view.empty : view.hold;
+            const from = reload && !partial && t < 1 ? view.empty : view.hold;
             const gun = blend(from, blend(view.load, view.work, toWork(t)), up(t));
             const [out, top] = transpose(compose(gun.R, AXES));
             // El disparo empuja hacia atras y levanta la boca.
-            const shot = reload ? 0 : track([{ t: 0, v: [0] }, { t: 0.04, v: [1], ease: kick }, { t: 0.26, v: [0] }], t)[0];
+            const shot = !cycle ? 0 : track([{ t: 0, v: [0] }, { t: 0.04, v: [1], ease: kick }, { t: 0.26, v: [0] }], t)[0];
             const lifted = shot ? blend(gun, placed(compose(frame(add(out, mul(view.down, -0.3)), top), transpose(AXES)), gun.scale, spec.breech, gunPoint(gun, spec.breech)), shot) : gun;
-            return { ...lifted, at: sub(lifted.at, mul(out, spec.kick * shot + 0.6 * jolt(t))) };
+            return { ...lifted, at: add(sub(lifted.at, mul(out, spec.kick * shot + 0.6 * jolt(t) - 1.7 * shaking(t))), mul(view.down, 0.8 * slap(t))) };
         }
         const portAt = (view, t, kind) => gunPoint(gunAt(view, t), spec.port[kind]);
         function leverTip(view, t) {
@@ -218,12 +258,23 @@ function build(name, spec) {
 
         /* Mano izquierda: tramos fijos y paso suave entre ellos */
         const holding = (view, p, gap) => add(p, mul(toShoulder(view, p), gap));
+        const onLever = (view, t) => holding(view, leverTip(view, t), 0.3);
+        /** La palma se aparta y cae sobre el cajon en cada golpe. */
+        const slapHand = (view, t) => {
+            const away = track([
+                { t: T.slaps[0] - 0.2, v: [5] },
+                ...T.slaps.flatMap((at) => [{ t: at - 0.12, v: [5] }, { t: at, v: [0.3], ease: hit }, { t: at + 0.05, v: [0.3] }]),
+            ], t)[0];
+            return holding(view, gunPoint(gunAt(view, t), T.slapAt), away);
+        };
         const parts = [
             ...(reload ? [
                 { from: 0, to: FLASK.away, at: (view, t) => holding(view, flaskAt(view, t).at, 1.1 * view.flaskScale) },
                 { from: contacts[0] - 0.3, to: lastBall + 0.05, at: (view, t) => holding(view, ballAt(view, t), 0.4) },
             ] : [{ from: 0, to: 0.05, at: (view) => view.rest }]),
-            { from: grab, to: drop, at: (view, t) => holding(view, leverTip(view, t), 0.3) },
+            { from: grab, to: drop, at: onLever },
+            ...(T.slaps?.length ? [{ from: T.slaps[0] - 0.2, to: T.slaps.at(-1) + 0.1, at: slapHand }] : []),
+            ...(T.again ? [{ from: T.again.grab, to: T.again.drop, at: onLever }] : []),
             { from: T.end, to: T.end, at: (view) => view.rest },
         ];
         function handAt(view, t) {
@@ -238,7 +289,7 @@ function build(name, spec) {
 
         const TIMES = [...new Set([
             ...Array.from({ length: Math.round(T.end * 120) + 1 }, (_, i) => +(i / 120).toFixed(4)),
-            ...open, ...close, ...contacts, ...(reload ? [...FLASK.pour, FLASK.uncork, FLASK.cork, FLASK.away] : [0.04]),
+            ...leverKeys.map((k) => k.t), ...contacts, ...(T.slaps ?? []), ...(T.soot ?? []), ...(reload ? [...FLASK.pour, FLASK.uncork, FLASK.cork, FLASK.away] : [0.04]),
         ].map((t) => +t.toFixed(4)))].sort((a, b) => a - b);
         const sample = (fn, near, from = 0, to = T.end) => TIMES.filter((t) => t >= from && t <= to).map((t) => {
             const v = fn(t, near);
@@ -282,7 +333,15 @@ function build(name, spec) {
                 [GUN]: { rotation: channel(root, "rotation", 0.25), position: channel(root, "position", 0.03), ...(start.scale && { scale: [{ t: 0, v: start.scale }] }) },
                 lever: { rotation: channel(sample((t) => ({ rotation: leverAngle(t) }), [0, 0, 0]), "rotation", 0.5) },
             };
-            if (!reload) return { ...bones, ...hidden() };
+            if (cycle) return { ...bones, ...hidden() };
+            if (unjam) {
+                // El hollin cae del arma y se queda atras.
+                const [from, to] = T.soot;
+                const start = gunPoint(gunAt(view, from), T.sootFrom);
+                const upright = frame(mul(view.down, -1), view.side);
+                const fall = sample((t, near) => childFor(gunAt(view, t), "powder", add(start, mul(view.down, 26 * (t - from) ** 2 + 1)), compose(upright, transpose(frame([0, 1, 0], flip([0, 0, -1])))), near), [0, 0, 0], from, to);
+                return { ...bones, ...hidden(), powder: { rotation: channel(fall, "rotation", 1), position: channel(fall, "position", 0.05), scale: times(visible(from, to), [1.7, 0.6, 1.7]) } };
+            }
             const flat = view.hold.scale.map((x) => 1 / x);
             const flaskAxes = transpose(frame(flip(FLASK_SPOUT), flip([1, 0, 0])));
             const flask = sample((t, near) => {
@@ -311,7 +370,7 @@ function build(name, spec) {
         }
 
         const fpLeft = sample((t, near) => leftArm(handAt(first, t), first.shoulder, first.back, first.armScale, near), [0, 0, 0]);
-        const [enter, leave] = reload ? [0.12, T.lower + 0.08] : [T.raise[1], T.lower];
+        const [enter, leave] = !cycle ? [0.12, T.lower + 0.08] : [T.raise[1], T.lower];
         const tpLeft = sample((t, near) => {
             const arm = leftArm(handAt(third, t), third.shoulder, third.back, third.armScale, near);
             const u = Math.min(smooth(clamp01(t / enter)), 1 - smooth(clamp01((t - leave) / (T.end - leave))));
@@ -331,20 +390,24 @@ function build(name, spec) {
         const reach = Math.max(...tpLeft.map((s) => length(s.position)));
         console.log(`${name} ${kind}: ${T.end} s, estiron maximo del brazo ${reach.toFixed(1)} px`);
         return {
-            [`fpp_${kind}`]: animation(gunBones(first, () => FP_ARM, FP_ARM.item, reload ? pose.empty : pose.hold), T.end),
+            [`fpp_${kind}`]: animation(gunBones(first, () => FP_ARM, FP_ARM.item, kind === "reload" ? pose.empty : pose.hold), T.end),
             [`tpp_${kind}`]: animation(gunBones(third, rightArm, [0, 0, 0], pose.tpp), T.end),
             [`arm_${kind}`]: animation(arms, T.end, '\n\t\t\t"override_previous_animation": true,'),
         };
     }
 
     const hidden = () => Object.fromEntries(PROPS.map((p) => [p, { scale: [{ t: 0, v: [0, 0, 0] }] }]));
-    const still = ({ rotation, position, scale }) => `{\n\t\t\t"loop": true,\n\t\t\t"bones": {\n${boneBlock({
-        [GUN]: { rotation: [{ v: rotation }], position: [{ v: position }], ...(scale && { scale: [{ v: scale }] }) }, ...hidden(),
+    const still = ({ rotation, position, scale }, extra = {}) => `{\n\t\t\t"loop": true,\n\t\t\t"bones": {\n${boneBlock({
+        [GUN]: { rotation: [{ v: rotation }], position: [{ v: position }], ...(scale && { scale: [{ v: scale }] }) }, ...hidden(), ...extra,
     })}\n\t\t\t}\n\t\t}`;
-    const all = { fpp_hold: still(pose.hold), fpp_empty: still(pose.empty), fpp_aim: still(pose.aim), tpp: still(pose.tpp), ...gesture("reload"), ...gesture("cycle") };
+    const all = { fpp_hold: still(pose.hold), fpp_empty: still(pose.empty), fpp_aim: still(pose.aim), tpp: still(pose.tpp), ...gesture("reload"), ...gesture("cycle"), ...gesture("unjam") };
+    // Atascada: las mismas poses, con la palanca a medias.
+    const stuck = { lever: { rotation: [{ v: mul(spec.lever.open, JAMMED) }] } };
+    Object.assign(all, { fpp_jammed: still(pose.hold, stuck), tpp_jammed: still(pose.tpp, stuck) });
+    for (let n = 1; n < spec.reload.balls.count; n++) Object.assign(all, gesture(`refill${n}`, refill(n)));
     return Object.entries(all).map(([key, body]) => `\t\t"animation.udaw.${name}.${key}": ${body}`);
 }
 
 const text = `{\n\t"format_version": "1.8.0",\n\t"animations": {\n${Object.entries(GUNS).flatMap(([n, s]) => build(n, s)).join(",\n")}\n\t}\n}\n`;
-JSON.parse(text);
-writeFileSync(join(RP, "animations/repeaters.animation.json"), text);
+// En una linea: con una recarga por cantidad de balas, sangrado ocupa el doble.
+writeFileSync(join(RP, "animations/repeaters.animation.json"), `${JSON.stringify(JSON.parse(text))}\n`);
