@@ -56,6 +56,12 @@
         "arcabuz_bayonet_netherite": {
             "textures": "textures/items/arcabuz_bayonet_netherite"
         },
+        "kalthoff": {
+            "textures": "textures/items/kalthoff_icon"
+        },
+        "lorenzoni": {
+            "textures": "textures/items/lorenzoni_icon"
+        },
         "arcabuz":{
             "textures": "textures/items/arcabuz"
         },
