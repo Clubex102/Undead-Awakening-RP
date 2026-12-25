@@ -11,6 +11,9 @@ Sin argumento, la cara se toma de la textura ya generada.
 import copy, json, math, os, re, sys
 import numpy as np
 from PIL import Image
+# Modelos y texturas retocados a mano por el equipo: solo se rehacen con --rehacer.
+REMAKE='--rehacer' in sys.argv
+if REMAKE: sys.argv.remove('--rehacer')
 
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "")
 OUT = R + "textures/entity/pillager_%s.png"
@@ -165,9 +168,9 @@ def build(kind,pal='negro',seed=3):
             if m:
                 f['east'],f['west']=f['west'],f['east'];f={k:[x+w,y,-w,h] for k,(x,y,w,h) in f.items()}
             c['uv']={k:{'uv':[x,y],'uv_size':[w,h]} for k,(x,y,w,h) in f.items()}
-    Image.fromarray(T.clip(0,255).astype(np.uint8),'RGBA').save(OUT%kind)
+    if REMAKE: Image.fromarray(T.clip(0,255).astype(np.uint8),'RGBA').save(OUT%kind)
     geo={'format_version':'1.12.0','minecraft:geometry':[{'description':{'identifier':f'geometry.pillager_{kind}','texture_width':256,'texture_height':256,'visible_bounds_width':4,'visible_bounds_height':4,'visible_bounds_offset':[0,1.5,0]},'bones':bones}]}
-    json.dump(geo,open(R+f'models/entity/pillager_{kind}.geo.json','w'),indent=1)
+    if REMAKE: json.dump(geo,open(R+f'models/entity/pillager_{kind}.geo.json','w'),indent=1)
 
 
 for k in ('soldier','officer'):build(k)
