@@ -7,7 +7,8 @@ Todas las versiones relevantes de Undead Awakening.
 ### El veterano
 - 34 animaciones generadas con `tools/generate-veteran.mjs` a partir de `tools/veteran-poses.json`, y un controlador que las elige con `udaw:move`.
 - `udaw:veteran_fx`: las marcas del suelo, los cortes, las ondas, las medias lunas, las piedras, el estandarte clavado y los ecos. Particula `udaw:veteran_cue` para el destello del arma.
-- Modelo y textura **provisionales** (`tools/generate-veteran.py`, sobre el soldado caido). El definitivo solo tiene que llamarse `geometry.udaw_veteran` y tener los huesos `root`, `body`, `head`, `rightArm`, `leftArm`, `rightLeg`, `leftLeg`, `blade`, `blade2`, `pole`, `back` y `flag`.
+- Modelo y textura definitivos en `tools/veteran.bbmodel`; `tools/generate-veteran.py` los pasa al juego y le pone los sables de diamante y hierro del addon, en la mano o al cinto segun la fase.
+- Particulas propias: motas verdes, ojos, bruma y filo de las armas, cada vez mas segun la fase, y `udaw:veteran_souls` al cambiar de fase y al caer.
 
 ### Zombis del mar
 - Modelos, texturas y animaciones (`udaw_sea`) de Lastre, Calafate, Mina y Farolero, con sus huevos y el ragdoll de los tres que dejan cuerpo.

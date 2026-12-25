@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""Modelo provisional del veterano y todo lo que se ve de sus ataques.
+"""El veterano y todo lo que se ve de sus ataques.
 
     python3 tools/generate-veteran.py
 
-El veterano usa por ahora el cuerpo del soldado caido (geometry.fallen_swordman) con sus
-armas. Para poner el modelo definitivo basta con cambiar geometry.udaw_veteran y su
-textura, respetando estos huesos y puntos de giro, que son los que mueven las animaciones:
+El cuerpo, la armadura y el estandarte salen de tools/veteran.bbmodel (Blockbench). Para
+retocarlo basta con guardarlo ahi, con los mismos grupos, y volver a ejecutar esto. Los
+sables son los del addon: se levantan pixel a pixel desde sus iconos.
+
+Los puntos de giro no se toman del modelo, porque son los que mueven las animaciones:
 
     root > body > head, rightArm, leftArm, rightLeg, leftLeg
     rightArm > blade (sable), pole (estandarte en la mano)
     leftArm  > blade2 (segunda hoja)
-    body     > back (espadas a la espalda), flag (estandarte a la espalda)
+    body     > hip, hip2 (los sables envainados), flag (estandarte a la espalda)
 
 Los efectos son una sola entidad, udaw:veteran_fx, con una forma por cada udaw:shape.
 """
-import json, math
+import base64, io, json, math
 from pathlib import Path
 from PIL import Image
 
@@ -22,44 +24,80 @@ ROOT = Path(__file__).resolve().parent.parent
 ENT = ROOT / "textures/entity"
 dump = lambda path, data: (ROOT / path).write_text(json.dumps(data, indent=1) + "\n")
 
-# ───────── Modelo provisional ─────────
-soldier = next(g for g in json.loads((ROOT / "models/entity/fallen_soldier.geo.json").read_text())["minecraft:geometry"] if g["description"]["identifier"] == "geometry.fallen_swordman")
-part = {b["name"]: b for b in soldier["bones"]}
-atlas = Image.new("RGBA", (128, 192))
-atlas.paste(Image.open(ENT / "fallen_swordman.png").convert("RGBA"), (0, 0))
-atlas.paste(Image.open(ROOT / "tools/veteran-weapons.png").convert("RGBA"), (0, 128))
+# ───────── Modelo ─────────
+source = json.loads((ROOT / "tools/veteran.bbmodel").read_text())
+skin = Image.open(io.BytesIO(base64.b64decode(source["textures"][0]["source"].split(",")[1]))).convert("RGBA")
+elements = {e["uuid"]: e for e in source["elements"]}
+groups = {}
+def collect(nodes, name=None):
+    for n in nodes:
+        if isinstance(n, dict): collect(n["children"], next(g["name"] for g in source["groups"] if g["uuid"] == n["uuid"]))
+        else: groups.setdefault(name, []).append(elements[n])
+collect(source["outliner"])
+def cube(e):
+    """De Blockbench a Bedrock: el eje x va al reves."""
+    (x0, y0, z0), (x1, y1, z1) = e["from"], e["to"]
+    c = {"origin": [-x1, y0, z0], "size": [x1 - x0, y1 - y0, z1 - z0], "uv": e["uv_offset"] if "uv_offset" in e else [0, 0]}
+    if e.get("inflate"): c["inflate"] = e["inflate"]
+    if any(e.get("rotation", [0])): c |= {"pivot": [-e["origin"][0], *e["origin"][1:]], "rotation": [-e["rotation"][0], -e["rotation"][1], e["rotation"][2]]}
+    if e.get("mirror_uv"): c["mirror"] = True
+    return c
+part = {name: [cube(e) for e in cubes] for name, cubes in groups.items()}
+
+# Los dos sables del addon, en un hueco libre de la textura
+SABRES = {"diamond": (96, 0), "iron": (112, 0)}
+atlas = skin.copy()
+for metal, at in SABRES.items(): atlas.paste(Image.open(ROOT / f"textures/items/{metal}sable_icon.png").convert("RGBA"), at)
 atlas.save(ENT / "veteran.png")
 
-def uv(x, y, w, h): return {"uv": [x, 128 + y], "uv_size": [w, h]}
-def shift(cubes, dx): return [{**c, "origin": [c["origin"][0] + dx, *c["origin"][1:]]} for c in cubes]
-def sabre(x): return {"origin": [x, 9.5, -26], "size": [0, 7, 30], "uv": {"east": uv(0, 0, 30, 7), "west": uv(30, 0, -30, 7)}}
-def standard(x, y, z, cloth):
-    """El asta (39 de alto en la mano, 29 a la espalda), el pano y el travesano."""
-    tall = 39 if cloth > 0 and z < 0 else 29
-    top = y + tall
-    return [
-        {"origin": [x - .6, y, z], "size": [1.2, tall, 1.2], "uv": {"north": uv(32, 7, 2, 29), "south": uv(34, 7, 2, 29), "east": uv(36, 7, 2, 29), "west": uv(38, 7, 2, 29), "up": uv(40, 7, 2, 2), "down": uv(42, 7, 2, 2)}},
-        {"origin": [x - 5, top - 15, z + 1.4], "size": [10, 14, 0], "uv": {"north": uv(46, 0, 10, 14), "south": uv(66, 0, -10, 14)}},
-        {"origin": [x - 5.5, top - 1.4, z + .2], "size": [11, 1, 1], "uv": {"north": uv(46, 16, 11, 1), "south": uv(57, 16, 11, 1), "east": uv(68, 16, 1, 1), "west": uv(69, 16, 1, 1), "up": uv(70, 16, 11, 1), "down": uv(81, 16, 11, 1)}}]
-def crossed(z, turn, u): return {"origin": [-4, 6, z], "size": [8, 24, 0], "pivot": [0, 19, z], "rotation": [0, 0, turn], "uv": {"north": uv(u, 8, 8, 24), "south": uv(u + 16, 8, -8, 24)}}
+GRIP = (11.6, 11.6)                                      # el pixel por donde se agarra
+def sabre(metal, hand, turn, p=1.35, thick=1.1):
+    """Un bloque por cada tira de pixeles, como los objetos en la mano. Con turn 45 la hoja apunta al frente."""
+    u, v = SABRES[metal]; px = atlas.load(); x, y, z = hand; cubes = []
+    r3 = lambda n: round(n, 3)
+    for j in range(16):
+        i = 0
+        while i < 16:
+            if px[u + i, v + j][3] < 128: i += 1; continue
+            k = i
+            while k < 16 and px[u + k, v + j][3] >= 128: k += 1
+            one = lambda c: {"uv": [u + c, v + j], "uv_size": [1, 1]}
+            cubes.append({"origin": [r3(x - thick / 2), r3(y + (GRIP[1] - j - 1) * p), r3(z + (i - GRIP[0]) * p)], "size": [thick, p, r3((k - i) * p)],
+                "pivot": [x, y, z], "rotation": [turn, 0, 0],
+                "uv": {"west": {"uv": [u + i, v + j], "uv_size": [k - i, 1]}, "east": {"uv": [u + k, v + j], "uv_size": [i - k, 1]},
+                       "north": one(i), "south": one(k - 1), "down": one(i), "up": one(k - 1)}})
+            i = k
+    return cubes
+
+banner = part["Bandera"]                                 # tela, travesano y asta
+def held(x, y, z):
+    """El estandarte en la mano, un poco mas largo: `y` es donde empieza el asta."""
+    out = []
+    for c in banner:
+        o = c["origin"]
+        out.append({**c, "origin": [o[0] + x, o[1] - 20 + y + 8, o[2] - 3.5 + z]})
+    pole = max(out, key=lambda c: c["size"][1])
+    out.append({**pole, "origin": [pole["origin"][0], pole["origin"][1] - 9, pole["origin"][2]], "size": [1, 9, 1]})
+    return out
 
 bones = [
-    {"name": "root", "pivot": [0, 0, 0]},
-    {"name": "body", "parent": "root", "pivot": [0, 24, 0], "cubes": part["body"]["cubes"]},
-    {"name": "head", "parent": "body", "pivot": [0, 24, 0], "cubes": part["head"]["cubes"]},
-    {**part["helmet"], "parent": "head"}, {**part["nose"], "parent": "head"},
-    {"name": "rightArm", "parent": "body", "pivot": [-5, 22, 0], "cubes": shift(part["left_arm"]["cubes"], 0)},
-    {"name": "leftArm", "parent": "body", "pivot": [5, 22, 0], "cubes": shift(part["right_arm"]["cubes"], 0)},
-    {"name": "rightLeg", "parent": "body", "pivot": [-2, 12, 0], "cubes": part["left_leg"]["cubes"]},
-    {"name": "leftLeg", "parent": "body", "pivot": [2, 12, 0], "cubes": part["right_leg"]["cubes"]},
-    {"name": "blade", "parent": "rightArm", "pivot": [-6, 13, 0], "cubes": [sabre(-6)]},
-    {"name": "blade2", "parent": "leftArm", "pivot": [6, 13, 0], "cubes": [sabre(6)]},
-    {"name": "pole", "parent": "rightArm", "pivot": [-6, 13, 0], "cubes": standard(-6, -5, -.6, 1)},
-    {"name": "back", "parent": "body", "pivot": [0, 20, 3.6], "cubes": [crossed(3.8, 38, 0), crossed(4.1, -38, 16)]},
-    {"name": "flag", "parent": "body", "pivot": [0, 20, 4], "cubes": standard(0, 13, 4.4, 0)}]
+    {"name": "root", "pivot": [0, 0, 0], "locators": {"feet": [0, 1, 0]}},
+    {"name": "body", "parent": "root", "pivot": [0, 24, 0], "cubes": part["Body"], "locators": {"chest": [0, 17, 0]}},
+    {"name": "head", "parent": "body", "pivot": [0, 24, 0], "cubes": part["Head"], "locators": {"eye1": [-2, 27.5, -4.4], "eye2": [2, 27.5, -4.4]}},
+    {"name": "rightArm", "parent": "body", "pivot": [-5, 22, 0], "cubes": part["RightArm"]},
+    {"name": "leftArm", "parent": "body", "pivot": [5, 22, 0], "cubes": part["LeftArm"]},
+    {"name": "rightLeg", "parent": "body", "pivot": [-2, 12, 0], "cubes": part["RightLeg"]},
+    {"name": "leftLeg", "parent": "body", "pivot": [2, 12, 0], "cubes": part["LeftLeg"]},
+    {"name": "blade", "parent": "rightArm", "pivot": [-6, 13, 0], "cubes": sabre("diamond", (-6, 13, 0), 45), "locators": {"edge1": [-6, 13, -14]}},
+    {"name": "blade2", "parent": "leftArm", "pivot": [6, 13, 0], "cubes": sabre("iron", (6, 13, 0), 45), "locators": {"edge2": [6, 13, -14]}},
+    {"name": "pole", "parent": "rightArm", "pivot": [-6, 13, 0], "cubes": held(-6, -7, 0), "locators": {"banner": [-6, 28, -1]}},
+    {"name": "hip", "parent": "body", "pivot": [-5, 12, -3], "cubes": sabre("diamond", (-5.1, 12, -2.6), -155)},
+    {"name": "hip2", "parent": "body", "pivot": [5, 12, -3], "cubes": sabre("iron", (5.1, 12, -2.6), -155)},
+    # Echado un poco hacia atras, para que la tela no atraviese la cabeza
+    {"name": "flag", "parent": "body", "pivot": [0, 20, 3.5], "rotation": [-12, 0, 0], "cubes": banner}]
 def geometry(name, w, h, bones, width=5, height=5, up=2):
     return {"description": {"identifier": f"geometry.{name}", "texture_width": w, "texture_height": h, "visible_bounds_width": width, "visible_bounds_height": height, "visible_bounds_offset": [0, up, 0]}, "bones": bones}
-dump("models/entity/veteran.geo.json", {"format_version": "1.12.0", "minecraft:geometry": [geometry("udaw_veteran", 128, 192, bones)]})
+dump("models/entity/veteran.geo.json", {"format_version": "1.12.0", "minecraft:geometry": [geometry("udaw_veteran", 128, 128, bones)]})
 
 # ───────── Marcas y cortes: un atlas por color ─────────
 T = 128                                                  # cada dibujo ocupa 128 x 128
@@ -104,13 +142,16 @@ for key, (r, g, b) in {"w": (255, 255, 255), "g": (53, 229, 143), "a": (255, 176
     sheet.save(ENT / f"veteran_fx_{key}.png", optimize=True)
 
 # Piedra y estandarte
-solid = Image.new("RGBA", (128, 64)); px = solid.load()
+solid = Image.new("RGBA", (128, 128)); px = solid.load()
 for y in range(16):
     for x in range(16):
         n = (x * 7 + y * 13 + x * y * 3) % 11
         mortar = y % 8 == 7 or (x + (y // 8) * 8) % 16 == 15
-        px[x, y] = (26, 24, 30, 255) if mortar else ((60, 56, 68, 255) if n < 5 else (48, 44, 55, 255) if n < 9 else (74, 70, 84, 255))
-solid.paste(Image.open(ROOT / "tools/veteran-weapons.png").convert("RGBA").crop((0, 0, 128, 36)), (0, 20))
+        px[112 + x, 112 + y] = (26, 24, 30, 255) if mortar else ((60, 56, 68, 255) if n < 5 else (48, 44, 55, 255) if n < 9 else (74, 70, 84, 255))
+for c in banner:                                         # lo que usa el estandarte, en su mismo sitio
+    (u, v), (w, h, d) = c["uv"], c["size"]
+    box = (int(u), int(v), int(u + 2 * (w + d)), int(v + h + d))
+    solid.paste(skin.crop(box), box)
 solid.save(ENT / "veteran_fx_solid.png")
 
 # Ecos: los soldados caidos, hechos de luz verde
@@ -147,16 +188,13 @@ geos.append(geometry("udaw_veteran_fx_moon", 512, 512, [
 geos.append(geometry("udaw_veteran_fx_slash", 512, 512, [
     {"name": "cut", "pivot": [0, 0, 0]}, {"name": "roll", "parent": "cut", "pivot": [0, 0, 0]},
     {"name": "blade", "parent": "roll", "pivot": [0, 0, 0], "rotation": LAY, "cubes": [plate("slash", (-16, -16), (32, 32))]}], 16, 8, 1))
-face = {"uv": [0, 0], "uv_size": [16, 16]}
-geos.append(geometry("udaw_veteran_fx_rocks", 128, 64, [
+face = {"uv": [112, 112], "uv_size": [16, 16]}
+geos.append(geometry("udaw_veteran_fx_rocks", 128, 128, [
     {"name": "fall", "pivot": [0, 0, 0]},
     *[{"name": f"rock{i}", "parent": "fall", "pivot": [(-3, 3, 0)[i % 3], 6 + i * 5 % 9, -24 - i * 48], "rotation": [i * 50, i * 77, i * 31],
        "cubes": [{"origin": [(-3, 3, 0)[i % 3] - 6, i * 5 % 9, -30 - i * 48], "size": [12, 12, 12], "uv": {f: face for f in ("north", "south", "east", "west", "up", "down")}}]} for i in range(8)]], 60, 24, 5))
-stand = standard(0, -20, -.6, 1)
-for c in stand:
-    for f in c["uv"].values(): f["uv"] = [f["uv"][0], f["uv"][1] - 128 + 20]
-geos.append(geometry("udaw_veteran_fx_flag", 128, 64, [
-    {"name": "fly", "pivot": [0, 0, 0]}, {"name": "flagpole", "parent": "fly", "pivot": [0, 0, 0], "cubes": stand}], 60, 8, 1))
+geos.append(geometry("udaw_veteran_fx_flag", 128, 128, [
+    {"name": "fly", "pivot": [0, 0, 0]}, {"name": "flagpole", "parent": "fly", "pivot": [0, 0, 0], "cubes": held(0, -20, 0)}], 60, 8, 1))
 dump("models/entity/veteran_fx.geo.json", {"format_version": "1.12.0", "minecraft:geometry": geos})
 
 # ───────── Como se mueve cada forma ─────────
@@ -197,7 +235,7 @@ dump("entity/veteran_fx.entity.json", {"format_version": "1.10.0", "minecraft:cl
 dump("render_controllers/veteran.render_controllers.json", {"format_version": "1.8.0", "render_controllers": {
     "controller.render.udaw_veteran": {
         "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"],
-        "part_visibility": [{"*": True}, {"blade": f"{P('phase')} < 3"}, {"blade2": f"{P('phase')} == 2"}, {"back": f"{P('phase')} != 2"},
+        "part_visibility": [{"*": True}, {"blade": f"{P('phase')} < 3"}, {"blade2": f"{P('phase')} == 2"}, {"hip": f"{P('phase')} == 3"}, {"hip2": f"{P('phase')} != 2"},
                             {"flag": f"{P('phase')} < 3"}, {"pole": f"{P('phase')} == 3 && {P('armed')}"}]},
     "controller.render.udaw_veteran_fx": {
         "arrays": {"geometries": {"Array.shapes": [f"Geometry.{n}" for n, _, _ in SHAPES]}, "textures": {"Array.tints": [f"Texture.t{i}" for i in range(6)]}},
@@ -220,4 +258,30 @@ dump("particles/veteran_cue.particle.json", {"format_version": "1.10.0", "partic
         "minecraft:particle_lifetime_expression": {"max_lifetime": 0.45},
         "minecraft:particle_appearance_billboard": {"size": [size, size], "facing_camera_mode": "lookat_xyz", "uv": {"texture_width": 32, "texture_height": 32, "uv": [0, 0], "uv_size": [32, 32]}},
         "minecraft:particle_appearance_tinting": {"color": ["variable.r", "variable.g", "variable.b", 1]}}}})
-print("modelo provisional, 12 efectos y el destello")
+
+# ───────── Particulas del propio veterano: cuanto mas avanza la pelea, mas se le nota la magia ─────────
+def particle(name, texture, material, life, size, rate, shape, color, motion=(0, 0, 0), speed=0, cells=32, once=None):
+    dump(f"particles/{name}.particle.json", {"format_version": "1.10.0", "particle_effect": {
+        "description": {"identifier": f"udaw:{name}", "basic_render_parameters": {"material": material, "texture": f"textures/particle/{texture}"}},
+        "components": {
+            **({"minecraft:emitter_rate_instant": {"num_particles": once}, "minecraft:emitter_lifetime_once": {"active_time": 0.1}} if once else
+               {"minecraft:emitter_rate_steady": {"spawn_rate": rate, "max_particles": rate * 3}, "minecraft:emitter_lifetime_looping": {"active_time": 2}}),
+            **shape,
+            "minecraft:particle_lifetime_expression": {"max_lifetime": life},
+            "minecraft:particle_initial_speed": speed,
+            "minecraft:particle_motion_dynamic": {"linear_acceleration": list(motion), "linear_drag_coefficient": 0.6},
+            "minecraft:particle_appearance_billboard": {"size": [size, size], "facing_camera_mode": "lookat_xyz", "uv": {"texture_width": cells, "texture_height": cells, "uv": [0, 0], "uv_size": [cells, cells]}},
+            "minecraft:particle_appearance_tinting": {"color": color}}}})
+R = "variable.particle_random_"
+LEFT = "(1 - variable.particle_age / variable.particle_lifetime)"
+PULSE = "math.sin(180 * variable.particle_age / variable.particle_lifetime)"
+disc = lambda r, out: {"minecraft:emitter_shape_disc": {"radius": r, "plane_normal": [0, 1, 0], "direction": out}}
+ball = lambda r: {"minecraft:emitter_shape_sphere": {"radius": r, "direction": "outwards"}}
+motes = dict(texture="udaw_vortex_mote", material="particles_alpha", cells=4, color=[1, 1, 1, LEFT])
+particle("veteran_motes", life=f"1 + {R}2 * 1.1", size=f"(0.035 + {R}1 * 0.05) * (0.4 + 0.6 * {LEFT})", rate=9, shape=disc(0.85, "inwards"), motion=(0, 1.5, 0), speed=0.25, **motes)
+particle("veteran_souls", life=f"1.6 + {R}2 * 1.6", size=f"(0.05 + {R}1 * 0.08) * (0.4 + 0.6 * {LEFT})", rate=0, shape=disc(1.4, "outwards"), motion=(0, 3.2, 0), speed=f"0.3 + {R}3 * 1.2", once=26, **motes)
+glow = dict(texture="udaw_glow", material="particles_add")
+particle("veteran_haze", life=f"0.9 + {R}2 * 0.7", size=f"0.3 + {R}1 * 0.25 + variable.particle_age * 0.2", rate=6, shape=ball(0.45), motion=(0, 1.1, 0), speed=0.1, color=[0.12, 0.75, 0.4, f"0.3 * {PULSE}"], **glow)
+particle("veteran_eyes", life=0.3, size=f"0.11 * {LEFT}", rate=16, shape={"minecraft:emitter_shape_point": {}}, color=[1, 0.16, 0.1, f"0.85 * {LEFT}"], **glow)
+particle("veteran_edge", life=f"0.35 + {R}2 * 0.3", size=f"(0.1 + {R}1 * 0.08) * {LEFT}", rate=16, shape=ball(0.3), motion=(0, 0.8, 0), speed=0.15, color=[0.2, 0.95, 0.55, f"0.7 * {LEFT}"], **glow)
+print("el veterano, 12 efectos y 6 particulas")

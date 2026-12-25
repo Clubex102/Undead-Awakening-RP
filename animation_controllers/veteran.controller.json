@@ -442,6 +442,135 @@
           "blend_transition": 0.12
         }
       }
+    },
+    "controller.animation.udaw_veteran.magic": {
+      "initial_state": "asleep",
+      "states": {
+        "asleep": {
+          "particle_effects": [
+            {
+              "effect": "motes",
+              "locator": "feet"
+            }
+          ],
+          "transitions": [
+            {
+              "one": "query.property('udaw:phase') == 1 && query.property('udaw:move') != 28"
+            },
+            {
+              "two": "query.property('udaw:phase') == 2 && query.property('udaw:move') != 28"
+            },
+            {
+              "three": "query.property('udaw:phase') == 3 && query.property('udaw:move') != 28"
+            }
+          ]
+        },
+        "one": {
+          "particle_effects": [
+            {
+              "effect": "motes",
+              "locator": "feet"
+            },
+            {
+              "effect": "eyes",
+              "locator": "eye1"
+            },
+            {
+              "effect": "eyes",
+              "locator": "eye2"
+            }
+          ],
+          "transitions": [
+            {
+              "asleep": "query.property('udaw:move') == 28"
+            },
+            {
+              "two": "query.property('udaw:phase') == 2 && query.property('udaw:move') != 28"
+            },
+            {
+              "three": "query.property('udaw:phase') == 3 && query.property('udaw:move') != 28"
+            }
+          ]
+        },
+        "two": {
+          "particle_effects": [
+            {
+              "effect": "motes",
+              "locator": "feet"
+            },
+            {
+              "effect": "eyes",
+              "locator": "eye1"
+            },
+            {
+              "effect": "eyes",
+              "locator": "eye2"
+            },
+            {
+              "effect": "haze",
+              "locator": "chest"
+            },
+            {
+              "effect": "edge",
+              "locator": "edge1"
+            },
+            {
+              "effect": "edge",
+              "locator": "edge2"
+            }
+          ],
+          "transitions": [
+            {
+              "asleep": "query.property('udaw:move') == 28"
+            },
+            {
+              "one": "query.property('udaw:phase') == 1 && query.property('udaw:move') != 28"
+            },
+            {
+              "three": "query.property('udaw:phase') == 3 && query.property('udaw:move') != 28"
+            }
+          ]
+        },
+        "three": {
+          "particle_effects": [
+            {
+              "effect": "motes",
+              "locator": "feet"
+            },
+            {
+              "effect": "eyes",
+              "locator": "eye1"
+            },
+            {
+              "effect": "eyes",
+              "locator": "eye2"
+            },
+            {
+              "effect": "haze",
+              "locator": "chest"
+            },
+            {
+              "effect": "haze",
+              "locator": "banner"
+            },
+            {
+              "effect": "edge",
+              "locator": "banner"
+            }
+          ],
+          "transitions": [
+            {
+              "asleep": "query.property('udaw:move') == 28"
+            },
+            {
+              "one": "query.property('udaw:phase') == 1 && query.property('udaw:move') != 28"
+            },
+            {
+              "two": "query.property('udaw:phase') == 2 && query.property('udaw:move') != 28"
+            }
+          ]
+        }
+      }
     }
   }
 }

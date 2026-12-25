@@ -14,6 +14,7 @@
       },
       "animations": {
         "moves": "controller.animation.udaw_veteran",
+        "magic": "controller.animation.udaw_veteran.magic",
         "tajo": "animation.udaw_veteran.tajo",
         "uno": "animation.udaw_veteran.uno",
         "estocada": "animation.udaw_veteran.estocada",
@@ -49,9 +50,16 @@
         "guardia3": "animation.udaw_veteran.guardia3",
         "walk": "animation.udaw_veteran.walk"
       },
+      "particle_effects": {
+        "motes": "udaw:veteran_motes",
+        "haze": "udaw:veteran_haze",
+        "eyes": "udaw:veteran_eyes",
+        "edge": "udaw:veteran_edge"
+      },
       "scripts": {
         "animate": [
-          "moves"
+          "moves",
+          "magic"
         ]
       },
       "render_controllers": [

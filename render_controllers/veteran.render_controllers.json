@@ -22,7 +22,10 @@
      "blade2": "query.property('udaw:phase') == 2"
     },
     {
-     "back": "query.property('udaw:phase') != 2"
+     "hip": "query.property('udaw:phase') == 3"
+    },
+    {
+     "hip2": "query.property('udaw:phase') != 2"
     },
     {
      "flag": "query.property('udaw:phase') < 3"

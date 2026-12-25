@@ -73,8 +73,27 @@ const states = {
   }
 };
 MOVES.forEach((name, i) => { states[name] = { animations: [name], transitions: [{ ready: `${move} != ${i + 1}` }], blend_transition: 0.12 }; });
+// Las particulas: dormido casi nada; en cada fase, un poco mas
+const EYES = [["eyes", "eye1"], ["eyes", "eye2"]], MOTES = [["motes", "feet"]], HAZE = [["haze", "chest"]];
+const auras = {
+  asleep: [`${move} == 28`, MOTES],
+  one: ["query.property('udaw:phase') == 1", [...MOTES, ...EYES]],
+  two: ["query.property('udaw:phase') == 2", [...MOTES, ...EYES, ...HAZE, ["edge", "edge1"], ["edge", "edge2"]]],
+  three: ["query.property('udaw:phase') == 3", [...MOTES, ...EYES, ...HAZE, ["haze", "banner"], ["edge", "banner"]]]
+};
+const magic = {};
+for (const [name, [, effects]] of Object.entries(auras)) {
+  magic[name] = {
+    particle_effects: effects.map(([effect, locator]) => ({ effect, locator })),
+    transitions: Object.entries(auras).filter(([other]) => other !== name)
+      .map(([other, [when]]) => ({ [other]: other === "asleep" ? when : `${when} && ${move} != 28` }))
+  };
+}
 writeFileSync(new URL("animation_controllers/veteran.controller.json", ROOT), JSON.stringify({
-  format_version: "1.10.0", animation_controllers: { "controller.animation.udaw_veteran": { initial_state: "ready", states } }
+  format_version: "1.10.0", animation_controllers: {
+    "controller.animation.udaw_veteran": { initial_state: "ready", states },
+    "controller.animation.udaw_veteran.magic": { initial_state: "asleep", states: magic }
+  }
 }, null, 2) + "\n");
 
 const names = [...MOVES, "guardia1", "guardia2", "guardia3", "walk"];
@@ -86,8 +105,9 @@ writeFileSync(new URL("entity/veteran.entity.json", ROOT), JSON.stringify({
       materials: { default: "entity_alphatest" },
       textures: { default: "textures/entity/veteran" },
       geometry: { default: "geometry.udaw_veteran" },
-      animations: { moves: "controller.animation.udaw_veteran", ...Object.fromEntries(names.map((n) => [n, `animation.udaw_veteran.${n}`])) },
-      scripts: { animate: ["moves"] },
+      animations: { moves: "controller.animation.udaw_veteran", magic: "controller.animation.udaw_veteran.magic", ...Object.fromEntries(names.map((n) => [n, `animation.udaw_veteran.${n}`])) },
+      particle_effects: Object.fromEntries(["motes", "haze", "eyes", "edge"].map((n) => [n, `udaw:veteran_${n}`])),
+      scripts: { animate: ["moves", "magic"] },
       render_controllers: ["controller.render.udaw_veteran"]
     }
   }
