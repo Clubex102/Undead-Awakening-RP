@@ -112,6 +112,24 @@
 					]
 				}
 			}
+		},
+		"controller.animation.udaw_repeater.fpp_refill": {
+			"states": {
+				"default": {
+					"animations": [
+						"fpp_refill"
+					]
+				}
+			}
+		},
+		"controller.animation.udaw_repeater.tpp_refill": {
+			"states": {
+				"default": {
+					"animations": [
+						"tpp_refill"
+					]
+				}
+			}
 		}
 	}
 }

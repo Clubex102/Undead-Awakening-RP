@@ -24,4 +24,7 @@ for gun,(end,first,every,count) in GUNS.items():
         parts.append(f'[s{i+1}]atrim={BALL[0]}:{BALL[0]+cut:.3f},asetpts=PTS-STARTPTS,asetrate={round(48000*p)},aresample=48000,afade=t=out:st={cut/p-.05:.3f}:d=0.05,adelay={at}:all=1[o{i+1}]')
     parts.append(''.join(f'[o{i}]' for i in range(n))+f'amix=inputs={n}:normalize=0:duration=longest,apad,atrim=0:{end}[out]')
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',ITEMS/'reload3.ogg','-filter_complex',';'.join(parts),'-map','[out]','-map_metadata','-1','-c:a','libvorbis','-q:a','4',ITEMS/f'reload_{gun}.ogg'],check=True)
+# Los mismos trozos sueltos: al rellenar, repeaters.js los pone uno a uno.
+for name,(start,stop) in {'repeater_flask':FLASK,'repeater_ball':BALL}.items():
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',ITEMS/'reload3.ogg','-af',f'atrim={start}:{stop},asetpts=PTS-STARTPTS,afade=t=out:st={stop-start-.05:.3f}:d=0.05','-map_metadata','-1','-c:a','libvorbis','-q:a','4',ITEMS/f'{name}.ogg'],check=True)
 print('Recargas de la Kalthoff y la Lorenzoni montadas.')

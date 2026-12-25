@@ -223,6 +223,20 @@
                     "sounds/items/reload_lorenzoni"
                 ]
             },
+            "repeater_flask":{
+                "category": "player",
+                "max_distance": null,
+                "sounds": [
+                    "sounds/items/repeater_flask"
+                ]
+            },
+            "repeater_ball":{
+                "category": "player",
+                "max_distance": null,
+                "sounds": [
+                    "sounds/items/repeater_ball"
+                ]
+            },
             "udaw.distant.shot": {
                 "category": "ambient",
                 "min_distance": 14,

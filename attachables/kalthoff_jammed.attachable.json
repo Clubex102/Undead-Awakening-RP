@@ -1,0 +1,41 @@
+{
+	"format_version": "1.20.30",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "udaw:kalthoff_jammed",
+			"item": {
+				"udaw:kalthoff_jammed": "query.is_owner_identifier_any('minecraft:player')"
+			},
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/items/kalthoff"
+			},
+			"geometry": {
+				"default": "geometry.udaw.kalthoff"
+			},
+			"render_controllers": [
+				"controller.render.default"
+			],
+			"animations": {
+				"fpp_hold": "animation.udaw.kalthoff.fpp_jammed",
+				"tpp_hold": "animation.udaw.kalthoff.tpp_jammed",
+				"fpp_reload": "animation.udaw.kalthoff.fpp_unjam",
+				"tpp_reload": "animation.udaw.kalthoff.tpp_unjam",
+				"fpp": "controller.animation.udaw_repeater.fpp_empty",
+				"tpp": "controller.animation.udaw_repeater.tpp_empty"
+			},
+			"scripts": {
+				"animate": [
+					{
+						"fpp": "c.is_first_person"
+					},
+					{
+						"tpp": "!c.is_first_person"
+					}
+				]
+			}
+		}
+	}
+}
