@@ -92,6 +92,9 @@
         "spawn_egg_zombie_golem": {
             "textures": "textures/items/egg_zombiegolem"
         },
+        "spawn_egg_zombie_ravager": {
+            "textures": "textures/items/egg_zombieravager"
+        },
         "spawn_egg_zombie_cuirassier": {
             "textures": "textures/items/egg_zombiecuirassier"
         },

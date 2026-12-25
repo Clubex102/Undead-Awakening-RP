@@ -148,6 +148,16 @@
                     "step":      { "sound": "mob.irongolem.walk",    "volume": 0.6, "pitch": 0.8 }
                 }
             },
+            "udaw:zombie_ravager": {
+                "events": {
+                    "ambient": { "sound": "mob.ravager.ambient", "volume": 1, "pitch": 0.75 },
+                    "hurt": { "sound": "mob.ravager.hurt", "volume": 1, "pitch": 0.75 },
+                    "death": { "sound": "mob.ravager.death", "volume": 1, "pitch": 0.7 },
+                    "step": { "sound": "mob.ravager.step", "volume": 0.5, "pitch": 0.8 },
+                    "attack.strong": { "sound": "mob.ravager.bite", "volume": 1, "pitch": 0.8 },
+                    "attack": { "sound": "mob.ravager.bite", "volume": 1, "pitch": 0.8 }
+                }
+            },
             "udaw:zombie_cuirassier": {
                 "events": {
                     "ambient":   { "sound": "mob.zombie.ambient",    "volume": 1.0, "pitch": 1.0 },
