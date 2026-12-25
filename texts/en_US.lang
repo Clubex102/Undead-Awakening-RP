@@ -526,6 +526,13 @@ udaw.veteran.rise2=§c...and still gets up. He takes the banner.
 udaw.veteran.end=§aThis time he does not get up.
 udaw.veteran.sealed=§aThe veteran rests at last. The vortex closes.
 udaw.veteran.defeated=§aThe veteran rests at last.
+
+## ===== Nether =====
+udaw.nether.snuffed=§aThe vortex smothers the portal. By night its light shows on the horizon.
+udaw.nether.free=§aPortals burn again. The way to the Nether is open.
+udaw.nether.locked=The Nether is closed until the veteran of the fortress falls.
+udaw.nether.open=The Nether is open.
+udaw.nether.off=The Nether lock is turned off in this world.
 udaw.fortress.glow_on=The vortex glow is now always visible.
 udaw.fortress.glow_off=The vortex glow is back to clear nights only.
 
@@ -571,7 +578,7 @@ udaw.journal.camp.text=Barracks, towers and cold fires by the road. They left in
 udaw.journal.camp.note=There may be an arquebus left in the barrels. Clear the tower before the barracks.
 udaw.journal.glow.title=The green light
 udaw.journal.glow.text=Every clear night, the same green glow low on the horizon. The stars turn; it does not. Whoever walks towards it sees it grow, very slowly.
-udaw.journal.glow.note=It is not a fire. Fires go out.
+udaw.journal.glow.note=It is not a fire. Fires go out. And since it came, no portal will light.
 udaw.journal.fortress.title=The fortress
 udaw.journal.fortress.text=Here they ran out of land to retreat to. Living men guard the walls, and the towers go black towards the top. Over the roof, the sky turns on itself.
 udaw.journal.fortress.note=The wall guards do not leave their post until someone climbs up.

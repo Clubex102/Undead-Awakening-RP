@@ -525,6 +525,13 @@ udaw.veteran.rise2=§c...e mesmo assim se levanta. Empunha o estandarte.
 udaw.veteran.end=§aDesta vez ele não se levanta.
 udaw.veteran.sealed=§aO veterano enfim descansa. O vórtice se fecha.
 udaw.veteran.defeated=§aO veterano enfim descansa.
+
+## ===== Nether =====
+udaw.nether.snuffed=§aO vórtice sufoca o portal. À noite, sua luz aparece no horizonte.
+udaw.nether.free=§aOs portais voltam a arder. O caminho para o Nether está aberto.
+udaw.nether.locked=O Nether está fechado até que caia o veterano da fortaleza.
+udaw.nether.open=O Nether está aberto.
+udaw.nether.off=O bloqueio do Nether está desativado neste mundo.
 udaw.fortress.glow_on=O brilho do vórtice agora aparece a qualquer hora.
 udaw.fortress.glow_off=O brilho do vórtice volta a aparecer só em noites limpas.
 
@@ -570,7 +577,7 @@ udaw.journal.camp.text=Quartéis, torres e fogueiras frias junto ao caminho. Par
 udaw.journal.camp.note=Pode restar algum arcabuz nos barris. Limpe a torre antes do quartel.
 udaw.journal.glow.title=O brilho verde
 udaw.journal.glow.text=Todas as noites limpas, a mesma luz verde rente ao horizonte. As estrelas giram; ela não. Para quem caminha até ela, cresce, bem devagar.
-udaw.journal.glow.note=Não é um incêndio. Incêndios se apagam.
+udaw.journal.glow.note=Não é um incêndio. Incêndios se apagam. E desde que ele surgiu, nenhum portal acende.
 udaw.journal.fortress.title=A fortaleza
 udaw.journal.fortress.text=Aqui acabou a terra para onde recuar. Nos muros montam guarda homens vivos, e a pedra fica negra lá no alto. Sobre o terraço, o céu gira sobre si mesmo.
 udaw.journal.fortress.note=Os da muralha não deixam o posto até alguém subir.
