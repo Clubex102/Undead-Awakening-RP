@@ -501,6 +501,16 @@ udaw.weapon.repeater_ammo=%1$s pepitas de ferro e %2$s de pólvora para encher
 udaw.weapon.jammed=§cEncravada! Mantém premido usar para desencravar.
 udaw.weapon.unjamming=A desencravar...
 
+## ===== Fortaleza =====
+entity.udaw:vortex.name=Vórtice
+udaw.fortress.searching=A fortaleza ainda não tem lugar neste mundo; está a ser procurado.
+udaw.fortress.where=Fortaleza: %1$s (a %2$s blocos)
+udaw.fortress.raising=A erguer a fortaleza à tua frente. Demora alguns segundos...
+udaw.fortress.raised=A fortaleza está de pé.
+udaw.fortress.failed=Não foi possível erguer a fortaleza aqui.
+udaw.fortress.glow_on=O brilho do vórtice vê-se agora a qualquer hora.
+udaw.fortress.glow_off=O brilho do vórtice volta a ver-se só em noites limpas.
+
 ## ===== Diario =====
 item.udaw.journal=Diário
 item.udaw:journal=Diário
@@ -541,6 +551,12 @@ udaw.journal.manor.note=A chave está no quarto. A cave tem dono: enquanto estiv
 udaw.journal.camp.title=Posto saqueador
 udaw.journal.camp.text=Barracões, torres e fogueiras frias junto ao caminho. Partiram com pressa, ou não partiram. Os que restam têm o uniforme, não o olhar.
 udaw.journal.camp.note=Pode restar algum arcabuz nos barris. Limpa a torre antes do barracão.
+udaw.journal.glow.title=O brilho verde
+udaw.journal.glow.text=Todas as noites limpas, a mesma luz verde rente ao horizonte. As estrelas giram; ela não. A quem caminha para ela, cresce, muito devagar.
+udaw.journal.glow.note=Não é um incêndio. Os incêndios apagam-se.
+udaw.journal.fortress.title=A fortaleza
+udaw.journal.fortress.text=Aqui acabou-se-lhes a terra para onde recuar. Nos muros fazem guarda homens vivos, e a pedra fica negra lá no alto. Sobre o terraço, o céu gira sobre si mesmo.
+udaw.journal.fortress.note=Os da muralha não deixam o posto até que alguém suba.
 udaw.journal.hollow.title=O vale
 udaw.journal.hollow.text=No fundo do bosque há um espantalho sem campo para guardar. Os pássaros não se aproximam. Eu também não o faria.
 udaw.journal.hollow.note=Não lhe batas. A não ser que queiras conhecer o dono.

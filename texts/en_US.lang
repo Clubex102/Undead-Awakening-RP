@@ -502,6 +502,16 @@ udaw.weapon.repeater_ammo=%1$s iron nuggets and %2$s gunpowder to fill it
 udaw.weapon.jammed=§cJammed! Hold use to clear it.
 udaw.weapon.unjamming=Clearing the jam...
 
+## ===== Fortaleza =====
+entity.udaw:vortex.name=Vortex
+udaw.fortress.searching=The fortress has no place in this world yet; the site is still being looked for.
+udaw.fortress.where=Fortress: %1$s (%2$s blocks away)
+udaw.fortress.raising=Raising the fortress in front of you. It takes a few seconds...
+udaw.fortress.raised=The fortress is up.
+udaw.fortress.failed=The fortress could not be raised here.
+udaw.fortress.glow_on=The vortex glow is now always visible.
+udaw.fortress.glow_off=The vortex glow is back to clear nights only.
+
 ## ===== Diario =====
 item.udaw.journal=Journal
 item.udaw:journal=Journal
@@ -542,6 +552,12 @@ udaw.journal.manor.note=The key is in the bedroom. The cellar has an owner: whil
 udaw.journal.camp.title=Pillager camp
 udaw.journal.camp.text=Barracks, towers and cold fires by the road. They left in a hurry, or never left. Those still here wear the uniform, not the eyes.
 udaw.journal.camp.note=There may be an arquebus left in the barrels. Clear the tower before the barracks.
+udaw.journal.glow.title=The green light
+udaw.journal.glow.text=Every clear night, the same green glow low on the horizon. The stars turn; it does not. Whoever walks towards it sees it grow, very slowly.
+udaw.journal.glow.note=It is not a fire. Fires go out.
+udaw.journal.fortress.title=The fortress
+udaw.journal.fortress.text=Here they ran out of land to retreat to. Living men guard the walls, and the towers go black towards the top. Over the roof, the sky turns on itself.
+udaw.journal.fortress.note=The wall guards do not leave their post until someone climbs up.
 udaw.journal.hollow.title=The hollow
 udaw.journal.hollow.text=Deep in the forest there is a scarecrow and no field to guard. The birds do not go near it. Neither would I.
 udaw.journal.hollow.note=Do not hit it. Unless you want to meet its owner.

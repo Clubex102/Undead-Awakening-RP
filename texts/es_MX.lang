@@ -501,6 +501,16 @@ udaw.weapon.repeater_ammo=%1$s pepitas de hierro y %2$s de pólvora para llenarl
 udaw.weapon.jammed=§c¡Atascada! Mantén presionado usar para desatascarla.
 udaw.weapon.unjamming=Desatascando...
 
+## ===== Fortaleza =====
+entity.udaw:vortex.name=Vórtice
+udaw.fortress.searching=La fortaleza aún no tiene sitio en este mundo; se está buscando.
+udaw.fortress.where=Fortaleza: %1$s (a %2$s bloques)
+udaw.fortress.raising=Levantando la fortaleza delante de ti. Tarda unos segundos...
+udaw.fortress.raised=La fortaleza está en pie.
+udaw.fortress.failed=No se ha podido levantar la fortaleza aquí.
+udaw.fortress.glow_on=El resplandor del vórtice se ve ahora a cualquier hora.
+udaw.fortress.glow_off=El resplandor del vórtice vuelve a verse solo en noches despejadas.
+
 ## ===== Diario =====
 item.udaw.journal=Diario
 item.udaw:journal=Diario
@@ -541,6 +551,12 @@ udaw.journal.manor.note=La llave está en el dormitorio. El sótano tiene dueño
 udaw.journal.camp.title=Puesto saqueador
 udaw.journal.camp.text=Barracones, torres y hogueras frías junto al camino. Se fueron con prisa, o no se fueron. Los que quedan llevan el uniforme, no la mirada.
 udaw.journal.camp.note=Puede quedar algún arcabuz en los barriles. Limpia la torre antes que el barracón.
+udaw.journal.glow.title=El resplandor verde
+udaw.journal.glow.text=Todas las noches despejadas, la misma luz verde a ras del horizonte. Las estrellas giran; ella no. A quien camina hacia ella le crece, muy despacio.
+udaw.journal.glow.note=No es un incendio. Los incendios se apagan.
+udaw.journal.fortress.title=La fortaleza
+udaw.journal.fortress.text=Aquí se les acabó la tierra donde retroceder. En los muros montan guardia hombres vivos, y la piedra se vuelve negra hacia lo alto. Sobre la azotea, el cielo gira sobre sí mismo.
+udaw.journal.fortress.note=Los de la muralla no dejan su puesto hasta que alguien sube.
 udaw.journal.hollow.title=La hondonada
 udaw.journal.hollow.text=En lo hondo del bosque hay un espantapájaros sin campo que cuidar. Los pájaros no se acercan. Yo tampoco lo haría.
 udaw.journal.hollow.note=No lo golpees. Salvo que quieras conocer a su dueño.
