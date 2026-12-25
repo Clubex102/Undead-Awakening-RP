@@ -508,6 +508,23 @@ udaw.fortress.where=Fortaleza: %1$s (a %2$s blocos)
 udaw.fortress.raising=Erguendo a fortaleza à sua frente. Leva alguns segundos...
 udaw.fortress.raised=A fortaleza está de pé.
 udaw.fortress.failed=Não foi possível erguer a fortaleza aqui.
+
+## ===== O veterano =====
+entity.udaw:veteran.name=O Veterano
+udaw.veteran.none=Não há nenhum veterano por perto. Use o comando sem nada depois para colocá-lo.
+udaw.veteran.wake=§7O veterano se levanta.
+udaw.veteran.crashed=§eEle bateu no pilar! Está atordoado.
+udaw.veteran.cut=§eO fio se rompeu contra o pilar.
+udaw.veteran.broken=§eEle ficou sem guarda!
+udaw.veteran.order=§cEle ergue o estandarte pela última vez.
+udaw.veteran.spent=§eEle não tem mais forças. Agora!
+udaw.veteran.kneel1=§7Ele cai de joelhos...
+udaw.veteran.kneel2=§7Ele cai de novo...
+udaw.veteran.rise1=§c...e se levanta. Saca outra espada.
+udaw.veteran.rise2=§c...e mesmo assim se levanta. Empunha o estandarte.
+udaw.veteran.end=§aDesta vez ele não se levanta.
+udaw.veteran.sealed=§aO veterano enfim descansa. O vórtice se fecha.
+udaw.veteran.defeated=§aO veterano enfim descansa.
 udaw.fortress.glow_on=O brilho do vórtice agora aparece a qualquer hora.
 udaw.fortress.glow_off=O brilho do vórtice volta a aparecer só em noites limpas.
 

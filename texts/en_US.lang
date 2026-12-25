@@ -509,6 +509,23 @@ udaw.fortress.where=Fortress: %1$s (%2$s blocks away)
 udaw.fortress.raising=Raising the fortress in front of you. It takes a few seconds...
 udaw.fortress.raised=The fortress is up.
 udaw.fortress.failed=The fortress could not be raised here.
+
+## ===== The veteran =====
+entity.udaw:veteran.name=The Veteran
+udaw.veteran.none=There is no veteran nearby. Use the command with no word after it to place one.
+udaw.veteran.wake=§7The veteran rises to his feet.
+udaw.veteran.crashed=§eHe hit the pillar! He is stunned.
+udaw.veteran.cut=§eThe thread snapped against the pillar.
+udaw.veteran.broken=§eHis guard is broken!
+udaw.veteran.order=§cHe raises the banner one last time.
+udaw.veteran.spent=§eHe has nothing left. Now!
+udaw.veteran.kneel1=§7He falls to his knees...
+udaw.veteran.kneel2=§7He falls again...
+udaw.veteran.rise1=§c...and stands up. He draws a second blade.
+udaw.veteran.rise2=§c...and still gets up. He takes the banner.
+udaw.veteran.end=§aThis time he does not get up.
+udaw.veteran.sealed=§aThe veteran rests at last. The vortex closes.
+udaw.veteran.defeated=§aThe veteran rests at last.
 udaw.fortress.glow_on=The vortex glow is now always visible.
 udaw.fortress.glow_off=The vortex glow is back to clear nights only.
 
