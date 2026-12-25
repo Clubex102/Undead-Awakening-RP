@@ -1,0 +1,70 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:veteran",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/veteran"
+      },
+      "geometry": {
+        "default": "geometry.udaw_veteran"
+      },
+      "animations": {
+        "moves": "controller.animation.udaw_veteran",
+        "magic": "controller.animation.udaw_veteran.magic",
+        "tajo": "animation.udaw_veteran.tajo",
+        "uno": "animation.udaw_veteran.uno",
+        "estocada": "animation.udaw_veteran.estocada",
+        "siega": "animation.udaw_veteran.siega",
+        "rompe": "animation.udaw_veteran.rompe",
+        "empujon": "animation.udaw_veteran.empujon",
+        "guardia": "animation.udaw_veteran.guardia",
+        "carga": "animation.udaw_veteran.carga",
+        "tijera": "animation.udaw_veteran.tijera",
+        "compas": "animation.udaw_veteran.compas",
+        "luna": "animation.udaw_veteran.luna",
+        "rasante": "animation.udaw_veteran.rasante",
+        "falsa": "animation.udaw_veteran.falsa",
+        "tiron": "animation.udaw_veteran.tiron",
+        "relevo": "animation.udaw_veteran.relevo",
+        "piedras": "animation.udaw_veteran.piedras",
+        "lanzada": "animation.udaw_veteran.lanzada",
+        "molinete": "animation.udaw_veteran.molinete",
+        "barrido": "animation.udaw_veteran.barrido",
+        "vuelo": "animation.udaw_veteran.vuelo",
+        "bandera": "animation.udaw_veteran.bandera",
+        "ecos": "animation.udaw_veteran.ecos",
+        "marcha": "animation.udaw_veteran.marcha",
+        "orden": "animation.udaw_veteran.orden",
+        "orden_lanza": "animation.udaw_veteran.orden_lanza",
+        "orden_barre": "animation.udaw_veteran.orden_barre",
+        "orden_maza": "animation.udaw_veteran.orden_maza",
+        "de_rodillas": "animation.udaw_veteran.de_rodillas",
+        "levantarse": "animation.udaw_veteran.levantarse",
+        "sin_guardia": "animation.udaw_veteran.sin_guardia",
+        "guardia1": "animation.udaw_veteran.guardia1",
+        "guardia2": "animation.udaw_veteran.guardia2",
+        "guardia3": "animation.udaw_veteran.guardia3",
+        "walk": "animation.udaw_veteran.walk"
+      },
+      "particle_effects": {
+        "motes": "udaw:veteran_motes",
+        "haze": "udaw:veteran_haze",
+        "eyes": "udaw:veteran_eyes",
+        "edge": "udaw:veteran_edge"
+      },
+      "scripts": {
+        "animate": [
+          "moves",
+          "magic"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.udaw_veteran"
+      ]
+    }
+  }
+}

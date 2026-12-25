@@ -1,0 +1,79 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.udaw_veteran": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "blade": "query.property('udaw:phase') < 3"
+    },
+    {
+     "blade2": "query.property('udaw:phase') == 2"
+    },
+    {
+     "hip": "query.property('udaw:phase') == 3"
+    },
+    {
+     "hip2": "query.property('udaw:phase') != 2"
+    },
+    {
+     "flag": "query.property('udaw:phase') < 3"
+    },
+    {
+     "pole": "query.property('udaw:phase') == 3 && query.property('udaw:armed')"
+    }
+   ]
+  },
+  "controller.render.udaw_veteran_fx": {
+   "arrays": {
+    "geometries": {
+     "Array.shapes": [
+      "Geometry.line",
+      "Geometry.fan120",
+      "Geometry.fan180",
+      "Geometry.donut",
+      "Geometry.disc",
+      "Geometry.wave",
+      "Geometry.moon",
+      "Geometry.slash",
+      "Geometry.rocks",
+      "Geometry.flag",
+      "Geometry.echo0",
+      "Geometry.echo1"
+     ]
+    },
+    "textures": {
+     "Array.tints": [
+      "Texture.t0",
+      "Texture.t1",
+      "Texture.t2",
+      "Texture.t3",
+      "Texture.t4",
+      "Texture.t5"
+     ]
+    }
+   },
+   "geometry": "Array.shapes[query.property('udaw:shape')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.tints[query.property('udaw:tint')]"
+   ],
+   "ignore_lighting": true
+  }
+ }
+}

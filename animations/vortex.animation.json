@@ -1,0 +1,119 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.udaw_vortex.spin": {
+      "loop": true,
+      "bones": {
+        "disc_0": {
+          "rotation": [
+            0,
+            "query.life_time * 150",
+            0
+          ]
+        },
+        "disc_1": {
+          "rotation": [
+            0,
+            "query.life_time * 137",
+            0
+          ]
+        },
+        "disc_2": {
+          "rotation": [
+            0,
+            "query.life_time * 124",
+            0
+          ]
+        },
+        "disc_3": {
+          "rotation": [
+            0,
+            "query.life_time * 111",
+            0
+          ]
+        },
+        "disc_4": {
+          "rotation": [
+            0,
+            "query.life_time * 98",
+            0
+          ]
+        },
+        "disc_5": {
+          "rotation": [
+            0,
+            "query.life_time * 85",
+            0
+          ]
+        },
+        "disc_6": {
+          "rotation": [
+            0,
+            "query.life_time * 72",
+            0
+          ]
+        },
+        "disc_7": {
+          "rotation": [
+            0,
+            "query.life_time * 59",
+            0
+          ]
+        },
+        "shell_0": {
+          "rotation": [
+            0,
+            "query.life_time * 110",
+            0
+          ]
+        },
+        "shell_1": {
+          "rotation": [
+            0,
+            "query.life_time * 85",
+            0
+          ]
+        },
+        "shell_2": {
+          "rotation": [
+            0,
+            "query.life_time * 60",
+            0
+          ]
+        },
+        "stones_0": {
+          "rotation": [
+            0,
+            "query.life_time * 14",
+            0
+          ],
+          "position": [
+            0,
+            "math.sin(query.life_time * 40) * 10",
+            0
+          ]
+        },
+        "stones_1": {
+          "rotation": [
+            0,
+            "query.life_time * -9",
+            0
+          ],
+          "position": [
+            0,
+            "math.sin(query.life_time * 31) * 10",
+            0
+          ]
+        },
+        "eye": {
+          "rotation": [
+            "query.life_time * 23",
+            "query.life_time * 37",
+            0
+          ],
+          "scale": "1 + math.sin(query.life_time * 110) * 0.06"
+        }
+      }
+    }
+  }
+}

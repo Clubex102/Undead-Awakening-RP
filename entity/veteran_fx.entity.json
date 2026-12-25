@@ -1,0 +1,76 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "udaw:veteran_fx",
+   "materials": {
+    "default": "entity_alphablend"
+   },
+   "textures": {
+    "default": "textures/entity/veteran_fx_w",
+    "t0": "textures/entity/veteran_fx_w",
+    "t1": "textures/entity/veteran_fx_g",
+    "t2": "textures/entity/veteran_fx_a",
+    "t3": "textures/entity/veteran_fx_solid",
+    "t4": "textures/entity/veteran_echo0",
+    "t5": "textures/entity/veteran_echo1"
+   },
+   "geometry": {
+    "default": "geometry.udaw_veteran_fx_line",
+    "line": "geometry.udaw_veteran_fx_line",
+    "fan120": "geometry.udaw_veteran_fx_fan120",
+    "fan180": "geometry.udaw_veteran_fx_fan180",
+    "donut": "geometry.udaw_veteran_fx_donut",
+    "disc": "geometry.udaw_veteran_fx_disc",
+    "wave": "geometry.udaw_veteran_fx_wave",
+    "moon": "geometry.udaw_veteran_fx_moon",
+    "slash": "geometry.udaw_veteran_fx_slash",
+    "rocks": "geometry.udaw_veteran_fx_rocks",
+    "flag": "geometry.udaw_veteran_fx_flag",
+    "echo0": "geometry.fallen_swordman",
+    "echo1": "geometry.fallen_pikeman"
+   },
+   "animations": {
+    "line": "animation.udaw_veteran_fx.line",
+    "round": "animation.udaw_veteran_fx.round",
+    "wave": "animation.udaw_veteran_fx.wave",
+    "moon": "animation.udaw_veteran_fx.moon",
+    "slash": "animation.udaw_veteran_fx.slash",
+    "rocks": "animation.udaw_veteran_fx.rocks",
+    "flag": "animation.udaw_veteran_fx.flag",
+    "echo": "animation.udaw_veteran_fx.echo"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "line": "query.property('udaw:shape') == 0"
+     },
+     {
+      "round": "query.property('udaw:shape') == 1 || query.property('udaw:shape') == 2 || query.property('udaw:shape') == 3 || query.property('udaw:shape') == 4"
+     },
+     {
+      "wave": "query.property('udaw:shape') == 5"
+     },
+     {
+      "moon": "query.property('udaw:shape') == 6"
+     },
+     {
+      "slash": "query.property('udaw:shape') == 7"
+     },
+     {
+      "rocks": "query.property('udaw:shape') == 8"
+     },
+     {
+      "flag": "query.property('udaw:shape') == 9"
+     },
+     {
+      "echo": "query.property('udaw:shape') == 10 || query.property('udaw:shape') == 11"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.udaw_veteran_fx"
+   ]
+  }
+ }
+}

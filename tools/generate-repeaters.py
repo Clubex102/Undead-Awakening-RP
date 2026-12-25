@@ -7,9 +7,11 @@ la recarga son los del arcabuz. No edites a mano los archivos que escribe.
 
 Uso: python3 tools/generate-repeaters.py (y despues generate-repeaters.mjs)
 """
-import json,math,random
+import json,math,random,sys
 from pathlib import Path
 from PIL import Image
+# Modelos y texturas retocados a mano por el equipo: solo se rehacen con --rehacer.
+REMAKE='--rehacer' in sys.argv
 RP=Path(__file__).resolve().parent.parent
 BIND='q.item_slot_to_bone_name(c.item_slot)'
 W=[(74,55,30),(94,70,38),(115,85,50),(126,94,52),(146,108,62)]
@@ -51,6 +53,7 @@ class G:
                 for f in c['uv'].values():f['uv']=[v+shift for v in f['uv']]
             s.bones.append({'name':name,'parent':'root_item','pivot':arquebus[old]['pivot'],'cubes':cubes})
         geo={'format_version':'1.16.0','minecraft:geometry':[{'description':{'identifier':f'geometry.udaw.{n}','texture_width':64,'texture_height':64,'visible_bounds_width':4,'visible_bounds_height':3.5,'visible_bounds_offset':[0,1.25,0]},'bones':s.bones}]}
+        if not REMAKE: return
         (RP/f'models/entity/{n}.geo.json').write_text(json.dumps(geo,indent='\t')+'\n');s.im.save(RP/f'textures/items/{n}.png')
 # ───── Kalthoff sobre el arcabuz
 k=G('arcabuz','texturearquebus',3);c=k.old['root_item']['cubes'];K=k.cube

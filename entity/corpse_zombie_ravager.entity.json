@@ -1,0 +1,31 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "udaw:corpse_zombie_ravager",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/zombie_ravager"
+   },
+   "geometry": {
+    "default": "geometry.zombie_ravager"
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ],
+   "animations": {
+    "collapse": "animation.zombie_ravager.collapse"
+   },
+   "scripts": {
+    "initialize": [
+     "v.side = math.random(0, 1) < 0.5 ? -1 : 1;"
+    ],
+    "animate": [
+     "collapse"
+    ]
+   }
+  }
+ }
+}

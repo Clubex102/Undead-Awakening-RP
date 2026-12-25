@@ -4,6 +4,17 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Ravager zombi
+- Modelo y textura en `tools/zombie_ravager.bbmodel`. `tools/generate-zombie-ravager.mjs` los pasa al juego con otro esqueleto (el lomo se dobla y las patas tienen rodilla) y genera 13 animaciones en las que las pezuñas no patinan.
+- Se levanta del suelo, cojea al andar, galopa al embestir, se queda viendo estrellas al chocar y cae de lado al morir (cada vez hacia un lado).
+- Sonidos del ravager de Minecraft en un tono mas grave, huevo, textos en los 5 idiomas y dibujo del diario.
+
+### El veterano
+- 34 animaciones generadas con `tools/generate-veteran.mjs` a partir de `tools/veteran-poses.json`, y un controlador que las elige con `udaw:move`.
+- `udaw:veteran_fx`: las marcas del suelo, los cortes, las ondas, las medias lunas, las piedras, el estandarte clavado y los ecos. Particula `udaw:veteran_cue` para el destello del arma.
+- Modelo y textura definitivos en `tools/veteran.bbmodel`; `tools/generate-veteran.py` los pasa al juego y le pone los sables de diamante y hierro del addon, en la mano o al cinto segun la fase.
+- Particulas propias: motas verdes, ojos, bruma y filo de las armas, cada vez mas segun la fase, y `udaw:veteran_souls` al cambiar de fase y al caer.
+
 ### Zombis del mar
 - Modelos, texturas y animaciones (`udaw_sea`) de Lastre, Calafate, Mina y Farolero, con sus huevos y el ragdoll de los tres que dejan cuerpo.
 - Particula `lantern_glow` para el farol. El huevo del abordador usa ya su propio icono.

@@ -1,0 +1,413 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.zombie_ravager": {
+   "initial_state": "ready",
+   "states": {
+    "ready": {
+     "animations": [
+      {
+       "idle": "1 - math.clamp(query.modified_move_speed * 2.5, 0, 1)"
+      },
+      {
+       "walk": "math.clamp(query.modified_move_speed * 2.5, 0, 1)"
+      },
+      "look"
+     ],
+     "transitions": [
+      {
+       "gore": "query.property('udaw:move') == 1"
+      },
+      {
+       "windup": "query.property('udaw:move') == 2"
+      },
+      {
+       "charge": "query.property('udaw:move') == 3"
+      },
+      {
+       "skid": "query.property('udaw:move') == 4"
+      },
+      {
+       "stun": "query.property('udaw:move') == 5"
+      },
+      {
+       "stomp": "query.property('udaw:move') == 6"
+      },
+      {
+       "kick": "query.property('udaw:move') == 7"
+      },
+      {
+       "roar": "query.property('udaw:move') == 8"
+      },
+      {
+       "awaken": "query.property('udaw:move') == 9"
+      },
+      {
+       "bite": "query.is_delayed_attacking"
+      }
+     ],
+     "blend_transition": 0.16
+    },
+    "bite": {
+     "animations": [
+      "bite"
+     ],
+     "transitions": [
+      {
+       "gore": "query.property('udaw:move') == 1"
+      },
+      {
+       "windup": "query.property('udaw:move') == 2"
+      },
+      {
+       "charge": "query.property('udaw:move') == 3"
+      },
+      {
+       "skid": "query.property('udaw:move') == 4"
+      },
+      {
+       "stun": "query.property('udaw:move') == 5"
+      },
+      {
+       "stomp": "query.property('udaw:move') == 6"
+      },
+      {
+       "kick": "query.property('udaw:move') == 7"
+      },
+      {
+       "roar": "query.property('udaw:move') == 8"
+      },
+      {
+       "awaken": "query.property('udaw:move') == 9"
+      },
+      {
+       "ready": "!query.is_delayed_attacking || query.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.14
+    },
+    "gore": {
+     "animations": [
+      "gore"
+     ],
+     "transitions": [
+      {
+       "windup": "query.property('udaw:move') == 2"
+      },
+      {
+       "charge": "query.property('udaw:move') == 3"
+      },
+      {
+       "skid": "query.property('udaw:move') == 4"
+      },
+      {
+       "stun": "query.property('udaw:move') == 5"
+      },
+      {
+       "stomp": "query.property('udaw:move') == 6"
+      },
+      {
+       "kick": "query.property('udaw:move') == 7"
+      },
+      {
+       "roar": "query.property('udaw:move') == 8"
+      },
+      {
+       "awaken": "query.property('udaw:move') == 9"
+      },
+      {
+       "ready": "query.property('udaw:move') == 0"
+      }
+     ],
+     "blend_transition": 0.16
+    },
+    "windup": {
+     "animations": [
+      "windup"
+     ],
+     "transitions": [
+      {
+       "gore": "query.property('udaw:move') == 1"
+      },
+      {
+       "charge": "query.property('udaw:move') == 3"
+      },
+      {
+       "skid": "query.property('udaw:move') == 4"
+      },
+      {
+       "stun": "query.property('udaw:move') == 5"
+      },
+      {
+       "stomp": "query.property('udaw:move') == 6"
+      },
+      {
+       "kick": "query.property('udaw:move') == 7"
+      },
+      {
+       "roar": "query.property('udaw:move') == 8"
+      },
+      {
+       "awaken": "query.property('udaw:move') == 9"
+      },
+      {
+       "ready": "query.property('udaw:move') == 0"
+      }
+     ],
+     "blend_transition": 0.16
+    },
+    "charge": {
+     "animations": [
+      "charge"
+     ],
+     "transitions": [
+      {
+       "gore": "query.property('udaw:move') == 1"
+      },
+      {
+       "windup": "query.property('udaw:move') == 2"
+      },
+      {
+       "skid": "query.property('udaw:move') == 4"
+      },
+      {
+       "stun": "query.property('udaw:move') == 5"
+      },
+      {
+       "stomp": "query.property('udaw:move') == 6"
+      },
+      {
+       "kick": "query.property('udaw:move') == 7"
+      },
+      {
+       "roar": "query.property('udaw:move') == 8"
+      },
+      {
+       "awaken": "query.property('udaw:move') == 9"
+      },
+      {
+       "ready": "query.property('udaw:move') == 0"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "skid": {
+     "animations": [
+      "skid"
+     ],
+     "transitions": [
+      {
+       "gore": "query.property('udaw:move') == 1"
+      },
+      {
+       "windup": "query.property('udaw:move') == 2"
+      },
+      {
+       "charge": "query.property('udaw:move') == 3"
+      },
+      {
+       "stun": "query.property('udaw:move') == 5"
+      },
+      {
+       "stomp": "query.property('udaw:move') == 6"
+      },
+      {
+       "kick": "query.property('udaw:move') == 7"
+      },
+      {
+       "roar": "query.property('udaw:move') == 8"
+      },
+      {
+       "awaken": "query.property('udaw:move') == 9"
+      },
+      {
+       "ready": "query.property('udaw:move') == 0"
+      }
+     ],
+     "blend_transition": 0.16
+    },
+    "stun": {
+     "animations": [
+      "stun"
+     ],
+     "transitions": [
+      {
+       "gore": "query.property('udaw:move') == 1"
+      },
+      {
+       "windup": "query.property('udaw:move') == 2"
+      },
+      {
+       "charge": "query.property('udaw:move') == 3"
+      },
+      {
+       "skid": "query.property('udaw:move') == 4"
+      },
+      {
+       "stomp": "query.property('udaw:move') == 6"
+      },
+      {
+       "kick": "query.property('udaw:move') == 7"
+      },
+      {
+       "roar": "query.property('udaw:move') == 8"
+      },
+      {
+       "awaken": "query.property('udaw:move') == 9"
+      },
+      {
+       "ready": "query.property('udaw:move') == 0"
+      }
+     ],
+     "blend_transition": 0.16,
+     "particle_effects": [
+      {
+       "effect": "stars",
+       "locator": "stun"
+      }
+     ]
+    },
+    "stomp": {
+     "animations": [
+      "stomp"
+     ],
+     "transitions": [
+      {
+       "gore": "query.property('udaw:move') == 1"
+      },
+      {
+       "windup": "query.property('udaw:move') == 2"
+      },
+      {
+       "charge": "query.property('udaw:move') == 3"
+      },
+      {
+       "skid": "query.property('udaw:move') == 4"
+      },
+      {
+       "stun": "query.property('udaw:move') == 5"
+      },
+      {
+       "kick": "query.property('udaw:move') == 7"
+      },
+      {
+       "roar": "query.property('udaw:move') == 8"
+      },
+      {
+       "awaken": "query.property('udaw:move') == 9"
+      },
+      {
+       "ready": "query.property('udaw:move') == 0"
+      }
+     ],
+     "blend_transition": 0.16
+    },
+    "kick": {
+     "animations": [
+      "kick"
+     ],
+     "transitions": [
+      {
+       "gore": "query.property('udaw:move') == 1"
+      },
+      {
+       "windup": "query.property('udaw:move') == 2"
+      },
+      {
+       "charge": "query.property('udaw:move') == 3"
+      },
+      {
+       "skid": "query.property('udaw:move') == 4"
+      },
+      {
+       "stun": "query.property('udaw:move') == 5"
+      },
+      {
+       "stomp": "query.property('udaw:move') == 6"
+      },
+      {
+       "roar": "query.property('udaw:move') == 8"
+      },
+      {
+       "awaken": "query.property('udaw:move') == 9"
+      },
+      {
+       "ready": "query.property('udaw:move') == 0"
+      }
+     ],
+     "blend_transition": 0.16
+    },
+    "roar": {
+     "animations": [
+      "roar"
+     ],
+     "transitions": [
+      {
+       "gore": "query.property('udaw:move') == 1"
+      },
+      {
+       "windup": "query.property('udaw:move') == 2"
+      },
+      {
+       "charge": "query.property('udaw:move') == 3"
+      },
+      {
+       "skid": "query.property('udaw:move') == 4"
+      },
+      {
+       "stun": "query.property('udaw:move') == 5"
+      },
+      {
+       "stomp": "query.property('udaw:move') == 6"
+      },
+      {
+       "kick": "query.property('udaw:move') == 7"
+      },
+      {
+       "awaken": "query.property('udaw:move') == 9"
+      },
+      {
+       "ready": "query.property('udaw:move') == 0"
+      }
+     ],
+     "blend_transition": 0.16
+    },
+    "awaken": {
+     "animations": [
+      "awaken"
+     ],
+     "transitions": [
+      {
+       "gore": "query.property('udaw:move') == 1"
+      },
+      {
+       "windup": "query.property('udaw:move') == 2"
+      },
+      {
+       "charge": "query.property('udaw:move') == 3"
+      },
+      {
+       "skid": "query.property('udaw:move') == 4"
+      },
+      {
+       "stun": "query.property('udaw:move') == 5"
+      },
+      {
+       "stomp": "query.property('udaw:move') == 6"
+      },
+      {
+       "kick": "query.property('udaw:move') == 7"
+      },
+      {
+       "roar": "query.property('udaw:move') == 8"
+      },
+      {
+       "ready": "query.property('udaw:move') == 0"
+      }
+     ],
+     "blend_transition": 0.16
+    }
+   }
+  }
+ }
+}

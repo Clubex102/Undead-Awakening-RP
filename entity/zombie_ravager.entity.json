@@ -1,0 +1,47 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "udaw:zombie_ravager",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/zombie_ravager"
+   },
+   "geometry": {
+    "default": "geometry.zombie_ravager"
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ],
+   "spawn_egg": {
+    "texture": "spawn_egg_zombie_ravager"
+   },
+   "animations": {
+    "moves": "controller.animation.zombie_ravager",
+    "idle": "animation.zombie_ravager.idle",
+    "walk": "animation.zombie_ravager.walk",
+    "bite": "animation.zombie_ravager.bite",
+    "gore": "animation.zombie_ravager.gore",
+    "windup": "animation.zombie_ravager.windup",
+    "charge": "animation.zombie_ravager.charge",
+    "skid": "animation.zombie_ravager.skid",
+    "stun": "animation.zombie_ravager.stun",
+    "stomp": "animation.zombie_ravager.stomp",
+    "kick": "animation.zombie_ravager.kick",
+    "roar": "animation.zombie_ravager.roar",
+    "awaken": "animation.zombie_ravager.awaken",
+    "look": "animation.zombie_ravager.look"
+   },
+   "particle_effects": {
+    "stars": "minecraft:stunned_emitter"
+   },
+   "scripts": {
+    "animate": [
+     "moves"
+    ]
+   }
+  }
+ }
+}
