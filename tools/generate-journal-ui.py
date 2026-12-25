@@ -42,6 +42,13 @@ def slot(index, element, x, y, w, h, **extra):
     }}
 
 
+def button_slot(index, element, x, y, w, h, **extra):
+    """Como slot, con el boton dentro de un panel: asi monta el juego los suyos."""
+    out = slot(index, "udaw_button_holder", x, y, w, h)
+    out[f"slot_{index}"]["controls"][0]["content@server_form.udaw_button_holder"]["controls"] = [{f"button@server_form.{element}": extra}]
+    return out
+
+
 def label(color, align="left", **extra):
     return {"type": "label", "text": "#form_button_text", "color": color, "shadow": False, "text_alignment": align,
             "size": ["100%", "default"], "layer": 1, "bindings": [text_bind], **extra}
@@ -53,8 +60,8 @@ def image(texture, **extra):
 
 ui = {
     "namespace": "server_form",
-    # Sin animacion de entrada: al pasar de pagina se abre otro formulario
-    "third_party_server_screen": {"$screen_animations": [], "$background_animations": []},
+    # No tocar third_party_server_screen: sin las animaciones de salida del juego la
+    # pantalla no avisa de que se ha cerrado (screen.exit_end) y no se abre otra pagina.
     "main_screen_content": {"controls": [{"server_form_factory": {"type": "factory", "control_ids": {
         "long_form": "@server_form.udaw_long_form", "custom_form": "@server_form.custom_form"}}}]},
     "udaw_long_form": {"type": "panel", "size": [W, H], "controls": [
@@ -78,6 +85,7 @@ ui = {
         {"gap_2": {"type": "panel", "size": ["100%", 4]}},
         {"text": label(INK)}]},
 
+    "udaw_button_holder": {"type": "panel", "size": ["100%", "100%"]},
     "udaw_button@common.button": {
         "$pressed_button_name": "button.form_button_click", "sound_name": "item.book.page_turn", "sound_volume": 2.0,
         "size": ["100%", "100%"], "bindings": [text_bind, has_text, details]},
@@ -101,7 +109,7 @@ ui = {
 LX, RX, TW = 14, 162, 120
 controls = [{"book": image("book", size=[W, H], layer=1)}]
 for i in range(5):
-    controls.append(slot(TABS + i, "udaw_tab", BOOK - 3, 16 + i * 32, 27, 28))
+    controls.append(button_slot(TABS + i, "udaw_tab", BOOK - 3, 16 + i * 32, 27, 28))
 controls += [
     slot(TITLE, "udaw_title", LX, 10, TW, 22),
     slot(SUBTITLE, "udaw_subtitle", LX, 33, TW, 10),
@@ -112,12 +120,12 @@ controls += [
                     "controls": [{"body@server_form.udaw_body": {"collection_index": BODY}}, {"note@server_form.udaw_note": {"collection_index": NOTE}}]}},
     slot(PAGE_L, "udaw_page_number", LX + 20, 180, 80, 10),
     slot(PAGE_R, "udaw_page_number", RX + 20, 180, 80, 10),
-    slot(PREV, "udaw_arrow", 12, 175, 20, 16, **{"$arrow": "prev"}),
-    slot(NEXT, "udaw_arrow", BOOK - 32, 175, 20, 16, **{"$arrow": "next"}),
+    button_slot(PREV, "udaw_arrow", 12, 175, 20, 16, **{"$arrow": "prev"}),
+    button_slot(NEXT, "udaw_arrow", BOOK - 32, 175, 20, 16, **{"$arrow": "next"}),
 ]
 for i in range(ROWS_LEFT + ROWS_RIGHT):
     left = i < ROWS_LEFT
-    controls.append(slot(FIRST_ROW + i, "udaw_row", LX if left else RX, (46 + i * ROW) if left else (22 + (i - ROWS_LEFT) * ROW), TW, ROW))
+    controls.append(button_slot(FIRST_ROW + i, "udaw_row", LX if left else RX, (46 + i * ROW) if left else (22 + (i - ROWS_LEFT) * ROW), TW, ROW))
 controls.append({"close@server_form.udaw_close": {**TL, "size": [13, 13], "offset": [BOOK - 19, 5], "layer": 8}})
 ui["udaw_journal"] = {"type": "panel", "size": [W, H], "layer": 2, "controls": controls}
 
