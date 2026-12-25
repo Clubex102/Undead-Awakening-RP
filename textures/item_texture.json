@@ -125,7 +125,10 @@
         "spawn_egg_plague_doctor": {
             "textures": "textures/items/plague_doctor_spawn_egg"
         },
-        "manor_key": {
+        "udaw_journal": {
+      "textures": "textures/items/journal"
+    },
+    "manor_key": {
             "textures": "textures/items/manor_key"
         },
         "dog_tag": {

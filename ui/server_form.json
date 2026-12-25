@@ -1,0 +1,1334 @@
+{
+  "namespace": "server_form",
+  "third_party_server_screen": {
+    "$screen_animations": [],
+    "$background_animations": []
+  },
+  "main_screen_content": {
+    "controls": [
+      {
+        "server_form_factory": {
+          "type": "factory",
+          "control_ids": {
+            "long_form": "@server_form.udaw_long_form",
+            "custom_form": "@server_form.custom_form"
+          }
+        }
+      }
+    ]
+  },
+  "udaw_long_form": {
+    "type": "panel",
+    "size": [
+      320,
+      200
+    ],
+    "controls": [
+      {
+        "normal@server_form.long_form": {
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - 'UDAW_JOURNAL') = #title_text)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "journal@server_form.udaw_journal": {
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - 'UDAW_JOURNAL') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "udaw_title": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "text": {
+          "type": "label",
+          "text": "#form_button_text",
+          "color": [
+            0.49,
+            0.18,
+            0.13
+          ],
+          "shadow": false,
+          "text_alignment": "center",
+          "size": [
+            "100%",
+            "default"
+          ],
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "udaw_subtitle": {
+    "type": "label",
+    "text": "#form_button_text",
+    "color": [
+      0.54,
+      0.41,
+      0.27
+    ],
+    "shadow": false,
+    "text_alignment": "center",
+    "size": [
+      "100%",
+      "default"
+    ],
+    "layer": 1,
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      }
+    ]
+  },
+  "udaw_caption": {
+    "type": "label",
+    "text": "#form_button_text",
+    "color": [
+      0.54,
+      0.41,
+      0.27
+    ],
+    "shadow": false,
+    "text_alignment": "center",
+    "size": [
+      "100%",
+      "default"
+    ],
+    "layer": 1,
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      }
+    ]
+  },
+  "udaw_page_number": {
+    "type": "label",
+    "text": "#form_button_text",
+    "color": [
+      0.54,
+      0.41,
+      0.27
+    ],
+    "shadow": false,
+    "text_alignment": "center",
+    "size": [
+      "100%",
+      "default"
+    ],
+    "layer": 1,
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      }
+    ]
+  },
+  "udaw_body": {
+    "type": "label",
+    "text": "#form_button_text",
+    "color": [
+      0.23,
+      0.15,
+      0.09
+    ],
+    "shadow": false,
+    "text_alignment": "left",
+    "size": [
+      "100%",
+      "default"
+    ],
+    "layer": 1,
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      }
+    ]
+  },
+  "udaw_picture": {
+    "type": "image",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "bindings": [
+      {
+        "binding_name": "#form_button_texture",
+        "binding_name_override": "#texture",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      },
+      {
+        "binding_name": "#form_button_texture_file_system",
+        "binding_name_override": "#texture_file_system",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "udaw_note": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#form_button_text = ''))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "gap": {
+          "type": "panel",
+          "size": [
+            "100%",
+            4
+          ]
+        }
+      },
+      {
+        "line": {
+          "type": "image",
+          "texture": "textures/ui/journal/divider",
+          "size": [
+            96,
+            5
+          ]
+        }
+      },
+      {
+        "gap_2": {
+          "type": "panel",
+          "size": [
+            "100%",
+            4
+          ]
+        }
+      },
+      {
+        "text": {
+          "type": "label",
+          "text": "#form_button_text",
+          "color": [
+            0.23,
+            0.15,
+            0.09
+          ],
+          "shadow": false,
+          "text_alignment": "left",
+          "size": [
+            "100%",
+            "default"
+          ],
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "udaw_button@common.button": {
+    "$pressed_button_name": "button.form_button_click",
+    "sound_name": "item.book.page_turn",
+    "sound_volume": 2.0,
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#form_button_text = ''))",
+        "target_property_name": "#visible"
+      },
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ]
+  },
+  "udaw_tab@server_form.udaw_button": {
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_texture_file_system",
+              "binding_name_override": "#texture_file_system",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_texture_file_system",
+              "binding_name_override": "#texture_file_system",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "glow": {
+                "type": "image",
+                "texture": "textures/ui/journal/tab_hover"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_texture_file_system",
+              "binding_name_override": "#texture_file_system",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "udaw_arrow@server_form.udaw_button": {
+    "$arrow|default": "next",
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "texture": "('textures/ui/journal/' + $arrow)"
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "('textures/ui/journal/' + $arrow + '_hover')"
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "texture": "('textures/ui/journal/' + $arrow + '_hover')"
+        }
+      }
+    ]
+  },
+  "udaw_row_text": {
+    "type": "label",
+    "text": "#form_button_text",
+    "color": [
+      0.23,
+      0.15,
+      0.09
+    ],
+    "shadow": false,
+    "text_alignment": "left",
+    "size": [
+      "100% - 6px",
+      10
+    ],
+    "layer": 1,
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      }
+    ],
+    "offset": [
+      3,
+      0
+    ]
+  },
+  "udaw_row@server_form.udaw_button": {
+    "controls": [
+      {
+        "default": {
+          "type": "panel",
+          "controls": [
+            {
+              "text@server_form.udaw_row_text": {}
+            },
+            {
+              "line": {
+                "type": "image",
+                "texture": "textures/ui/journal/row_line",
+                "size": [
+                  "100%",
+                  1
+                ],
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "textures/ui/journal/row_hover",
+          "controls": [
+            {
+              "text@server_form.udaw_row_text": {}
+            }
+          ]
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "texture": "textures/ui/journal/row_hover",
+          "controls": [
+            {
+              "text@server_form.udaw_row_text": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "udaw_close@common.button": {
+    "$pressed_button_name": "button.menu_exit",
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "texture": "textures/ui/journal/close"
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "textures/ui/journal/close_hover"
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "texture": "textures/ui/journal/close_hover"
+        }
+      }
+    ]
+  },
+  "udaw_journal": {
+    "type": "panel",
+    "size": [
+      320,
+      200
+    ],
+    "layer": 2,
+    "controls": [
+      {
+        "book": {
+          "type": "image",
+          "texture": "textures/ui/journal/book",
+          "size": [
+            320,
+            200
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "slot_0": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            27,
+            28
+          ],
+          "offset": [
+            293,
+            16
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_tab": {
+                "collection_index": 0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_1": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            27,
+            28
+          ],
+          "offset": [
+            293,
+            48
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_tab": {
+                "collection_index": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_2": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            27,
+            28
+          ],
+          "offset": [
+            293,
+            80
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_tab": {
+                "collection_index": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_3": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            27,
+            28
+          ],
+          "offset": [
+            293,
+            112
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_tab": {
+                "collection_index": 3
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_4": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            27,
+            28
+          ],
+          "offset": [
+            293,
+            144
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_tab": {
+                "collection_index": 4
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_7": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            22
+          ],
+          "offset": [
+            14,
+            10
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_title": {
+                "collection_index": 7
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_8": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            10
+          ],
+          "offset": [
+            14,
+            33
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_subtitle": {
+                "collection_index": 8
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_9": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            124,
+            104
+          ],
+          "offset": [
+            12,
+            46
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_picture": {
+                "collection_index": 9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_10": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            20
+          ],
+          "offset": [
+            14,
+            154
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_caption": {
+                "collection_index": 10
+              }
+            }
+          ]
+        }
+      },
+      {
+        "right_page": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            "100%c"
+          ],
+          "offset": [
+            162,
+            21
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "body@server_form.udaw_body": {
+                "collection_index": 11
+              }
+            },
+            {
+              "note@server_form.udaw_note": {
+                "collection_index": 12
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_13": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            80,
+            10
+          ],
+          "offset": [
+            34,
+            180
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_page_number": {
+                "collection_index": 13
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_14": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            80,
+            10
+          ],
+          "offset": [
+            182,
+            180
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_page_number": {
+                "collection_index": 14
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_5": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            20,
+            16
+          ],
+          "offset": [
+            12,
+            175
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_arrow": {
+                "collection_index": 5,
+                "$arrow": "prev"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_6": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            20,
+            16
+          ],
+          "offset": [
+            264,
+            175
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_arrow": {
+                "collection_index": 6,
+                "$arrow": "next"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_15": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            14,
+            46
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 15
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_16": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            14,
+            62
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 16
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_17": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            14,
+            78
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 17
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_18": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            14,
+            94
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 18
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_19": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            14,
+            110
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 19
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_20": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            14,
+            126
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 20
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_21": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            14,
+            142
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 21
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_22": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            14,
+            158
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 22
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_23": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            162,
+            22
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 23
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_24": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            162,
+            38
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 24
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_25": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            162,
+            54
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 25
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_26": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            162,
+            70
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 26
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_27": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            162,
+            86
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 27
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_28": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            162,
+            102
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 28
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_29": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            162,
+            118
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 29
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_30": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            162,
+            134
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 30
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_31": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            162,
+            150
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_row": {
+                "collection_index": 31
+              }
+            }
+          ]
+        }
+      },
+      {
+        "close@server_form.udaw_close": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            13,
+            13
+          ],
+          "offset": [
+            277,
+            5
+          ],
+          "layer": 8
+        }
+      }
+    ]
+  }
+}
