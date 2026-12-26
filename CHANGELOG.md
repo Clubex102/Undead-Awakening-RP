@@ -4,6 +4,10 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Musica del Mariscal y creditos en el diario
+- `sounds/white_limestone.ogg` (`udaw.white_limestone`), de BOBJT.
+- Pestaña de creditos en el diario, con retratos a tinta de color hechos desde los modelos del equipo (de Pingu) y el caracol. Textos en los 5 idiomas.
+
 ### Ravager zombi
 - Modelo y textura en `tools/zombie_ravager.bbmodel`. `tools/generate-zombie-ravager.mjs` los pasa al juego con otro esqueleto (el lomo se dobla y las patas tienen rodilla) y genera 13 animaciones en las que las pezuñas no patinan.
 - Se levanta del suelo, cojea al andar, galopa al embestir, se queda viendo estrellas al chocar y cae de lado al morir (cada vez hacia un lado).

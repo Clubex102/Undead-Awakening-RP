@@ -547,7 +547,7 @@
           ],
           "offset": [
             293,
-            16
+            13
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -577,7 +577,7 @@
           ],
           "offset": [
             293,
-            48
+            42
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -607,7 +607,7 @@
           ],
           "offset": [
             293,
-            80
+            71
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -637,7 +637,7 @@
           ],
           "offset": [
             293,
-            112
+            100
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -667,7 +667,7 @@
           ],
           "offset": [
             293,
-            144
+            129
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -686,7 +686,37 @@
         }
       },
       {
-        "slot_7": {
+        "slot_5": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            27,
+            28
+          ],
+          "offset": [
+            293,
+            158
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_button_holder": {
+                "collection_index": 5,
+                "controls": [
+                  {
+                    "button@server_form.udaw_tab": {}
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_8": {
           "type": "stack_panel",
           "orientation": "vertical",
           "anchor_from": "top_left",
@@ -704,14 +734,14 @@
           "controls": [
             {
               "content@server_form.udaw_title": {
-                "collection_index": 7
+                "collection_index": 8
               }
             }
           ]
         }
       },
       {
-        "slot_8": {
+        "slot_9": {
           "type": "stack_panel",
           "orientation": "vertical",
           "anchor_from": "top_left",
@@ -729,14 +759,14 @@
           "controls": [
             {
               "content@server_form.udaw_subtitle": {
-                "collection_index": 8
+                "collection_index": 9
               }
             }
           ]
         }
       },
       {
-        "slot_9": {
+        "slot_10": {
           "type": "stack_panel",
           "orientation": "vertical",
           "anchor_from": "top_left",
@@ -754,14 +784,14 @@
           "controls": [
             {
               "content@server_form.udaw_picture": {
-                "collection_index": 9
+                "collection_index": 10
               }
             }
           ]
         }
       },
       {
-        "slot_10": {
+        "slot_11": {
           "type": "stack_panel",
           "orientation": "vertical",
           "anchor_from": "top_left",
@@ -779,7 +809,7 @@
           "controls": [
             {
               "content@server_form.udaw_caption": {
-                "collection_index": 10
+                "collection_index": 11
               }
             }
           ]
@@ -804,36 +834,11 @@
           "controls": [
             {
               "body@server_form.udaw_body": {
-                "collection_index": 11
+                "collection_index": 12
               }
             },
             {
               "note@server_form.udaw_note": {
-                "collection_index": 12
-              }
-            }
-          ]
-        }
-      },
-      {
-        "slot_13": {
-          "type": "stack_panel",
-          "orientation": "vertical",
-          "anchor_from": "top_left",
-          "anchor_to": "top_left",
-          "size": [
-            80,
-            10
-          ],
-          "offset": [
-            34,
-            180
-          ],
-          "layer": 4,
-          "collection_name": "form_buttons",
-          "controls": [
-            {
-              "content@server_form.udaw_page_number": {
                 "collection_index": 13
               }
             }
@@ -851,7 +856,7 @@
             10
           ],
           "offset": [
-            182,
+            34,
             180
           ],
           "layer": 4,
@@ -866,7 +871,32 @@
         }
       },
       {
-        "slot_5": {
+        "slot_15": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            80,
+            10
+          ],
+          "offset": [
+            182,
+            180
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_page_number": {
+                "collection_index": 15
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_6": {
           "type": "stack_panel",
           "orientation": "vertical",
           "anchor_from": "top_left",
@@ -884,7 +914,7 @@
           "controls": [
             {
               "content@server_form.udaw_button_holder": {
-                "collection_index": 5,
+                "collection_index": 6,
                 "controls": [
                   {
                     "button@server_form.udaw_arrow": {
@@ -898,7 +928,7 @@
         }
       },
       {
-        "slot_6": {
+        "slot_7": {
           "type": "stack_panel",
           "orientation": "vertical",
           "anchor_from": "top_left",
@@ -916,42 +946,12 @@
           "controls": [
             {
               "content@server_form.udaw_button_holder": {
-                "collection_index": 6,
+                "collection_index": 7,
                 "controls": [
                   {
                     "button@server_form.udaw_arrow": {
                       "$arrow": "next"
                     }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      {
-        "slot_15": {
-          "type": "stack_panel",
-          "orientation": "vertical",
-          "anchor_from": "top_left",
-          "anchor_to": "top_left",
-          "size": [
-            120,
-            16
-          ],
-          "offset": [
-            14,
-            46
-          ],
-          "layer": 4,
-          "collection_name": "form_buttons",
-          "controls": [
-            {
-              "content@server_form.udaw_button_holder": {
-                "collection_index": 15,
-                "controls": [
-                  {
-                    "button@server_form.udaw_row": {}
                   }
                 ]
               }
@@ -971,7 +971,7 @@
           ],
           "offset": [
             14,
-            62
+            46
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1001,7 +1001,7 @@
           ],
           "offset": [
             14,
-            78
+            62
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1031,7 +1031,7 @@
           ],
           "offset": [
             14,
-            94
+            78
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1061,7 +1061,7 @@
           ],
           "offset": [
             14,
-            110
+            94
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1091,7 +1091,7 @@
           ],
           "offset": [
             14,
-            126
+            110
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1121,7 +1121,7 @@
           ],
           "offset": [
             14,
-            142
+            126
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1151,7 +1151,7 @@
           ],
           "offset": [
             14,
-            158
+            142
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1180,8 +1180,8 @@
             16
           ],
           "offset": [
-            162,
-            22
+            14,
+            158
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1211,7 +1211,7 @@
           ],
           "offset": [
             162,
-            38
+            22
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1241,7 +1241,7 @@
           ],
           "offset": [
             162,
-            54
+            38
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1271,7 +1271,7 @@
           ],
           "offset": [
             162,
-            70
+            54
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1301,7 +1301,7 @@
           ],
           "offset": [
             162,
-            86
+            70
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1331,7 +1331,7 @@
           ],
           "offset": [
             162,
-            102
+            86
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1361,7 +1361,7 @@
           ],
           "offset": [
             162,
-            118
+            102
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1391,7 +1391,7 @@
           ],
           "offset": [
             162,
-            134
+            118
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1421,7 +1421,7 @@
           ],
           "offset": [
             162,
-            150
+            134
           ],
           "layer": 4,
           "collection_name": "form_buttons",
@@ -1429,6 +1429,36 @@
             {
               "content@server_form.udaw_button_holder": {
                 "collection_index": 31,
+                "controls": [
+                  {
+                    "button@server_form.udaw_row": {}
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot_32": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            120,
+            16
+          ],
+          "offset": [
+            162,
+            150
+          ],
+          "layer": 4,
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "content@server_form.udaw_button_holder": {
+                "collection_index": 32,
                 "controls": [
                   {
                     "button@server_form.udaw_row": {}
