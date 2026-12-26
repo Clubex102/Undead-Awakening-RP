@@ -9,11 +9,12 @@ Todas las versiones relevantes de Undead Awakening.
 - Se levanta del suelo, cojea al andar, galopa al embestir, se queda viendo estrellas al chocar y cae de lado al morir (cada vez hacia un lado).
 - Sonidos del ravager de Minecraft en un tono mas grave, huevo, textos en los 5 idiomas y dibujo del diario.
 
-### El veterano
-- 34 animaciones generadas con `tools/generate-veteran.mjs` a partir de `tools/veteran-poses.json`, y un controlador que las elige con `udaw:move`.
-- `udaw:veteran_fx`: las marcas del suelo, los cortes, las ondas, las medias lunas, las piedras, el estandarte clavado y los ecos. Particula `udaw:veteran_cue` para el destello del arma.
-- Modelo y textura definitivos en `tools/veteran.bbmodel`; `tools/generate-veteran.py` los pasa al juego y le pone los sables de diamante y hierro del addon, en la mano o al cinto segun la fase.
-- Particulas propias: motas verdes, ojos, bruma y filo de las armas, cada vez mas segun la fase, y `udaw:veteran_souls` al cambiar de fase y al caer.
+### El Mariscal
+- 36 animaciones generadas con `tools/generate-marshal.mjs` a partir de `tools/marshal-poses.json`, y un controlador que las elige con `udaw:move`.
+- Modelo y textura en `tools/marshal.bbmodel` (la misma malla del veterano con otra piel: saqueador canoso, casco, peto y casaca carmesi). `tools/generate-marshal.py` los pasa al juego y le pone el sable, el escudo, la pistola y el estandarte, en la mano o al cinto segun la fase.
+- `udaw:marshal_fx`: marcas del suelo, cortes, ondas, balas, granadas, polvora ardiendo, el estandarte clavado y sus soldados. Particula `udaw:marshal_cue` para el destello del arma.
+- Particulas propias sin magia: humo, mecha de la pistola y pavesas del estandarte. `udaw:undead_souls` queda para el ravager zombi.
+- Voz y golpes con sonidos de saqueador; textos en los 5 idiomas.
 
 ### Zombis del mar
 - Modelos, texturas y animaciones (`udaw_sea`) de Lastre, Calafate, Mina y Farolero, con sus huevos y el ragdoll de los tres que dejan cuerpo.

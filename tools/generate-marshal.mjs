@@ -1,22 +1,22 @@
 /**
- * Animaciones y controlador del veteran (udaw:veteran), a partir de veteran-poses.json.
+ * Animaciones y controlador del marshal (udaw:marshal), a partir de marshal-poses.json.
  *
- *   node tools/generate-veteran.mjs
+ *   node tools/generate-marshal.mjs
  *
  * Cada movimiento es una lista de posturas: angulos por hueso, `lift` (bloques que sube el
  * cuerpo), `turn` (giro completo, en grados) y como se llega (`ease`). Lo que no se nombra
  * toma la postura de `rest`. El orden de MOVES es el de la propiedad udaw:move, y tiene que
- * ser el mismo que en scripts/entities/veteran.js.
+ * ser el mismo que en scripts/entities/marshal.js.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { thin } from "./bone-math.mjs";
 
 const ROOT = new URL("..", import.meta.url);
-const { rest, moves } = JSON.parse(readFileSync(new URL("tools/veteran-poses.json", ROOT), "utf8"));
+const { rest, moves } = JSON.parse(readFileSync(new URL("tools/marshal-poses.json", ROOT), "utf8"));
 const MOVES = ["tajo", "uno", "estocada", "siega", "rompe", "empujon", "guardia", "carga",
-  "tijera", "compas", "luna", "rasante", "falsa", "tiron", "relevo", "piedras",
-  "lanzada", "molinete", "barrido", "vuelo", "bandera", "ecos", "marcha", "orden",
-  "orden_lanza", "orden_barre", "orden_maza", "de_rodillas", "levantarse", "sin_guardia"];
+  "remate", "compas", "disparo", "descarga", "reguero", "falsa", "granada", "humo",
+  "lanzada", "molinete", "barrido", "vuelo", "bandera", "peloton", "marcha", "orden",
+  "orden_lanza", "orden_barre", "orden_maza", "de_rodillas", "levantarse", "sin_guardia", "espera", "saludo"];
 const EASE = { smooth: (u) => u * u * (3 - 2 * u), in: (u) => u ** 3, out: (u) => 1 - (1 - u) ** 3, line: (u) => u };
 const round = (v) => Math.round(v * 100) / 100;
 
@@ -30,6 +30,8 @@ function sample(keys, t) {
   for (const bone in rest) out[bone] = rest[bone].map((v, k) => mix(a.pose[bone]?.[k] ?? v, b.pose[bone]?.[k] ?? v));
   // Las piernas cuelgan del cuerpo: al inclinarse, siguen plantadas
   for (const leg of ["rightLeg", "leftLeg"]) out[leg][0] -= out.body[0];
+  // El escudo y la pistola siguen derechos aunque el brazo suba o baje
+  for (const held of ["shield", "gun"]) out[held][0] -= out.leftArm[0] + out.body[0] * 0.6;
   return { bones: out, root: { turn: mix(a.turn ?? 0, b.turn ?? 0), lift: mix(a.lift ?? 0, b.lift ?? 0) * 16 } };
 }
 
@@ -50,10 +52,10 @@ for (const [name, { keys, loop }] of Object.entries(moves)) {
   if (poses.some((p) => p.root.turn)) root.rotation = track(poses.map((p, i) => ({ t: times[i], v: [0, p.root.turn, 0] })));
   if (poses.some((p) => p.root.lift)) root.position = track(poses.map((p, i) => ({ t: times[i], v: [0, p.root.lift, 0] })));
   if (Object.keys(root).length) bones.root = root;
-  animations[`animation.udaw_veteran.${name}`] = { loop: loop ? true : "hold_on_last_frame", animation_length: end, bones };
+  animations[`animation.udaw_marshal.${name}`] = { loop: loop ? true : "hold_on_last_frame", animation_length: end, bones };
 }
 const swing = (s) => [`${s}math.cos(query.modified_distance_moved * 40) * 34 * math.min(1, query.modified_move_speed * 1.6)`, 0, 0];
-animations["animation.udaw_veteran.walk"] = {
+animations["animation.udaw_marshal.walk"] = {
   loop: true,
   bones: {
     rightLeg: { rotation: swing("") }, leftLeg: { rotation: swing("-") },
@@ -62,7 +64,7 @@ animations["animation.udaw_veteran.walk"] = {
   }
 };
 const lines = Object.entries(animations).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
-writeFileSync(new URL("animations/veteran.animation.json", ROOT), `{\n  "format_version": "1.8.0",\n  "animations": {\n${lines.join(",\n")}\n  }\n}\n`);
+writeFileSync(new URL("animations/marshal.animation.json", ROOT), `{\n  "format_version": "1.8.0",\n  "animations": {\n${lines.join(",\n")}\n  }\n}\n`);
 
 const move = "query.property('udaw:move')";
 const states = {
@@ -73,42 +75,36 @@ const states = {
   }
 };
 MOVES.forEach((name, i) => { states[name] = { animations: [name], transitions: [{ ready: `${move} != ${i + 1}` }], blend_transition: 0.12 }; });
-// Las particulas: dormido casi nada; en cada fase, un poco mas
-const EYES = [["eyes", "eye1"], ["eyes", "eye2"]], MOTES = [["motes", "feet"]], HAZE = [["haze", "chest"]];
-const auras = {
-  asleep: [`${move} == 28`, MOTES],
-  one: ["query.property('udaw:phase') == 1", [...MOTES, ...EYES]],
-  two: ["query.property('udaw:phase') == 2", [...MOTES, ...EYES, ...HAZE, ["edge", "edge1"], ["edge", "edge2"]]],
-  three: ["query.property('udaw:phase') == 3", [...MOTES, ...EYES, ...HAZE, ["haze", "banner"], ["edge", "banner"]]]
-};
-const magic = {};
+// Sin magia: la mecha de la pistola humea en la fase 2 y el estandarte suelta pavesas en la 3
+const phase = (p) => `query.property('udaw:phase') == ${p}`;
+const auras = { one: [phase(1), []], two: [phase(2), [["fuse", "muzzle"]]], three: [phase(3), [["embers", "banner"]]] };
+const trail = {};
 for (const [name, [, effects]] of Object.entries(auras)) {
-  magic[name] = {
-    particle_effects: effects.map(([effect, locator]) => ({ effect, locator })),
-    transitions: Object.entries(auras).filter(([other]) => other !== name)
-      .map(([other, [when]]) => ({ [other]: other === "asleep" ? when : `${when} && ${move} != 28` }))
+  trail[name] = {
+    ...(effects.length ? { particle_effects: effects.map(([effect, locator]) => ({ effect, locator })) } : {}),
+    transitions: Object.entries(auras).filter(([other]) => other !== name).map(([other, [when]]) => ({ [other]: when }))
   };
 }
-writeFileSync(new URL("animation_controllers/veteran.controller.json", ROOT), JSON.stringify({
+writeFileSync(new URL("animation_controllers/marshal.controller.json", ROOT), JSON.stringify({
   format_version: "1.10.0", animation_controllers: {
-    "controller.animation.udaw_veteran": { initial_state: "ready", states },
-    "controller.animation.udaw_veteran.magic": { initial_state: "asleep", states: magic }
+    "controller.animation.udaw_marshal": { initial_state: "ready", states },
+    "controller.animation.udaw_marshal.trail": { initial_state: "one", states: trail }
   }
 }, null, 2) + "\n");
 
 const names = [...MOVES, "guardia1", "guardia2", "guardia3", "walk"];
-writeFileSync(new URL("entity/veteran.entity.json", ROOT), JSON.stringify({
+writeFileSync(new URL("entity/marshal.entity.json", ROOT), JSON.stringify({
   format_version: "1.10.0",
   "minecraft:client_entity": {
     description: {
-      identifier: "udaw:veteran",
+      identifier: "udaw:marshal",
       materials: { default: "entity_alphatest" },
-      textures: { default: "textures/entity/veteran" },
-      geometry: { default: "geometry.udaw_veteran" },
-      animations: { moves: "controller.animation.udaw_veteran", magic: "controller.animation.udaw_veteran.magic", ...Object.fromEntries(names.map((n) => [n, `animation.udaw_veteran.${n}`])) },
-      particle_effects: Object.fromEntries(["motes", "haze", "eyes", "edge"].map((n) => [n, `udaw:veteran_${n}`])),
-      scripts: { animate: ["moves", "magic"] },
-      render_controllers: ["controller.render.udaw_veteran"]
+      textures: { default: "textures/entity/marshal" },
+      geometry: { default: "geometry.udaw_marshal" },
+      animations: { moves: "controller.animation.udaw_marshal", trail: "controller.animation.udaw_marshal.trail", ...Object.fromEntries(names.map((n) => [n, `animation.udaw_marshal.${n}`])) },
+      particle_effects: Object.fromEntries(["fuse", "embers"].map((n) => [n, `udaw:marshal_${n}`])),
+      scripts: { animate: ["moves", "trail"] },
+      render_controllers: ["controller.render.udaw_marshal"]
     }
   }
 }, null, 2) + "\n");

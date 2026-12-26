@@ -1,7 +1,7 @@
 {
  "format_version": "1.8.0",
  "render_controllers": {
-  "controller.render.udaw_veteran": {
+  "controller.render.udaw_marshal": {
    "geometry": "Geometry.default",
    "materials": [
     {
@@ -19,13 +19,16 @@
      "blade": "query.property('udaw:phase') < 3"
     },
     {
-     "blade2": "query.property('udaw:phase') == 2"
+     "shield": "query.property('udaw:phase') == 1"
+    },
+    {
+     "gun": "query.property('udaw:phase') == 2 && query.property('udaw:armed')"
     },
     {
      "hip": "query.property('udaw:phase') == 3"
     },
     {
-     "hip2": "query.property('udaw:phase') != 2"
+     "hip2": "query.property('udaw:phase') == 1"
     },
     {
      "flag": "query.property('udaw:phase') < 3"
@@ -35,7 +38,7 @@
     }
    ]
   },
-  "controller.render.udaw_veteran_fx": {
+  "controller.render.udaw_marshal_fx": {
    "arrays": {
     "geometries": {
      "Array.shapes": [
@@ -45,12 +48,12 @@
       "Geometry.donut",
       "Geometry.disc",
       "Geometry.wave",
-      "Geometry.moon",
+      "Geometry.blaze",
       "Geometry.slash",
-      "Geometry.rocks",
+      "Geometry.ball",
       "Geometry.flag",
-      "Geometry.echo0",
-      "Geometry.echo1"
+      "Geometry.soldier",
+      "Geometry.grenade"
      ]
     },
     "textures": {
@@ -74,6 +77,45 @@
     "Array.tints[query.property('udaw:tint')]"
    ],
    "ignore_lighting": true
+  },
+  "controller.render.udaw_marshal_fx.solid": {
+   "arrays": {
+    "geometries": {
+     "Array.shapes": [
+      "Geometry.line",
+      "Geometry.fan120",
+      "Geometry.fan180",
+      "Geometry.donut",
+      "Geometry.disc",
+      "Geometry.wave",
+      "Geometry.blaze",
+      "Geometry.slash",
+      "Geometry.ball",
+      "Geometry.flag",
+      "Geometry.soldier",
+      "Geometry.grenade"
+     ]
+    },
+    "textures": {
+     "Array.tints": [
+      "Texture.t0",
+      "Texture.t1",
+      "Texture.t2",
+      "Texture.t3",
+      "Texture.t4",
+      "Texture.t5"
+     ]
+    }
+   },
+   "geometry": "Array.shapes[query.property('udaw:shape')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.tints[query.property('udaw:tint')]"
+   ]
   }
  }
 }
