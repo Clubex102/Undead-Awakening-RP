@@ -1,0 +1,38 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.udaw_caravan.cart": {
+   "geometry": "Geometry.cart",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.cart"
+   ]
+  },
+  "controller.render.udaw_caravan.mule": {
+   "geometry": "Geometry.mule",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.mule"
+   ]
+  },
+  "controller.render.udaw_caravan.driver": {
+   "geometry": "Geometry.driver",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.driver"
+   ]
+  }
+ }
+}

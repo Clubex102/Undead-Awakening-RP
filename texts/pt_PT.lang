@@ -446,6 +446,20 @@ udaw.fallen.returned=%1$s voltou com a horda
 
 ## Noches de niebla
 udaw.mist.begin=Esta noite chega uma névoa densa...
+udaw.caravan.call=§6Soa um corno.§r Uma caravana leva mantimentos a uma aldeia e pede escolta.
+udaw.caravan.where=§6Caravana§r ao %1$s, a uns %2$s blocos
+udaw.caravan.gone=A caravana foi embora sem escolta.
+udaw.caravan.road=§6Caravana§r: faltam %1$s blocos. Carroça: %2$s/%3$s
+udaw.caravan.waits=A caravana espera a escolta
+udaw.caravan.ambush=Emboscada! Protejam a carroça!
+udaw.caravan.breaking=A carroça está a partir-se!
+udaw.caravan.arrived=§aA caravana chegou.§r A aldeia está protegida: terá guardas, nenhum zombie aparecerá nela e terás melhores preços por dois dias.
+udaw.caravan.lost=§cPerdemos a caravana.§r Sobraram algumas coisas entre as tábuas.
+udaw.caravan.no_village=Não conheço nenhuma aldeia por perto. Aproxima-te de uma e tenta outra vez.
+udaw.caravan.no_way=Não há um bom caminho até a aldeia.
+udaw.silence.begin=Esta noite não se ouve nada...
+udaw.silence.end=Amanhece. Nenhum saiu. Onde estão?
+udaw.silence.return=Eles voltam. Todos juntos.
 
 ## Navio fantasma
 udaw.ghost_ship.no_sea=O navio fantasma precisa de uma boa extensão de mar por perto
@@ -517,6 +531,7 @@ udaw.fortress.elsewhere=A fortaleza só pode ser erguida no Overworld.
 
 ## ===== O Marechal =====
 entity.udaw:marshal.name=O Marechal
+entity.udaw:caravan.name=Caravana
 udaw.marshal.none=Não há nenhum Marechal por perto. Usa o comando sem nada depois para o colocar.
 udaw.marshal.placed=O Marechal está à tua frente. Primeiro fala e depois luta com quem estiver em sobrevivência.
 udaw.marshal.creative=§eO Marechal não luta com quem está em criativo. Muda para sobrevivência.
@@ -599,6 +614,7 @@ udaw.journal.tab_4=Conselhos
 udaw.journal.tab_5=Créditos
 udaw.journal.role_team=Todos
 udaw.journal.role_models=Modelos
+udaw.journal.role_builder=Modelos e construção
 udaw.journal.role_music=Composição musical
 udaw.journal.role_code=Programação
 udaw.journal.role_tester=Tester principal
@@ -658,6 +674,12 @@ udaw.journal.warship.note=Fica à proa ou à popa: os canhões só olham para os
 udaw.journal.raid.title=O cerco
 udaw.journal.raid.text=Primeiro vêm os comuns. Depois os que partem muros, os que queimam e os que mandam. Cada vaga é pior do que a anterior.
 udaw.journal.raid.note=Há um descanso curto entre vagas: repara, recarrega e come.
+udaw.journal.caravan.title=A reconquista
+udaw.journal.caravan.text=Ouvi um corno e era dos nossos. Uma carroça, uma mula e cinco soldados a caminho de uma aldeia. Há muito que ninguém voltava a um lugar em vez de fugir dele.
+udaw.journal.caravan.note=A carroça só anda se alguém a acompanha.
+udaw.journal.silence.title=A noite em silêncio
+udaw.journal.silence.text=Nem um. Só a névoa e um sino muito longe. Ninguém dormiu: já não sabíamos dormir sem os ouvir.
+udaw.journal.silence.note=Voltam na noite seguinte. Todos.
 udaw.journal.zombiecomun.title=Zumbi comum
 udaw.journal.zombiecomun.text=Camponeses, vizinhos, viajantes. Sozinho é lento. O problema é que quase nunca está sozinho.
 udaw.journal.zombiecomun.note=Alguns fingem-se de §4mortos§r. Se um te §4agarrar§r, bate-lhe até te largar.
@@ -818,7 +840,7 @@ udaw.journal.c_aaymann.title=Aaymann
 udaw.journal.c_aaymann.text=Antes de alguma coisa te poder perseguir, alguém tem de lhe dar um corpo. Aaymann faz modelos para o addon.
 udaw.journal.c_aaymann.note=Se te assustou, resultou.
 udaw.journal.c_spacemarine32.title=Spacemarine32
-udaw.journal.c_spacemarine32.text=Cubo a cubo: é assim que tudo aqui é feito. Spacemarine32 faz modelos para o addon.
+udaw.journal.c_spacemarine32.text=Cubo a cubo e bloco a bloco: é assim que tudo aqui é feito. Spacemarine32 faz modelos e construções para o addon.
 udaw.journal.c_spacemarine32.note=Retribui o cumprimento.
 udaw.journal.c_bobjt.title=BOBJT
 udaw.journal.c_bobjt.text=A música das grandes lutas é de BOBJT. O cavaleiro sem cabeça: §4Ghosts n' Heroes§r. O Marechal: §4White Limestone§r.

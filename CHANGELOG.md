@@ -4,6 +4,10 @@ Todas las versiones relevantes de Undead Awakening.
 
 ## [4.6.0] - 2026-12-12
 
+### Despues del vortice
+- Caravana (`udaw:caravan`): modelo, textura del carro y animacion generados con `tools/generate-caravan.py`; la mula y el carretero usan las texturas de Minecraft. Las ruedas y las patas van con la velocidad real y el carro se inclina en las cuestas.
+- Dibujos y textos del diario para la caravana y la noche en silencio, en los 5 idiomas. Papel de constructor en los creditos.
+
 ### Musica del Mariscal y creditos en el diario
 - `sounds/white_limestone.ogg` (`udaw.white_limestone`), de BOBJT.
 - Pestaña de creditos en el diario, con retratos a tinta de color hechos desde los modelos del equipo (de Pingu) y el caracol. Textos en los 5 idiomas.

@@ -1,0 +1,101 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.udaw_caravan.move": {
+   "loop": true,
+   "bones": {
+    "root": {
+     "rotation": [
+      "-variable.tilt",
+      0,
+      0
+     ]
+    },
+    "wheels": {
+     "rotation": [
+      "math.mod(variable.road * 91.67, 360)",
+      0,
+      0
+     ]
+    },
+    "cart": {
+     "rotation": [
+      "math.sin(variable.road * 190) * 0.7 * variable.pace",
+      0,
+      "math.sin(variable.road * 137) * 1.1 * variable.pace"
+     ]
+    },
+    "lamp": {
+     "rotation": [
+      "math.sin(variable.road * 137 + 40) * 9 * variable.pace + math.sin(query.life_time * 70) * 2",
+      0,
+      0
+     ]
+    },
+    "mule": {
+     "position": [
+      0,
+      "math.abs(math.sin(variable.road * 150)) * 0.5 * variable.pace",
+      0
+     ]
+    },
+    "leg_fl": {
+     "rotation": [
+      "math.cos(variable.road * 150) * 26 * variable.pace",
+      0,
+      0
+     ]
+    },
+    "leg_br": {
+     "rotation": [
+      "math.cos(variable.road * 150) * 26 * variable.pace",
+      0,
+      0
+     ]
+    },
+    "leg_fr": {
+     "rotation": [
+      "math.cos(variable.road * 150) * -26 * variable.pace",
+      0,
+      0
+     ]
+    },
+    "leg_bl": {
+     "rotation": [
+      "math.cos(variable.road * 150) * -26 * variable.pace",
+      0,
+      0
+     ]
+    },
+    "neck": {
+     "rotation": [
+      "math.cos(variable.road * 300) * 3 * variable.pace + (1 - variable.pace) * (8 + math.sin(query.life_time * 40) * 6)",
+      "(1 - variable.pace) * math.sin(query.life_time * 23) * 9",
+      0
+     ]
+    },
+    "tail": {
+     "rotation": [
+      0,
+      0,
+      "math.sin(query.life_time * 110) * 7"
+     ]
+    },
+    "driver_head": {
+     "rotation": [
+      "query.target_x_rotation * 0.5",
+      "math.sin(query.life_time * 31) * 16",
+      0
+     ]
+    },
+    "driver_arms": {
+     "rotation": [
+      "math.sin(variable.road * 150) * 4 * variable.pace",
+      0,
+      0
+     ]
+    }
+   }
+  }
+ }
+}

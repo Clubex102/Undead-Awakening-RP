@@ -447,6 +447,20 @@ udaw.fallen.returned=%1$s has returned with the horde
 
 ## Noches de niebla
 udaw.mist.begin=A thick mist rolls in tonight...
+udaw.caravan.call=§6A horn sounds.§r A caravan is taking supplies to a village and asks for an escort.
+udaw.caravan.where=§6Caravan§r to the %1$s, about %2$s blocks away
+udaw.caravan.gone=The caravan has left without an escort.
+udaw.caravan.road=§6Caravan§r: %1$s blocks to go. Cart: %2$s/%3$s
+udaw.caravan.waits=The caravan is waiting for its escort
+udaw.caravan.ambush=Ambush! Protect the cart!
+udaw.caravan.breaking=The cart is breaking apart!
+udaw.caravan.arrived=§aThe caravan has arrived.§r The village is protected: it will have guards, no zombies will appear in it and you will get better prices for two days.
+udaw.caravan.lost=§cWe lost the caravan.§r A few things are left among the planks.
+udaw.caravan.no_village=I know of no village nearby. Get close to one and try again.
+udaw.caravan.no_way=There is no good road to the village.
+udaw.silence.begin=Not a sound tonight...
+udaw.silence.end=Dawn. Not one of them came out. Where are they?
+udaw.silence.return=They are back. All of them.
 
 ## Ghost ship
 udaw.ghost_ship.no_sea=The ghost ship needs a wide stretch of sea nearby
@@ -518,6 +532,7 @@ udaw.fortress.elsewhere=The fortress can only be raised in the Overworld.
 
 ## ===== The Marshal =====
 entity.udaw:marshal.name=The Marshal
+entity.udaw:caravan.name=Caravan
 udaw.marshal.none=There is no Marshal nearby. Use the command with nothing after it to place him.
 udaw.marshal.placed=The Marshal is in front of you. He speaks first, and then he fights whoever is in survival.
 udaw.marshal.creative=§eThe Marshal does not fight anyone in creative. Switch to survival.
@@ -600,6 +615,7 @@ udaw.journal.tab_4=Advice
 udaw.journal.tab_5=Credits
 udaw.journal.role_team=Everyone
 udaw.journal.role_models=Models
+udaw.journal.role_builder=Models and building
 udaw.journal.role_music=Composer
 udaw.journal.role_code=Programming
 udaw.journal.role_tester=Lead tester
@@ -659,6 +675,12 @@ udaw.journal.warship.note=Stay at its bow or its stern: its cannons only look to
 udaw.journal.raid.title=The siege
 udaw.journal.raid.text=First the common ones. Then those who break walls, those who burn and those who lead. Each wave is worse than the last.
 udaw.journal.raid.note=You have a short rest between waves: repair, reload and eat.
+udaw.journal.caravan.title=The reconquest
+udaw.journal.caravan.text=I heard a horn, and it was one of ours. A cart, a mule and five soldiers on their way to a village. It had been long since anyone went back to a place instead of fleeing it.
+udaw.journal.caravan.note=The cart only moves if someone walks with it.
+udaw.journal.silence.title=The silent night
+udaw.journal.silence.text=Not one. Only the mist and a bell, very far away. Nobody slept: none of us knew how to sleep without hearing them.
+udaw.journal.silence.note=They come back the next night. All of them.
 udaw.journal.zombiecomun.title=Common zombie
 udaw.journal.zombiecomun.text=Farmers, neighbours, travellers. Alone it is slow. The trouble is that it is hardly ever alone.
 udaw.journal.zombiecomun.note=Some §4play dead§r. If one §4grabs§r you, hit it until it lets go.
@@ -819,7 +841,7 @@ udaw.journal.c_aaymann.title=Aaymann
 udaw.journal.c_aaymann.text=Before something can chase you, somebody has to give it a body. Aaymann makes models for the addon.
 udaw.journal.c_aaymann.note=If it scared you, it worked.
 udaw.journal.c_spacemarine32.title=Spacemarine32
-udaw.journal.c_spacemarine32.text=Cube by cube, that is how everything here is built. Spacemarine32 makes models for the addon.
+udaw.journal.c_spacemarine32.text=Cube by cube and block by block, that is how everything here is built. Spacemarine32 makes models and builds for the addon.
 udaw.journal.c_spacemarine32.note=Say hello back.
 udaw.journal.c_bobjt.title=BOBJT
 udaw.journal.c_bobjt.text=The music of the big fights is by BOBJT. The Headless Horseman: §4Ghosts n' Heroes§r. The Marshal: §4White Limestone§r.
