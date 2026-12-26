@@ -18,7 +18,7 @@ FLAG = "UDAW_JOURNAL"
 W, H, BOOK = 320, 200, 296
 ROWS_LEFT, ROWS_RIGHT, ROW = 8, 9, 16
 # Mismo orden que SLOT en scripts/journal.js
-TABS, PREV, NEXT, TITLE, SUBTITLE, PICTURE, CAPTION, BODY, NOTE, PAGE_L, PAGE_R, FIRST_ROW = 0, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
+TABS, PREV, NEXT, TITLE, SUBTITLE, PICTURE, CAPTION, BODY, NOTE, PAGE_L, PAGE_R, FIRST_ROW = 0, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
 INK, RED, SOFT = [0.23, 0.15, 0.09], [0.49, 0.18, 0.13], [0.54, 0.41, 0.27]
 
 COL = "form_buttons"
@@ -108,8 +108,8 @@ ui = {
 
 LX, RX, TW = 14, 162, 120
 controls = [{"book": image("book", size=[W, H], layer=1)}]
-for i in range(5):
-    controls.append(button_slot(TABS + i, "udaw_tab", BOOK - 3, 16 + i * 32, 27, 28))
+for i in range(6):
+    controls.append(button_slot(TABS + i, "udaw_tab", BOOK - 3, 13 + i * 29, 27, 28))
 controls += [
     slot(TITLE, "udaw_title", LX, 10, TW, 22),
     slot(SUBTITLE, "udaw_subtitle", LX, 33, TW, 10),
@@ -179,14 +179,15 @@ for n in range(170):                                        # manchas del papel
         rect(book, x, y, x + 1 + n % 3, y + 1, "q")
 book.save(OUT + "book.png")
 
-ICONS = [  # historia, lugares, bestiario, armas, consejos
+ICONS = [  # historia, lugares, bestiario, armas, consejos, creditos
     ["......l....", ".....ll....", "....lll....", "...llll....", "..lll.l....", "..ll.ll....", ".ll.ll.....", ".l.ll......", ".lll.......", ".l.........", "l.........."],
     [".....l.....", "....lll....", "...lllll...", "..lllllll..", ".lllllllll.", "lllllllllll", "..ll...ll..", "..ll.l.ll..", "..ll...ll..", "..lll.lll..", "..lll.lll.."],
     ["..lllllll..", ".lllllllll.", "lllllllllll", "l...lll...l", "l...lll...l", "l...lll...l", "lllll.lllll", ".llll.llll.", "..lllllll..", "..l.l.l.l..", "..l.l.l.l.."],
     [".........ll", "........lll", ".......lll.", "......lll..", ".....lll...", "....lll....", "l..lll.....", "ll.ll......", ".lll.......", ".llll......", "ll..ll....."],
     ["...lllll...", "..lllllll..", ".lll...lll.", ".lll...lll.", ".......lll.", "......lll..", ".....lll...", ".....ll....", "...........", ".....ll....", ".....ll...."],
+    ["...........", "........l.l", "..llll..l.l", ".l....l.lll", "l..ll..llll", "l.l..l.llll", "l.l.ll.llll", "l..l...lll.", ".l....llll.", "llllllllll.", "..........."],
 ]
-COLORS = [(125, 46, 34), (77, 99, 52), (47, 90, 102), (125, 96, 40), (91, 63, 107)]
+COLORS = [(125, 46, 34), (77, 99, 52), (47, 90, 102), (125, 96, 40), (91, 63, 107), (150, 88, 38)]
 for i, (icon, color) in enumerate(zip(ICONS, COLORS)):
     for state in ("on", "off"):
         t = canvas(27, 28); w = 27 if state == "on" else 22

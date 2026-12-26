@@ -345,6 +345,15 @@
                     "stream": true
                 }
             ]
+        },
+        "udaw.white_limestone": {
+            "category": "music",
+            "sounds": [
+                {
+                    "name": "sounds/white_limestone",
+                    "stream": true
+                }
+            ]
         }
          }
     }

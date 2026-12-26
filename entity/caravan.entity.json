@@ -1,0 +1,44 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "udaw:caravan",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "cart": "textures/entity/caravan_cart",
+    "mule": "textures/entity/horse2/mule",
+    "driver": "textures/entity/villager/farmer"
+   },
+   "geometry": {
+    "cart": "geometry.udaw_caravan.cart",
+    "mule": "geometry.udaw_caravan.mule",
+    "driver": "geometry.udaw_caravan.driver"
+   },
+   "animations": {
+    "move": "animation.udaw_caravan.move"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.road = 0;",
+     "variable.pace = 0;",
+     "variable.tilt = 0;"
+    ],
+    "pre_animation": [
+     "variable.pace = variable.pace + ((query.property('udaw:rolling') ? 1 : 0) - variable.pace) * math.min(1, query.delta_time * 5);",
+     "variable.road = variable.road + query.delta_time * 2.1 * variable.pace;",
+     "variable.tilt = variable.tilt + (query.property('udaw:tilt') - variable.tilt) * math.min(1, query.delta_time * 4);"
+    ],
+    "animate": [
+     "move"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.udaw_caravan.cart",
+    "controller.render.udaw_caravan.mule",
+    "controller.render.udaw_caravan.driver"
+   ]
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "udaw:marshal",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/marshal"
+      },
+      "geometry": {
+        "default": "geometry.udaw_marshal"
+      },
+      "animations": {
+        "moves": "controller.animation.udaw_marshal",
+        "trail": "controller.animation.udaw_marshal.trail",
+        "tajo": "animation.udaw_marshal.tajo",
+        "uno": "animation.udaw_marshal.uno",
+        "estocada": "animation.udaw_marshal.estocada",
+        "siega": "animation.udaw_marshal.siega",
+        "rompe": "animation.udaw_marshal.rompe",
+        "empujon": "animation.udaw_marshal.empujon",
+        "guardia": "animation.udaw_marshal.guardia",
+        "carga": "animation.udaw_marshal.carga",
+        "remate": "animation.udaw_marshal.remate",
+        "compas": "animation.udaw_marshal.compas",
+        "disparo": "animation.udaw_marshal.disparo",
+        "descarga": "animation.udaw_marshal.descarga",
+        "reguero": "animation.udaw_marshal.reguero",
+        "falsa": "animation.udaw_marshal.falsa",
+        "granada": "animation.udaw_marshal.granada",
+        "humo": "animation.udaw_marshal.humo",
+        "lanzada": "animation.udaw_marshal.lanzada",
+        "molinete": "animation.udaw_marshal.molinete",
+        "barrido": "animation.udaw_marshal.barrido",
+        "vuelo": "animation.udaw_marshal.vuelo",
+        "bandera": "animation.udaw_marshal.bandera",
+        "peloton": "animation.udaw_marshal.peloton",
+        "marcha": "animation.udaw_marshal.marcha",
+        "orden": "animation.udaw_marshal.orden",
+        "orden_lanza": "animation.udaw_marshal.orden_lanza",
+        "orden_barre": "animation.udaw_marshal.orden_barre",
+        "orden_maza": "animation.udaw_marshal.orden_maza",
+        "de_rodillas": "animation.udaw_marshal.de_rodillas",
+        "levantarse": "animation.udaw_marshal.levantarse",
+        "sin_guardia": "animation.udaw_marshal.sin_guardia",
+        "espera": "animation.udaw_marshal.espera",
+        "saludo": "animation.udaw_marshal.saludo",
+        "guardia1": "animation.udaw_marshal.guardia1",
+        "guardia2": "animation.udaw_marshal.guardia2",
+        "guardia3": "animation.udaw_marshal.guardia3",
+        "walk": "animation.udaw_marshal.walk"
+      },
+      "particle_effects": {
+        "fuse": "udaw:marshal_fuse",
+        "embers": "udaw:marshal_embers"
+      },
+      "scripts": {
+        "animate": [
+          "moves",
+          "trail"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.udaw_marshal"
+      ]
+    }
+  }
+}

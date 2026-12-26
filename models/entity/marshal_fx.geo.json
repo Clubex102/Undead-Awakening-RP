@@ -3,7 +3,7 @@
  "minecraft:geometry": [
   {
    "description": {
-    "identifier": "geometry.udaw_veteran_fx_line",
+    "identifier": "geometry.udaw_marshal_fx_line",
     "texture_width": 512,
     "texture_height": 512,
     "visible_bounds_width": 60,
@@ -127,7 +127,7 @@
   },
   {
    "description": {
-    "identifier": "geometry.udaw_veteran_fx_fan120",
+    "identifier": "geometry.udaw_marshal_fx_fan120",
     "texture_width": 512,
     "texture_height": 512,
     "visible_bounds_width": 24,
@@ -251,7 +251,7 @@
   },
   {
    "description": {
-    "identifier": "geometry.udaw_veteran_fx_fan180",
+    "identifier": "geometry.udaw_marshal_fx_fan180",
     "texture_width": 512,
     "texture_height": 512,
     "visible_bounds_width": 24,
@@ -375,7 +375,7 @@
   },
   {
    "description": {
-    "identifier": "geometry.udaw_veteran_fx_donut",
+    "identifier": "geometry.udaw_marshal_fx_donut",
     "texture_width": 512,
     "texture_height": 512,
     "visible_bounds_width": 24,
@@ -499,7 +499,7 @@
   },
   {
    "description": {
-    "identifier": "geometry.udaw_veteran_fx_disc",
+    "identifier": "geometry.udaw_marshal_fx_disc",
     "texture_width": 512,
     "texture_height": 512,
     "visible_bounds_width": 24,
@@ -623,7 +623,7 @@
   },
   {
    "description": {
-    "identifier": "geometry.udaw_veteran_fx_wave",
+    "identifier": "geometry.udaw_marshal_fx_wave",
     "texture_width": 512,
     "texture_height": 512,
     "visible_bounds_width": 40,
@@ -1697,7 +1697,7 @@
   },
   {
    "description": {
-    "identifier": "geometry.udaw_veteran_fx_moon",
+    "identifier": "geometry.udaw_marshal_fx_blaze",
     "texture_width": 512,
     "texture_height": 512,
     "visible_bounds_width": 60,
@@ -1718,44 +1718,30 @@
      ]
     },
     {
-     "name": "roll",
+     "name": "row0",
      "parent": "fly",
      "pivot": [
       0,
-      0,
-      0
-     ]
-    },
-    {
-     "name": "moon",
-     "parent": "roll",
-     "pivot": [
-      0,
-      0,
-      0
-     ],
-     "rotation": [
-      90,
       0,
       0
      ],
      "cubes": [
       {
        "origin": [
-        -24,
-        -24,
+        -8,
+        0,
         0
        ],
        "size": [
-        48,
-        48,
+        16,
+        13,
         0
        ],
        "uv": {
         "north": {
          "uv": [
-          256,
-          256
+          128,
+          384
          ],
          "uv_size": [
           128,
@@ -1764,8 +1750,98 @@
         },
         "south": {
          "uv": [
-          384,
-          256
+          256,
+          384
+         ],
+         "uv_size": [
+          -128,
+          128
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "row1",
+     "parent": "fly",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
+        0,
+        7
+       ],
+       "size": [
+        16,
+        9,
+        0
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          128,
+          384
+         ],
+         "uv_size": [
+          128,
+          128
+         ]
+        },
+        "south": {
+         "uv": [
+          256,
+          384
+         ],
+         "uv_size": [
+          -128,
+          128
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "row2",
+     "parent": "fly",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
+        0,
+        14
+       ],
+       "size": [
+        16,
+        5,
+        0
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          128,
+          384
+         ],
+         "uv_size": [
+          128,
+          128
+         ]
+        },
+        "south": {
+         "uv": [
+          256,
+          384
          ],
          "uv_size": [
           -128,
@@ -1780,7 +1856,7 @@
   },
   {
    "description": {
-    "identifier": "geometry.udaw_veteran_fx_slash",
+    "identifier": "geometry.udaw_marshal_fx_slash",
     "texture_width": 512,
     "texture_height": 512,
     "visible_bounds_width": 16,
@@ -1863,740 +1939,96 @@
   },
   {
    "description": {
-    "identifier": "geometry.udaw_veteran_fx_rocks",
-    "texture_width": 128,
-    "texture_height": 128,
+    "identifier": "geometry.udaw_marshal_fx_ball",
+    "texture_width": 512,
+    "texture_height": 512,
     "visible_bounds_width": 60,
-    "visible_bounds_height": 24,
+    "visible_bounds_height": 6,
     "visible_bounds_offset": [
      0,
-     5,
+     1,
      0
     ]
    },
    "bones": [
     {
-     "name": "fall",
+     "name": "fly",
      "pivot": [
       0,
       0,
       0
-     ]
-    },
-    {
-     "name": "rock0",
-     "parent": "fall",
-     "pivot": [
-      -3,
-      6,
-      -24
-     ],
-     "rotation": [
-      0,
-      0,
-      0
      ],
      "cubes": [
       {
        "origin": [
-        -9,
-        0,
-        -30
+        -0.7,
+        -0.7,
+        -10
        ],
        "size": [
-        12,
-        12,
-        12
+        1.4,
+        1.4,
+        20
        ],
        "uv": {
         "north": {
          "uv": [
-          112,
-          112
+          384,
+          256
          ],
          "uv_size": [
-          16,
-          16
+          4,
+          4
          ]
         },
         "south": {
          "uv": [
-          112,
-          112
+          384,
+          256
          ],
          "uv_size": [
-          16,
-          16
+          4,
+          4
          ]
         },
         "east": {
          "uv": [
-          112,
-          112
+          384,
+          256
          ],
          "uv_size": [
-          16,
-          16
+          4,
+          4
          ]
         },
         "west": {
          "uv": [
-          112,
-          112
+          384,
+          256
          ],
          "uv_size": [
-          16,
-          16
+          4,
+          4
          ]
         },
         "up": {
          "uv": [
-          112,
-          112
+          384,
+          256
          ],
          "uv_size": [
-          16,
-          16
+          4,
+          4
          ]
         },
         "down": {
          "uv": [
-          112,
-          112
+          384,
+          256
          ],
          "uv_size": [
-          16,
-          16
-         ]
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "rock1",
-     "parent": "fall",
-     "pivot": [
-      3,
-      11,
-      -72
-     ],
-     "rotation": [
-      50,
-      77,
-      31
-     ],
-     "cubes": [
-      {
-       "origin": [
-        -3,
-        5,
-        -78
-       ],
-       "size": [
-        12,
-        12,
-        12
-       ],
-       "uv": {
-        "north": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "south": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "east": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "west": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "up": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "down": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "rock2",
-     "parent": "fall",
-     "pivot": [
-      0,
-      7,
-      -120
-     ],
-     "rotation": [
-      100,
-      154,
-      62
-     ],
-     "cubes": [
-      {
-       "origin": [
-        -6,
-        1,
-        -126
-       ],
-       "size": [
-        12,
-        12,
-        12
-       ],
-       "uv": {
-        "north": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "south": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "east": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "west": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "up": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "down": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "rock3",
-     "parent": "fall",
-     "pivot": [
-      -3,
-      12,
-      -168
-     ],
-     "rotation": [
-      150,
-      231,
-      93
-     ],
-     "cubes": [
-      {
-       "origin": [
-        -9,
-        6,
-        -174
-       ],
-       "size": [
-        12,
-        12,
-        12
-       ],
-       "uv": {
-        "north": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "south": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "east": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "west": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "up": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "down": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "rock4",
-     "parent": "fall",
-     "pivot": [
-      3,
-      8,
-      -216
-     ],
-     "rotation": [
-      200,
-      308,
-      124
-     ],
-     "cubes": [
-      {
-       "origin": [
-        -3,
-        2,
-        -222
-       ],
-       "size": [
-        12,
-        12,
-        12
-       ],
-       "uv": {
-        "north": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "south": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "east": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "west": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "up": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "down": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "rock5",
-     "parent": "fall",
-     "pivot": [
-      0,
-      13,
-      -264
-     ],
-     "rotation": [
-      250,
-      385,
-      155
-     ],
-     "cubes": [
-      {
-       "origin": [
-        -6,
-        7,
-        -270
-       ],
-       "size": [
-        12,
-        12,
-        12
-       ],
-       "uv": {
-        "north": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "south": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "east": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "west": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "up": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "down": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "rock6",
-     "parent": "fall",
-     "pivot": [
-      -3,
-      9,
-      -312
-     ],
-     "rotation": [
-      300,
-      462,
-      186
-     ],
-     "cubes": [
-      {
-       "origin": [
-        -9,
-        3,
-        -318
-       ],
-       "size": [
-        12,
-        12,
-        12
-       ],
-       "uv": {
-        "north": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "south": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "east": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "west": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "up": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "down": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "rock7",
-     "parent": "fall",
-     "pivot": [
-      3,
-      14,
-      -360
-     ],
-     "rotation": [
-      350,
-      539,
-      217
-     ],
-     "cubes": [
-      {
-       "origin": [
-        -3,
-        8,
-        -366
-       ],
-       "size": [
-        12,
-        12,
-        12
-       ],
-       "uv": {
-        "north": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "south": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "east": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "west": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "up": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
-         ]
-        },
-        "down": {
-         "uv": [
-          112,
-          112
-         ],
-         "uv_size": [
-          16,
-          16
+          4,
+          4
          ]
         }
        }
@@ -2607,7 +2039,7 @@
   },
   {
    "description": {
-    "identifier": "geometry.udaw_veteran_fx_flag",
+    "identifier": "geometry.udaw_marshal_fx_flag",
     "texture_width": 128,
     "texture_height": 128,
     "visible_bounds_width": 60,

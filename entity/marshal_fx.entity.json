@@ -1,0 +1,85 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "udaw:marshal_fx",
+   "materials": {
+    "default": "entity_alphablend"
+   },
+   "textures": {
+    "default": "textures/entity/marshal_fx_w",
+    "t0": "textures/entity/marshal_fx_w",
+    "t1": "textures/entity/marshal_fx_g",
+    "t2": "textures/entity/marshal_fx_a",
+    "t3": "textures/entity/marshal_fx_solid",
+    "t4": "textures/entity/pillager_soldier",
+    "t5": "textures/entity/grenade"
+   },
+   "geometry": {
+    "default": "geometry.udaw_marshal_fx_line",
+    "line": "geometry.udaw_marshal_fx_line",
+    "fan120": "geometry.udaw_marshal_fx_fan120",
+    "fan180": "geometry.udaw_marshal_fx_fan180",
+    "donut": "geometry.udaw_marshal_fx_donut",
+    "disc": "geometry.udaw_marshal_fx_disc",
+    "wave": "geometry.udaw_marshal_fx_wave",
+    "blaze": "geometry.udaw_marshal_fx_blaze",
+    "slash": "geometry.udaw_marshal_fx_slash",
+    "ball": "geometry.udaw_marshal_fx_ball",
+    "flag": "geometry.udaw_marshal_fx_flag",
+    "soldier": "geometry.pillager_soldier",
+    "grenade": "geometry.udaw_grenade"
+   },
+   "animations": {
+    "line": "animation.udaw_marshal_fx.line",
+    "round": "animation.udaw_marshal_fx.round",
+    "wave": "animation.udaw_marshal_fx.wave",
+    "blaze": "animation.udaw_marshal_fx.blaze",
+    "ball": "animation.udaw_marshal_fx.ball",
+    "grenade": "animation.udaw_marshal_fx.grenade",
+    "slash": "animation.udaw_marshal_fx.slash",
+    "flag": "animation.udaw_marshal_fx.flag",
+    "soldier": "animation.udaw_marshal_fx.soldier"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "line": "query.property('udaw:shape') == 0"
+     },
+     {
+      "round": "query.property('udaw:shape') == 1 || query.property('udaw:shape') == 2 || query.property('udaw:shape') == 3 || query.property('udaw:shape') == 4"
+     },
+     {
+      "wave": "query.property('udaw:shape') == 5"
+     },
+     {
+      "blaze": "query.property('udaw:shape') == 6"
+     },
+     {
+      "ball": "query.property('udaw:shape') == 8"
+     },
+     {
+      "grenade": "query.property('udaw:shape') == 11"
+     },
+     {
+      "slash": "query.property('udaw:shape') == 7"
+     },
+     {
+      "flag": "query.property('udaw:shape') == 9"
+     },
+     {
+      "soldier": "query.property('udaw:shape') == 10"
+     }
+    ]
+   },
+   "render_controllers": [
+    {
+     "controller.render.udaw_marshal_fx": "query.property('udaw:tint') < 3"
+    },
+    {
+     "controller.render.udaw_marshal_fx.solid": "query.property('udaw:tint') >= 3"
+    }
+   ]
+  }
+ }
+}

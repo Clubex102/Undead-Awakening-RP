@@ -132,12 +132,12 @@
                     "step":      { "sound": "mob.zombie.step",       "volume": 0.5, "pitch": 1.0 }
                 }
             },
-            "udaw:veteran": {
+            "udaw:marshal": {
                 "events": {
-                    "ambient":   { "sound": "mob.husk.ambient",      "volume": 1.0, "pitch": 0.7 },
+                    "ambient":   { "sound": "mob.pillager.idle",      "volume": 1.0, "pitch": 0.7 },
                     "hurt":      { "sound": "mob.irongolem.hit",     "volume": 0.7, "pitch": 1.3 },
-                    "death":     { "sound": "mob.husk.death",        "volume": 1.2, "pitch": 0.6 },
-                    "step":      { "sound": "step.netherite",        "volume": 0.5, "pitch": 0.8 }
+                    "death":     { "sound": "mob.pillager.death",        "volume": 1.2, "pitch": 0.6 },
+                    "step":      { "sound": "step.stone",        "volume": 0.5, "pitch": 0.8 }
                 }
             },
             "udaw:zombie_golem": {

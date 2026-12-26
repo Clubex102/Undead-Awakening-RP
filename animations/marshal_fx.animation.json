@@ -1,0 +1,217 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.udaw_marshal_fx.line": {
+   "loop": true,
+   "bones": {
+    "mark": {
+     "scale": [
+      "query.property('udaw:wide') * (math.clamp(query.life_time * 10, 0, 1) * math.clamp((query.property('udaw:time') + 0.12 - query.life_time) * 9, 0, 1))",
+      1,
+      "query.property('udaw:long')"
+     ]
+    },
+    "grow": {
+     "scale": [
+      1,
+      "math.clamp(query.life_time / query.property('udaw:time'), 0.02, 1)",
+      1
+     ]
+    }
+   }
+  },
+  "animation.udaw_marshal_fx.round": {
+   "loop": true,
+   "bones": {
+    "mark": {
+     "scale": [
+      "query.property('udaw:long') * (math.clamp(query.life_time * 10, 0, 1) * math.clamp((query.property('udaw:time') + 0.12 - query.life_time) * 9, 0, 1))",
+      1,
+      "query.property('udaw:long') * (math.clamp(query.life_time * 10, 0, 1) * math.clamp((query.property('udaw:time') + 0.12 - query.life_time) * 9, 0, 1))"
+     ]
+    },
+    "grow": {
+     "scale": [
+      "math.clamp(query.life_time / query.property('udaw:time'), 0.02, 1)",
+      "math.clamp(query.life_time / query.property('udaw:time'), 0.02, 1)",
+      1
+     ]
+    }
+   }
+  },
+  "animation.udaw_marshal_fx.wave": {
+   "loop": true,
+   "bones": {
+    "wave": {
+     "scale": [
+      "0.6 + query.life_time * query.property('udaw:long')",
+      "math.clamp((query.property('udaw:time') - query.life_time) * 5, 0, 1)",
+      "0.6 + query.life_time * query.property('udaw:long')"
+     ]
+    }
+   }
+  },
+  "animation.udaw_marshal_fx.blaze": {
+   "loop": true,
+   "bones": {
+    "fly": {
+     "position": [
+      0,
+      0,
+      "-query.life_time * query.property('udaw:long') * 16"
+     ],
+     "scale": [
+      "query.property('udaw:wide')",
+      "math.clamp((query.property('udaw:time') - query.life_time) * 6, 0, 1) * math.clamp(query.life_time * 9, 0, 1) * (1 + 0.25 * math.sin(query.life_time * 1700))",
+      1
+     ]
+    }
+   }
+  },
+  "animation.udaw_marshal_fx.ball": {
+   "loop": true,
+   "bones": {
+    "fly": {
+     "position": [
+      0,
+      0,
+      "-query.life_time * query.property('udaw:long') * 16"
+     ],
+     "scale": "query.life_time < query.property('udaw:time') ? 1 : 0"
+    }
+   }
+  },
+  "animation.udaw_marshal_fx.grenade": {
+   "loop": true,
+   "bones": {
+    "ball": {
+     "position": [
+      0,
+      "query.life_time < query.property('udaw:time') ? 16 * (query.property('udaw:wide') * (1 - query.life_time / query.property('udaw:time')) + 8 * query.life_time / query.property('udaw:time') * (1 - query.life_time / query.property('udaw:time'))) : 7 * math.abs(math.cos((query.life_time - query.property('udaw:time')) * 420)) * math.max(0, 1 - (query.life_time - query.property('udaw:time')) * 2.2)",
+      "-math.min(query.life_time / query.property('udaw:time'), 1) * query.property('udaw:long') * 16"
+     ],
+     "rotation": [
+      "-query.life_time * 620 * math.clamp(1.6 - query.life_time / query.property('udaw:time') * 0.8, 0.2, 1)",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.udaw_marshal_fx.slash": {
+   "loop": true,
+   "bones": {
+    "cut": {
+     "scale": [
+      "query.property('udaw:long') * (0.75 + 0.25 * math.clamp(query.life_time * 9, 0, 1))",
+      1,
+      "query.property('udaw:long') * (0.75 + 0.25 * math.clamp(query.life_time * 9, 0, 1))"
+     ]
+    },
+    "roll": {
+     "rotation": [
+      0,
+      0,
+      "query.property('udaw:wide')"
+     ]
+    },
+    "blade": {
+     "rotation": [
+      0,
+      "-70 + 140 * math.clamp(query.life_time * 9, 0, 1)",
+      0
+     ],
+     "scale": "math.clamp((query.property('udaw:time') - query.life_time) * 8, 0, 1)"
+    }
+   }
+  },
+  "animation.udaw_marshal_fx.flag": {
+   "loop": true,
+   "bones": {
+    "fly": {
+     "position": [
+      0,
+      "20 + 22 * math.max(0, 1 - query.life_time / query.property('udaw:time'))",
+      "-math.min(query.life_time / query.property('udaw:time'), 1) * query.property('udaw:long') * 16"
+     ]
+    },
+    "flagpole": {
+     "rotation": [
+      "query.life_time < query.property('udaw:time') ? 95 : 14",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.udaw_marshal_fx.soldier": {
+   "loop": true,
+   "bones": {
+    "waist": {
+     "position": [
+      0,
+      "query.life_time < 0.55 ? (-30 * (1 - math.clamp(query.life_time / 0.55, 0, 1)) + 150 * math.clamp(query.life_time / 0.55, 0, 1) * (1 - math.clamp(query.life_time / 0.55, 0, 1))) : ((query.life_time - query.property('udaw:time') - (query.property('udaw:long') > 0 ? 27 / query.property('udaw:long') : 0.35)) > 0 ? (-30 * (1 - (1 - math.clamp((query.life_time - query.property('udaw:time') - (query.property('udaw:long') > 0 ? 27 / query.property('udaw:long') : 0.35)) / 0.55, 0, 1))) + 150 * (1 - math.clamp((query.life_time - query.property('udaw:time') - (query.property('udaw:long') > 0 ? 27 / query.property('udaw:long') : 0.35)) / 0.55, 0, 1)) * (1 - (1 - math.clamp((query.life_time - query.property('udaw:time') - (query.property('udaw:long') > 0 ? 27 / query.property('udaw:long') : 0.35)) / 0.55, 0, 1)))) : (query.life_time > query.property('udaw:time') && query.property('udaw:long') > 0 ? math.abs(math.sin(query.life_time * 800)) * 1.2 : 0))",
+      "query.property('udaw:long') > 0 ? 40 * (1 - math.clamp(query.life_time / 0.55, 0, 1)) - math.clamp(query.life_time - query.property('udaw:time'), 0, 9) * query.property('udaw:long') * 16 : 40 * (1 - math.clamp(query.life_time / 0.55, 0, 1)) + 40 * math.clamp((query.life_time - query.property('udaw:time') - (query.property('udaw:long') > 0 ? 27 / query.property('udaw:long') : 0.35)) / 0.55, 0, 1)"
+     ]
+    },
+    "body": {
+     "rotation": [
+      "(query.life_time > query.property('udaw:time') && query.property('udaw:long') > 0) ? 10 : 2",
+      0,
+      0
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -90,
+      45,
+      0
+     ],
+     "position": [
+      -1,
+      0,
+      -1.5
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      -75,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      0,
+      -1
+     ]
+    },
+    "root_item": {
+     "rotation": [
+      92.5,
+      0,
+      0
+     ],
+     "position": [
+      -1,
+      9,
+      0
+     ]
+    },
+    "rightLeg": {
+     "rotation": [
+      "(query.life_time > query.property('udaw:time') && query.property('udaw:long') > 0) ? math.sin(query.life_time * 800) * 38 : -14",
+      0,
+      0
+     ]
+    },
+    "leftLeg": {
+     "rotation": [
+      "(query.life_time > query.property('udaw:time') && query.property('udaw:long') > 0) ? -math.sin(query.life_time * 800) * 38 : 14",
+      0,
+      0
+     ]
+    }
+   }
+  }
+ }
+}

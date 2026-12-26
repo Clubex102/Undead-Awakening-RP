@@ -1,7 +1,7 @@
 {
   "format_version": "1.10.0",
   "animation_controllers": {
-    "controller.animation.udaw_veteran": {
+    "controller.animation.udaw_marshal": {
       "initial_state": "ready",
       "states": {
         "ready": {
@@ -43,28 +43,28 @@
               "carga": "query.property('udaw:move') == 8"
             },
             {
-              "tijera": "query.property('udaw:move') == 9"
+              "remate": "query.property('udaw:move') == 9"
             },
             {
               "compas": "query.property('udaw:move') == 10"
             },
             {
-              "luna": "query.property('udaw:move') == 11"
+              "disparo": "query.property('udaw:move') == 11"
             },
             {
-              "rasante": "query.property('udaw:move') == 12"
+              "descarga": "query.property('udaw:move') == 12"
             },
             {
-              "falsa": "query.property('udaw:move') == 13"
+              "reguero": "query.property('udaw:move') == 13"
             },
             {
-              "tiron": "query.property('udaw:move') == 14"
+              "falsa": "query.property('udaw:move') == 14"
             },
             {
-              "relevo": "query.property('udaw:move') == 15"
+              "granada": "query.property('udaw:move') == 15"
             },
             {
-              "piedras": "query.property('udaw:move') == 16"
+              "humo": "query.property('udaw:move') == 16"
             },
             {
               "lanzada": "query.property('udaw:move') == 17"
@@ -82,7 +82,7 @@
               "bandera": "query.property('udaw:move') == 21"
             },
             {
-              "ecos": "query.property('udaw:move') == 22"
+              "peloton": "query.property('udaw:move') == 22"
             },
             {
               "marcha": "query.property('udaw:move') == 23"
@@ -107,6 +107,12 @@
             },
             {
               "sin_guardia": "query.property('udaw:move') == 30"
+            },
+            {
+              "espera": "query.property('udaw:move') == 31"
+            },
+            {
+              "saludo": "query.property('udaw:move') == 32"
             }
           ],
           "blend_transition": 0.12
@@ -199,9 +205,9 @@
           ],
           "blend_transition": 0.12
         },
-        "tijera": {
+        "remate": {
           "animations": [
-            "tijera"
+            "remate"
           ],
           "transitions": [
             {
@@ -221,9 +227,9 @@
           ],
           "blend_transition": 0.12
         },
-        "luna": {
+        "disparo": {
           "animations": [
-            "luna"
+            "disparo"
           ],
           "transitions": [
             {
@@ -232,13 +238,24 @@
           ],
           "blend_transition": 0.12
         },
-        "rasante": {
+        "descarga": {
           "animations": [
-            "rasante"
+            "descarga"
           ],
           "transitions": [
             {
               "ready": "query.property('udaw:move') != 12"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "reguero": {
+          "animations": [
+            "reguero"
+          ],
+          "transitions": [
+            {
+              "ready": "query.property('udaw:move') != 13"
             }
           ],
           "blend_transition": 0.12
@@ -249,25 +266,14 @@
           ],
           "transitions": [
             {
-              "ready": "query.property('udaw:move') != 13"
-            }
-          ],
-          "blend_transition": 0.12
-        },
-        "tiron": {
-          "animations": [
-            "tiron"
-          ],
-          "transitions": [
-            {
               "ready": "query.property('udaw:move') != 14"
             }
           ],
           "blend_transition": 0.12
         },
-        "relevo": {
+        "granada": {
           "animations": [
-            "relevo"
+            "granada"
           ],
           "transitions": [
             {
@@ -276,9 +282,9 @@
           ],
           "blend_transition": 0.12
         },
-        "piedras": {
+        "humo": {
           "animations": [
-            "piedras"
+            "humo"
           ],
           "transitions": [
             {
@@ -342,9 +348,9 @@
           ],
           "blend_transition": 0.12
         },
-        "ecos": {
+        "peloton": {
           "animations": [
-            "ecos"
+            "peloton"
           ],
           "transitions": [
             {
@@ -440,133 +446,73 @@
             }
           ],
           "blend_transition": 0.12
+        },
+        "espera": {
+          "animations": [
+            "espera"
+          ],
+          "transitions": [
+            {
+              "ready": "query.property('udaw:move') != 31"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "saludo": {
+          "animations": [
+            "saludo"
+          ],
+          "transitions": [
+            {
+              "ready": "query.property('udaw:move') != 32"
+            }
+          ],
+          "blend_transition": 0.12
         }
       }
     },
-    "controller.animation.udaw_veteran.magic": {
-      "initial_state": "asleep",
+    "controller.animation.udaw_marshal.trail": {
+      "initial_state": "one",
       "states": {
-        "asleep": {
-          "particle_effects": [
-            {
-              "effect": "motes",
-              "locator": "feet"
-            }
-          ],
-          "transitions": [
-            {
-              "one": "query.property('udaw:phase') == 1 && query.property('udaw:move') != 28"
-            },
-            {
-              "two": "query.property('udaw:phase') == 2 && query.property('udaw:move') != 28"
-            },
-            {
-              "three": "query.property('udaw:phase') == 3 && query.property('udaw:move') != 28"
-            }
-          ]
-        },
         "one": {
-          "particle_effects": [
-            {
-              "effect": "motes",
-              "locator": "feet"
-            },
-            {
-              "effect": "eyes",
-              "locator": "eye1"
-            },
-            {
-              "effect": "eyes",
-              "locator": "eye2"
-            }
-          ],
           "transitions": [
             {
-              "asleep": "query.property('udaw:move') == 28"
+              "two": "query.property('udaw:phase') == 2"
             },
             {
-              "two": "query.property('udaw:phase') == 2 && query.property('udaw:move') != 28"
-            },
-            {
-              "three": "query.property('udaw:phase') == 3 && query.property('udaw:move') != 28"
+              "three": "query.property('udaw:phase') == 3"
             }
           ]
         },
         "two": {
           "particle_effects": [
             {
-              "effect": "motes",
-              "locator": "feet"
-            },
-            {
-              "effect": "eyes",
-              "locator": "eye1"
-            },
-            {
-              "effect": "eyes",
-              "locator": "eye2"
-            },
-            {
-              "effect": "haze",
-              "locator": "chest"
-            },
-            {
-              "effect": "edge",
-              "locator": "edge1"
-            },
-            {
-              "effect": "edge",
-              "locator": "edge2"
+              "effect": "fuse",
+              "locator": "muzzle"
             }
           ],
           "transitions": [
             {
-              "asleep": "query.property('udaw:move') == 28"
+              "one": "query.property('udaw:phase') == 1"
             },
             {
-              "one": "query.property('udaw:phase') == 1 && query.property('udaw:move') != 28"
-            },
-            {
-              "three": "query.property('udaw:phase') == 3 && query.property('udaw:move') != 28"
+              "three": "query.property('udaw:phase') == 3"
             }
           ]
         },
         "three": {
           "particle_effects": [
             {
-              "effect": "motes",
-              "locator": "feet"
-            },
-            {
-              "effect": "eyes",
-              "locator": "eye1"
-            },
-            {
-              "effect": "eyes",
-              "locator": "eye2"
-            },
-            {
-              "effect": "haze",
-              "locator": "chest"
-            },
-            {
-              "effect": "haze",
-              "locator": "banner"
-            },
-            {
-              "effect": "edge",
+              "effect": "embers",
               "locator": "banner"
             }
           ],
           "transitions": [
             {
-              "asleep": "query.property('udaw:move') == 28"
+              "one": "query.property('udaw:phase') == 1"
             },
             {
-              "one": "query.property('udaw:phase') == 1 && query.property('udaw:move') != 28"
-            },
-            {
-              "two": "query.property('udaw:phase') == 2 && query.property('udaw:move') != 28"
+              "two": "query.property('udaw:phase') == 2"
             }
           ]
         }
